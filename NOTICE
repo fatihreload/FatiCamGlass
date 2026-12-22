@@ -1,0 +1,24 @@
+FatiCam is a modified version of Photon Camera by hinnka / bjzhou
+(https://github.com/bjzhou/PhotonCamera), Apache License 2.0 (see LICENSE).
+FatiCam is not an official Photon Camera release.
+
+Changes: app name, application ID and icon; output folder and file names;
+removed the samsung, meitu, google and dev build variants; disabled Bugly
+crash reporting and the original author's update server; replaced the CI workflow.
+
+Third-party components keep their own licences (including GPL-3.0 and
+CC BY-SA 4.0 for Spektrafilm; see app/src/main/assets and app/src/main/cpp).
+
+Distribution licence: because FatiCam links Spektrafilm (GPL-3.0), the combined
+app is distributed under GPL-3.0 (see LICENSE-GPL-3.0). Publish the complete
+corresponding source together with every APK you share.
+
+Attribution:
+- Spektrafilm by Andrea Volpato, https://github.com/andreavolpato/spektrafilm
+  (code GPL-3.0; film profiles CC BY-SA 4.0)
+- Fotufilm, Copyright 2026 MUAStudio Inc., https://fotufilm.com
+  (code Apache-2.0; film profiles and glyphs CC BY-SA 4.0)
+
+Also removed: Leica, Canon, Lumix and Hasselblad calibration data, DCP profiles,
+brand-named digital LUTs, the Leica preset, the Leica and Hasselblad frames,
+and the Apple Depth Pro option. Related engines are hidden.

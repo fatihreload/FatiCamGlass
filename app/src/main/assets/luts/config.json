@@ -1,0 +1,305 @@
+{
+  "luts": [
+    {
+      "id": "none",
+      "name": {
+        "en": "None",
+        "zh": "无"
+      },
+      "path": "",
+      "isVip": false,
+      "category": "Digital",
+      "isDefault": true
+    },
+    {
+      "id": "standard",
+      "name": {
+        "en": "Standard",
+        "zh": "标准"
+      },
+      "path": "digital/standard.plut",
+      "category": "Digital",
+      "isVip": false
+    },
+    {
+      "id": "monochrome",
+      "name": {
+        "en": "Monochrome",
+        "zh": "黑白"
+      },
+      "path": "digital/monochrome.plut",
+      "category": "Digital",
+      "isVip": false
+    },
+    {
+      "id": "film_kodak_5207",
+      "name": {
+        "en": "Kodak 5207",
+        "zh": "柯达5207"
+      },
+      "path": "film/5207.plut",
+      "category": "Film",
+      "isVip": true
+    },
+    {
+      "id": "film_kodak_5219",
+      "name": {
+        "en": "Kodak 5219",
+        "zh": "柯达5219"
+      },
+      "path": "film/5219.plut",
+      "category": "Film",
+      "isVip": true
+    },
+    {
+      "id": "film_fujifilm_c200",
+      "name": {
+        "en": "Fujifilm C200",
+        "zh": "富士C200"
+      },
+      "path": "film/C200.plut",
+      "category": "Film",
+      "isVip": true
+    },
+    {
+      "id": "film_kodak_ektar_100",
+      "name": {
+        "en": "Kodak Ektar 100",
+        "zh": "柯达Ektar100"
+      },
+      "path": "film/Ektar100.plut",
+      "category": "Film",
+      "isVip": true
+    },
+    {
+      "id": "film_kodak_gc_400",
+      "name": {
+        "en": "Kodak GC 400",
+        "zh": "柯达全能400"
+      },
+      "path": "film/GC400.plut",
+      "category": "Film",
+      "isVip": true
+    },
+    {
+      "id": "film_kodak_gold_200",
+      "name": {
+        "en": "Kodak Gold 200",
+        "zh": "柯达金200"
+      },
+      "path": "film/Gold200.plut",
+      "category": "Film",
+      "isVip": true
+    },
+    {
+      "id": "film_kodak_portra_400",
+      "name": {
+        "en": "Kodak Portra 400",
+        "zh": "柯达炮塔400"
+      },
+      "path": "film/Portra400.plut",
+      "category": "Film",
+      "isVip": true
+    },
+    {
+      "id": "film_fujifilm_pro_400h",
+      "name": {
+        "en": "Fujifilm Pro 400H",
+        "zh": "富士Pro400H"
+      },
+      "path": "film/Pro400H.plut",
+      "category": "Film",
+      "isVip": true
+    },
+    {
+      "id": "log_restore_apple_log2",
+      "name": {
+        "en": "Apple Log 2 Restore",
+        "zh": "Apple Log 2 还原"
+      },
+      "path": "log/log_restore_apple_log2.plut",
+      "category": "Log",
+      "isVip": false
+    },
+    {
+      "id": "log_restore_flog2",
+      "name": {
+        "en": "F-Log2 PROVIA Restore",
+        "zh": "F-Log2 PROVIA 还原"
+      },
+      "path": "log/log_restore_flog2.plut",
+      "category": "Log",
+      "isVip": false
+    },
+    {
+      "id": "log_restore_vlog",
+      "name": {
+        "en": "V-Log V-709 Restore",
+        "zh": "V-Log V-709 还原"
+      },
+      "path": "log/log_restore_vlog.plut",
+      "category": "Log",
+      "isVip": false
+    },
+    {
+      "id": "log_restore_logc4",
+      "name": {
+        "en": "LogC4 Restore",
+        "zh": "LogC4 还原"
+      },
+      "path": "log/log_restore_logc4.plut",
+      "category": "Log",
+      "isVip": false
+    },
+    {
+      "id": "log_restore_log3g10",
+      "name": {
+        "en": "Log3G10 Restore",
+        "zh": "Log3G10 还原"
+      },
+      "path": "log/log_restore_log3g10.plut",
+      "category": "Log",
+      "isVip": false
+    },
+    {
+      "id": "log_restore_llog",
+      "name": {
+        "en": "L-Log Restore",
+        "zh": "L-Log 还原"
+      },
+      "path": "log/log_restore_llog.plut",
+      "category": "Log",
+      "isVip": false
+    },
+    {
+      "id": "log_restore_clog3",
+      "name": {
+        "en": "C-Log3 Restore",
+        "zh": "C-Log3 还原"
+      },
+      "path": "log/log_restore_clog3.plut",
+      "category": "Log",
+      "isVip": false
+    },
+    {
+      "id": "fati_natural_cerah",
+      "name": {
+        "en": "Natural Cerah",
+        "zh": "Natural Cerah"
+      },
+      "path": "digital/fati_natural_cerah.plut",
+      "category": "FatiCam",
+      "isVip": false
+    },
+    {
+      "id": "fati_hangat",
+      "name": {
+        "en": "Hangat",
+        "zh": "Hangat"
+      },
+      "path": "digital/fati_hangat.plut",
+      "category": "FatiCam",
+      "isVip": false
+    },
+    {
+      "id": "fati_sejuk",
+      "name": {
+        "en": "Sejuk",
+        "zh": "Sejuk"
+      },
+      "path": "digital/fati_sejuk.plut",
+      "category": "FatiCam",
+      "isVip": false
+    },
+    {
+      "id": "fati_hidup",
+      "name": {
+        "en": "Warna Hidup",
+        "zh": "Warna Hidup"
+      },
+      "path": "digital/fati_hidup.plut",
+      "category": "FatiCam",
+      "isVip": false
+    },
+    {
+      "id": "fati_lembut",
+      "name": {
+        "en": "Lembut",
+        "zh": "Lembut"
+      },
+      "path": "digital/fati_lembut.plut",
+      "category": "FatiCam",
+      "isVip": false
+    },
+    {
+      "id": "fati_senja",
+      "name": {
+        "en": "Senja",
+        "zh": "Senja"
+      },
+      "path": "digital/fati_senja.plut",
+      "category": "FatiCam",
+      "isVip": false
+    },
+    {
+      "id": "fati_sinema",
+      "name": {
+        "en": "Sinema",
+        "zh": "Sinema"
+      },
+      "path": "digital/fati_sinema.plut",
+      "category": "FatiCam",
+      "isVip": false
+    },
+    {
+      "id": "fati_retro",
+      "name": {
+        "en": "Retro",
+        "zh": "Retro"
+      },
+      "path": "digital/fati_retro.plut",
+      "category": "FatiCam",
+      "isVip": false
+    },
+    {
+      "id": "fati_pudar",
+      "name": {
+        "en": "Pudar",
+        "zh": "Pudar"
+      },
+      "path": "digital/fati_pudar.plut",
+      "category": "FatiCam",
+      "isVip": false
+    },
+    {
+      "id": "fati_makanan",
+      "name": {
+        "en": "Makanan",
+        "zh": "Makanan"
+      },
+      "path": "digital/fati_makanan.plut",
+      "category": "FatiCam",
+      "isVip": false
+    },
+    {
+      "id": "fati_hp_hitam",
+      "name": {
+        "en": "Hitam Putih Tegas",
+        "zh": "Hitam Putih Tegas"
+      },
+      "path": "digital/fati_hp_hitam.plut",
+      "category": "FatiCam",
+      "isVip": false
+    },
+    {
+      "id": "fati_sepia",
+      "name": {
+        "en": "Sepia",
+        "zh": "Sepia"
+      },
+      "path": "digital/fati_sepia.plut",
+      "category": "FatiCam",
+      "isVip": false
+    }
+  ]
+}
