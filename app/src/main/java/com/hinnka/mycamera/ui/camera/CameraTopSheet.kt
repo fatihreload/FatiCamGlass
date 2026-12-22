@@ -1,5 +1,6 @@
 package com.hinnka.mycamera.ui.camera
 
+import com.hinnka.mycamera.ui.components.iosGlass
 import com.hinnka.mycamera.raw.fotufilm.FotufilmDocument
 import android.media.AudioDeviceInfo
 import android.os.Build
@@ -205,7 +206,8 @@ fun CameraTopSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(1f)
-                .clip(RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp))
+                .padding(horizontal = 8.dp)
+                .clip(RoundedCornerShape(bottomStart = 40.dp, bottomEnd = 40.dp))
                 .liquidGlassBackground(
                     backdrop = backdrop,
                     openTopEdge = true,
@@ -769,7 +771,7 @@ private fun QuickSettingGrid(
         verticalArrangement = Arrangement.spacedBy(8.dp),
         maxItemsInEachRow = columns
     ) {
-        content(Modifier.weight(1f).height(48.dp))
+        content(Modifier.weight(1f).height(88.dp))
     }
 }
 
@@ -859,32 +861,8 @@ private fun QuickSettingButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Box(
-        modifier = modifier
-            .height(48.dp)
-            .quickSettingSurface()
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 8.dp, vertical = 6.dp),
-        contentAlignment = Alignment.CenterStart
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            QuickSettingLabel(
-                text = title,
-                color = Color.White,
-                fontWeight = FontWeight.Normal,
-                modifier = Modifier.weight(1f)
-            )
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = TextSecondary,
-                modifier = Modifier.size(14.dp)
-            )
-        }
+    QuickSettingTile(modifier.clickable(role = Role.Button, onClick = onClick), title, Color.White, false) {
+        Icon(imageVector = icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
     }
 }
 
@@ -901,34 +879,35 @@ private fun QuickSettingToggle(
     val contentAlpha = if (enabled) 1f else 0.38f
     val accentForeground = quickSettingAccentForeground(AccentColor)
     val active = checked && enabled
-    Box(
-        modifier = modifier
-            .height(48.dp)
-            .quickSettingSurface(active = active)
-            .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange)
-            .padding(horizontal = 8.dp, vertical = 6.dp),
-        contentAlignment = Alignment.CenterStart
+    val tint = if (active) accentForeground else Color.White.copy(alpha = 0.9f * contentAlpha)
+    QuickSettingTile(
+        modifier.toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange),
+        title, tint, active,
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            QuickSettingLabel(
-                text = title,
-                color = if (active) accentForeground else Color.White.copy(alpha = 0.9f * contentAlpha),
-                fontWeight = if (checked) FontWeight.SemiBold else FontWeight.Normal,
-                modifier = Modifier.weight(1f)
-            )
+        Box(Modifier.size(10.dp).background(if (checked) tint else Color.White.copy(alpha = 0.3f * contentAlpha), CircleShape))
+    }
+}
 
-            // Simple indicator
-            Box(
-                modifier = Modifier.size(7.dp).background(
-                    color = if (checked) accentForeground.copy(alpha = contentAlpha)
-                    else Color.White.copy(alpha = 0.24f * contentAlpha),
-                    shape = CircleShape
-                )
-            )
-        }
+/** Round glass control with its label underneath, as in the iOS 26 camera. */
+@Composable
+private fun QuickSettingTile(
+    modifier: Modifier,
+    title: String,
+    color: Color,
+    active: Boolean,
+    icon: @Composable () -> Unit,
+) {
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(56.dp)
+                .iosGlass(CircleShape, if (active) color.copy(alpha = 0.16f) else Color.Black.copy(alpha = 0.18f)),
+            contentAlignment = Alignment.Center,
+        ) { icon() }
+        QuickSettingLabel(text = title, color = color, fontWeight = FontWeight.Medium, modifier = Modifier)
     }
 }

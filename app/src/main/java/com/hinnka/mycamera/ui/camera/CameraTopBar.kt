@@ -80,7 +80,10 @@ fun CameraTopBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(top = 32.dp, bottom = 8.dp),
+            .padding(top = 32.dp, bottom = 8.dp)
+            .padding(horizontal = 16.dp)
+            .iosGlass(CircleShape, Color.Black.copy(alpha = 0.25f))
+            .padding(vertical = 2.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically
     ) {

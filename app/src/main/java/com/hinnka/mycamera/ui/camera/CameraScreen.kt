@@ -1,5 +1,6 @@
 package com.hinnka.mycamera.ui.camera
 
+import com.hinnka.mycamera.ui.components.iosGlass
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
@@ -3101,7 +3102,10 @@ private fun CaptureModeSwitcher(
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
-            .height(CameraControlsLayoutDefaults.ModeSwitcherHeight),
+            .height(CameraControlsLayoutDefaults.ModeSwitcherHeight)
+            .iosGlass(CircleShape, Color.Black.copy(alpha = 0.30f))
+            .clip(CircleShape)
+            .padding(3.dp),
         contentAlignment = Alignment.CenterStart
     ) {
         val centerPx by rememberUpdatedState(constraints.maxWidth / 2f)
@@ -3214,7 +3218,7 @@ private fun ModeSwitcherItem(
 ) {
     // The selected mode carries the capsule that used to frame the whole switcher.
     val capsuleBackground by animateColorAsState(
-        targetValue = if (selected) Color.Black.copy(alpha = 0.28f) else Color.Transparent,
+        targetValue = if (selected) Color.White.copy(alpha = 0.16f) else Color.Transparent,
         animationSpec = tween(durationMillis = 220),
         label = "modeSwitcherCapsule"
     )
@@ -3235,9 +3239,9 @@ private fun ModeSwitcherItem(
     Box(
         modifier = modifier
             .fillMaxHeight()
-            .clip(RoundedCornerShape(18.dp))
+            .clip(CircleShape)
             .background(capsuleBackground)
-            .border(width = 0.5.dp, color = capsuleBorder, shape = RoundedCornerShape(18.dp))
+            .border(width = 0.5.dp, color = capsuleBorder, shape = CircleShape)
             .semantics { this.selected = selected }
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 16.dp),
