@@ -1,5 +1,6 @@
 package com.hinnka.mycamera.ui.camera
 
+import kotlinx.coroutines.delay
 import com.hinnka.mycamera.ui.components.iosGlass
 import com.hinnka.mycamera.raw.fotufilm.FotufilmDocument
 import android.media.AudioDeviceInfo
@@ -198,6 +199,13 @@ fun CameraTopSheet(
         modifier = modifier
     ) {
         val panelScrollState = rememberScrollState()
+        // The library options open below the tile grid, so bring them into view.
+        LaunchedEffect(showContentManagementOptions) {
+            if (showContentManagementOptions) {
+                delay(350) // wait for the expand animation so maxValue is final
+                panelScrollState.animateScrollTo(panelScrollState.maxValue)
+            }
+        }
         val dropdownMaxHeight = with(LocalDensity.current) {
             (panelScrollState.viewportSize.toDp() - QuickSettingDropdownTriggerHeight - QuickSettingDropdownGap)
                 .coerceIn(0.dp, 220.dp)
