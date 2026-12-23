@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capture_mode_professional">Pro</string>
+    <string name="capture_mode_photo">Foto</string>
+    <string name="capture_mode_video">Video</string>
+    <string name="camera_focus_auto">OTOMATIS</string>
+    <string name="video_torch_chip">Senter</string>
+    <string name="video_aspect_chip">Rasio</string>
+    <string name="video_option_off">Mati</string>
+    <string name="video_log_off">MATI</string>
+    <string name="video_codec_chip">Pengodean</string>
+    <string name="video_aspect_open_gate">Sensor Penuh</string>
+    <string name="video_resolution_max">MAKS</string>
+    <string name="video_microphone_title">Mikrofon</string>
+    <string name="video_microphone_auto">Otomatis</string>
+    <string name="video_microphone_disconnected">Terputus</string>
+    <string name="video_microphone_builtin">Bawaan</string>
+    <string name="video_microphone_wired">Berkabel</string>
+    <string name="video_microphone_hdmi">Masukan HDMI</string>
+    <string name="video_microphone_line_in">Masukan Line</string>
+    <string name="video_microphone_external">Eksternal</string>
+    <string name="video_info">Info Video</string>
+    <string name="video_info_duration">Durasi</string>
+    <string name="video_info_mime">Format</string>
+    <string name="video_info_frame_rate">Laju Bingkai</string>
+    <string name="video_info_has_audio">Suara</string>
+    <string name="video_info_rotation">Rotasi</string>
+    <string name="camera_preview_stabilization">Stabilisasi Pratinjau</string>
+    <string name="settings_use_jpg_max">Reduksi Noise Multi-bingkai</string>
+    <string name="settings_use_multiple_exposure">Eksposur Ganda</string>
+    <string name="video_lut_management_title">Kelola LUT Video</string>
+    <string name="virtual_aperture">Apertur Virtual</string>
+    <string name="metering_mode">Pengukuran Cahaya</string>
+    <string name="metering_spot">Titik</string>
+    <string name="metering_center_weighted">Tengah</string>
+    <string name="metering_system_default">Bawaan Sistem</string>
+    <string name="metering_average">Rata-rata</string>
+    <string name="metering_highlight_priority">Area Terang</string>
+    <string name="toolbox_title">Alat</string>
+    <string name="toolbox_title">Kotak Alat</string>
+</resources>
