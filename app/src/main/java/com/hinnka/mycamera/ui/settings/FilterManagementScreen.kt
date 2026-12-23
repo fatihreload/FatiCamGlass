@@ -555,12 +555,12 @@ fun FilterManagementScreen(
                     item(key = "import_result") {
                         Text(
                             text = result,
-                            color = if (result.contains("成功")) Color(0xFF4CAF50) else Color(0xFFFF5252),
+                            color = if (result.contains("berhasil", ignoreCase = true)) Color(0xFF4CAF50) else Color(0xFFFF5252),
                             fontSize = 14.sp,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .background(
-                                    if (result.contains("成功")) Color(0xFF4CAF50).copy(alpha = 0.1f)
+                                    if (result.contains("berhasil", ignoreCase = true)) Color(0xFF4CAF50).copy(alpha = 0.1f)
                                     else Color(0xFFFF5252).copy(alpha = 0.1f),
                                     RoundedCornerShape(8.dp)
                                 )

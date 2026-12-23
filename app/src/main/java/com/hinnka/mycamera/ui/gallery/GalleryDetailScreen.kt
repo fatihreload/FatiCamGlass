@@ -549,7 +549,7 @@ fun GalleryDetailScreen(
                         IconButton(onClick = { onViewBurst?.invoke(currentPhoto.id) }, modifier = Modifier.autoRotate()) {
                             Icon(
                                 imageVector = AppIcons.BurstMode,
-                                contentDescription = "查看连拍照片", // 连拍照片
+                                contentDescription = "Lihat foto beruntun", // 连拍照片
                                 tint = if (isM3) colorScheme.onSurface else Color.White
                             )
                         }
@@ -1125,7 +1125,7 @@ fun GalleryDetailScreen(
                             InfoRow(stringResource(R.string.photo_info_shutter_speed), it.shutterSpeed ?: "N/A")
                             if (DeviceUtil.canShowPhantom) {
                                 InfoRow("LV", "%.2f".format(it.lv))
-                                InfoRow("平均亮度", "%.2f".format(viewModel.currentBrightness[currentPhoto.id]))
+                                InfoRow("Kecerahan rata-rata", "%.2f".format(viewModel.currentBrightness[currentPhoto.id]))
                             }
                         }
                     }

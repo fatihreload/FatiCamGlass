@@ -105,7 +105,7 @@ class UserPreferences internal constructor(
     internal fun mutablePreferences(): MutablePreferences {
         val preferences = raw
         check(writable && preferences is MutablePreferences) {
-            "UserPreferences 只能在 UserPreferencesRepository.update {} 或 edited {} 中修改"
+            "UserPreferences hanya boleh diubah di dalam UserPreferencesRepository.update {} atau edited {}"
         }
         invalidate()
         return preferences

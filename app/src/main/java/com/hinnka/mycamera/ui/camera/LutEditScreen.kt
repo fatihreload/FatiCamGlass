@@ -1,6 +1,25 @@
 package com.hinnka.mycamera.ui.camera
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.hinnka.mycamera.R
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -49,6 +68,7 @@ fun LutEditBottomSheet(
     containerColor: Color = Color.Transparent,
     modifier: Modifier = Modifier,
     backdrop: LiquidGlassBackdrop? = null,
+    overlayOnPreview: Boolean = false,
 ) {
     val lutEditViewModel: LutEditViewModel = viewModel()
     val coroutineScope = rememberCoroutineScope()
@@ -136,13 +156,53 @@ fun LutEditBottomSheet(
             } else {
                 null
             },
-            containerColor = if (backdrop != null) Color.Transparent else DefaultColorRecipePanelContainerColor,
+            containerColor = when {
+                overlayOnPreview -> Color.Black.copy(alpha = 0.45f)
+                backdrop != null -> Color.Transparent
+                else -> DefaultColorRecipePanelContainerColor
+            },
+            startOnBasic = overlayOnPreview,
             onScrubbingChange = { isScrubbing = it },
             modifier = contentModifier
         )
     }
 
-    if (backdrop == null) {
+    if (overlayOnPreview) {
+        // Tanpa lapisan penuh: pratinjau di luar panel tetap terlihat dan bisa disentuh.
+        BackHandler(onBack = dismissEditor)
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            Column(
+                modifier = modifier
+                    .align(Alignment.BottomCenter)
+                    .windowInsetsPadding(
+                        WindowInsets.safeDrawing.only(
+                            WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
+                        )
+                    )
+                    .fillMaxWidth()
+                    .heightIn(max = maxHeight * 0.48f)
+                    .pointerInput(Unit) { detectTapGestures { } },
+            ) {
+                TextButton(
+                    onClick = dismissEditor,
+                    modifier = Modifier.align(Alignment.End).padding(end = 8.dp),
+                    colors = ButtonDefaults.textButtonColors(
+                        containerColor = Color.Black.copy(alpha = 0.45f),
+                        contentColor = Color.White,
+                    ),
+                ) {
+                    Text(stringResource(R.string.close))
+                }
+                val scrollState = rememberScrollState()
+                editorContent(
+                    Modifier
+                        .fillMaxWidth()
+                        .weight(1f, fill = false)
+                        .verticalScroll(scrollState)
+                )
+            }
+        }
+    } else if (backdrop == null) {
         AppModalBottomSheet(
             containerColor = containerColor.copy(alpha = containerColor.alpha * sheetBackgroundAlpha),
             style = AppSheetStyle.Translucent,

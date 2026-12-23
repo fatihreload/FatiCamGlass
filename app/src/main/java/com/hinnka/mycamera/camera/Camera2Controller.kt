@@ -2401,7 +2401,7 @@ class Camera2Controller(private val context: Context) {
      * 初始化相机
      */
     fun initialize() {
-        PLog.i(TAG, "初始化相机控制器")
+        PLog.i(TAG, "Menginisialisasi pengendali kamera")
         startBackgroundThread()
     }
 
@@ -2431,7 +2431,7 @@ class Camera2Controller(private val context: Context) {
                 handleCameraOpenFailure(
                     cameraId = "",
                     errorCode = ERROR_CAMERA_CHARACTERISTICS_UNAVAILABLE,
-                    message = "未发现可用摄像头",
+                    message = "Tidak ada kamera yang tersedia",
                     error = IllegalStateException("Camera discovery returned no available camera"),
                 )
                 false
@@ -2442,7 +2442,7 @@ class Camera2Controller(private val context: Context) {
             handleCameraOpenFailure(
                 cameraId = "",
                 errorCode = ERROR_CAMERA_CHARACTERISTICS_UNAVAILABLE,
-                message = "摄像头列表加载失败",
+                message = "Gagal memuat daftar kamera",
                 error = error,
             )
             false
@@ -2489,7 +2489,7 @@ class Camera2Controller(private val context: Context) {
             handleCameraOpenFailure(
                 cameraId = _state.value.currentCameraId,
                 errorCode = ERROR_CAMERA_CHARACTERISTICS_UNAVAILABLE,
-                message = "相机特性不可用",
+                message = "Karakteristik kamera tidak tersedia",
                 error = error,
             )
             false
@@ -2519,7 +2519,7 @@ class Camera2Controller(private val context: Context) {
         val cameras = cameraDiscovery.discoverAllCameras()
 
         PLog.d(TAG, "Discovered ${cameras.size} cameras:")
-        PLog.d(TAG, "发现 ${cameras.size} 个摄像头")
+        PLog.d(TAG, "Ditemukan ${cameras.size} kamera")
         cameras.forEach { cam ->
             PLog.d(
                 TAG,
@@ -2528,8 +2528,8 @@ class Camera2Controller(private val context: Context) {
             )
             PLog.d(
                 TAG,
-                "摄像头: ${cam.cameraId}, 类型: ${cam.lensType}, 变焦: ${cam.displayIntrinsicZoomRatio}, " +
-                        "提交倍率基准: ${cam.intrinsicZoomRatio}"
+                "Kamera: ${cam.cameraId}, tipe: ${cam.lensType}, zoom: ${cam.displayIntrinsicZoomRatio}, " +
+                        "rasio dasar pengiriman: ${cam.intrinsicZoomRatio}"
             )
         }
 
@@ -2555,12 +2555,12 @@ class Camera2Controller(private val context: Context) {
         val selected = _state.value
         PLog.i(
             TAG,
-            "选择默认摄像头: ${selected.currentCameraId}, 类型: ${selected.currentLensType}, zoom=${selected.zoomRatio}"
+            "Memilih kamera bawaan: ${selected.currentCameraId}, tipe: ${selected.currentLensType}, zoom=${selected.zoomRatio}"
         )
     }
 
     fun refreshCameraList() {
-        PLog.i(TAG, "刷新摄像头列表")
+        PLog.i(TAG, "Menyegarkan daftar kamera")
         val currentCameraId = _state.value.currentCameraId
         cameraDiscovery.clearCache()
         discoverCameras(preferredCameraId = currentCameraId.takeIf { it.isNotEmpty() })
@@ -2911,7 +2911,7 @@ class Camera2Controller(private val context: Context) {
         setCameraInactive(resetVideoState = true)
         onCameraError?.invoke(
             ERROR_CAMERA_SESSION_CONFIG_FAILED,
-            "预览会话配置失败",
+            "Gagal mengonfigurasi sesi pratinjau",
             true
         )
     }
@@ -3116,14 +3116,14 @@ class Camera2Controller(private val context: Context) {
 
         // 确保在权限已授予后才发现相机（延迟初始化）
         if (_state.value.availableCameras.isEmpty()) {
-            PLog.i(TAG, "首次打开相机，开始发现可用摄像头")
+            PLog.i(TAG, "Membuka kamera pertama kali, mulai mencari kamera yang tersedia")
             try {
                 discoverCameras()
             } catch (error: Exception) {
                 handleCameraOpenFailure(
                     cameraId = "",
                     errorCode = ERROR_CAMERA_CHARACTERISTICS_UNAVAILABLE,
-                    message = "摄像头列表加载失败",
+                    message = "Gagal memuat daftar kamera",
                     error = error
                 )
                 return
@@ -3139,7 +3139,7 @@ class Camera2Controller(private val context: Context) {
             handleCameraOpenFailure(
                 cameraId = cameraId,
                 errorCode = ERROR_CAMERA_CHARACTERISTICS_UNAVAILABLE,
-                message = "未发现可用摄像头",
+                message = "Tidak ada kamera yang tersedia",
                 error = IllegalStateException("Camera discovery returned no available camera")
             )
             return
@@ -3152,9 +3152,9 @@ class Camera2Controller(private val context: Context) {
 
         PLog.i(
             TAG,
-            "打开相机: selected=$cameraId, open=$openCameraId, targetZoom=$targetZoomRatioByMain, " +
+            "Membuka kamera: selected=$cameraId, open=$openCameraId, targetZoom=$targetZoomRatioByMain, " +
                     "physicalOutput=$outputPhysicalCameraId, " +
-                    "模式: ${captureMode.name}"
+                    "mode: ${captureMode.name}"
         )
 
         var previewSize = _state.value.currentPreviewSize
@@ -3390,7 +3390,7 @@ class Camera2Controller(private val context: Context) {
                 handleCameraOpenFailure(
                     cameraId = openCameraId,
                     errorCode = ERROR_CAMERA_CHARACTERISTICS_UNAVAILABLE,
-                    message = "相机特性不可用",
+                    message = "Karakteristik kamera tidak tersedia",
                     error = e
                 )
                 surfaceTexture.setDefaultBufferSize(previewSize.width, previewSize.height)
@@ -3496,8 +3496,8 @@ class Camera2Controller(private val context: Context) {
 
                 PLog.d(
                     TAG,
-                    "拍照尺寸: ${captureSize.width}x${captureSize.height}, 预览尺寸: ${previewSize.width}x${previewSize.height}, " +
-                        "格式: ${imageFormatToString(captureFormat)}, stream=$outputCameraIdForStreams, " +
+                    "Ukuran foto: ${captureSize.width}x${captureSize.height}, ukuran pratinjau: ${previewSize.width}x${previewSize.height}, " +
+                        "format: ${imageFormatToString(captureFormat)}, stream=$outputCameraIdForStreams, " +
                         "isP3Supported: $isP3Supported, imageReaderMaxImages: $readerMaxImages"
                 )
                 try {
@@ -3574,7 +3574,7 @@ class Camera2Controller(private val context: Context) {
                         closeCameraDeviceAndAwait(camera, "stale camera disconnect")
                         return
                     }
-                    PLog.w(TAG, "Camera disconnected: ${camera.id} - 相机被其他应用或系统接管")
+                    PLog.w(TAG, "Camera disconnected: ${camera.id} - kamera diambil alih aplikasi lain atau sistem")
                     handleCameraDeviceUnavailable(
                         camera = camera,
                         reason = "camera disconnected: ${camera.id}"
@@ -3583,7 +3583,7 @@ class Camera2Controller(private val context: Context) {
                     // 通知上层：相机断开连接，可以在 onResume 时重试
                     onCameraError?.invoke(
                         ERROR_CAMERA_DISCONNECTED,
-                        "相机已被其他应用或系统接管",
+                        "Kamera diambil alih aplikasi lain atau sistem",
                         true  // canRetry = true
                     )
                 }
@@ -3606,21 +3606,21 @@ class Camera2Controller(private val context: Context) {
                     }
                     val errorMessage = when (error) {
                         ERROR_CAMERA_IN_USE ->
-                            "相机正在被其他应用使用"
+                            "Kamera sedang digunakan aplikasi lain"
 
                         ERROR_MAX_CAMERAS_IN_USE ->
-                            "已达到相机最大打开数量"
+                            "Jumlah kamera yang terbuka sudah maksimum"
 
                         ERROR_CAMERA_DISABLED ->
-                            "相机被系统策略禁用"
+                            "Kamera dinonaktifkan oleh kebijakan sistem"
 
                         ERROR_CAMERA_DEVICE ->
-                            "相机设备遇到严重错误"
+                            "Perangkat kamera mengalami kesalahan fatal"
 
                         ERROR_CAMERA_SERVICE ->
-                            "相机服务遇到严重错误"
+                            "Layanan kamera mengalami kesalahan fatal"
 
-                        else -> "未知相机错误 ($error)"
+                        else -> "Kesalahan kamera tidak dikenal ($error)"
                     }
 
                     PLog.e(TAG, "Camera error: ${camera.id}, error=$error - $errorMessage")
@@ -3655,7 +3655,7 @@ class Camera2Controller(private val context: Context) {
             handleCameraOpenFailure(
                 cameraId = openCameraId,
                 errorCode = ERROR_CAMERA_OPEN_FAILED,
-                message = "相机打开失败",
+                message = "Gagal membuka kamera",
                 error = e
             )
         }
@@ -6582,7 +6582,7 @@ class Camera2Controller(private val context: Context) {
     ) {
         requestedRawCaptureEnabled = enabled
         _state.update { it.copy(useRaw = enabled) }
-        PLog.d(TAG, "RAW 格式拍照: $enabled")
+        PLog.d(TAG, "Pemotretan format RAW: $enabled")
 
         if (!reconfigureCaptureOutputIfNeeded) return
 
@@ -6639,7 +6639,7 @@ class Camera2Controller(private val context: Context) {
     fun setRawMinShutterSpeedNs(value: Long) {
         val resolvedValue = value.coerceAtLeast(0L)
         _state.value = _state.value.copy(rawMinShutterSpeedNs = resolvedValue)
-        PLog.d(TAG, "RAW 最低快门速度: $resolvedValue ns")
+        PLog.d(TAG, "Kecepatan rana minimum RAW: $resolvedValue ns")
     }
 
     /**
@@ -6647,7 +6647,7 @@ class Camera2Controller(private val context: Context) {
      */
     fun setAperture(value: Float) {
         _state.value = _state.value.copy(virtualAperture = value)
-        PLog.d(TAG, "设置虚拟光圈: $value")
+        PLog.d(TAG, "Atur apertur virtual: $value")
     }
 
     /**
@@ -6655,7 +6655,7 @@ class Camera2Controller(private val context: Context) {
      */
     fun setVirtualApertureEnabled(enabled: Boolean) {
         _state.value = _state.value.copy(isVirtualApertureEnabled = enabled)
-        PLog.d(TAG, "虚拟光圈开关: $enabled")
+        PLog.d(TAG, "Apertur virtual aktif: $enabled")
     }
 
     /**
@@ -7209,7 +7209,7 @@ class Camera2Controller(private val context: Context) {
         }
         applyMeteringRegions()
         updatePreview()
-        PLog.d(TAG, "测光模式: $mode")
+        PLog.d(TAG, "Mode pengukuran cahaya: $mode")
     }
 
     fun setRawAdaptiveMeteringEnabled(enabled: Boolean) {
@@ -8925,10 +8925,10 @@ class Camera2Controller(private val context: Context) {
             pendingCaptureDevice = device
             pendingCaptureReader = reader
             pendingCaptureBaseExposureResult = baseExposureResult
-            PLog.d(TAG, "启动状态机拍照流程")
+            PLog.d(TAG, "Memulai alur pemotretan state machine")
             runPrecaptureSequence()
         } else {
-            PLog.d(TAG, "直接拍照")
+            PLog.d(TAG, "Memotret langsung")
             performCapture(device, reader, baseExposureResult)
         }
     }
@@ -9136,7 +9136,7 @@ class Camera2Controller(private val context: Context) {
             lastCaptureResult = null
             PLog.i(
                 TAG,
-                "开始拍照 - 闪光模式: ${_state.value.flashMode}, ISO模式: ${if (_state.value.isIsoAuto) "自动" else "手动(${_state.value.iso})"}"
+                "Mulai memotret - mode flash: ${_state.value.flashMode}, mode ISO: ${if (_state.value.isIsoAuto) "Otomatis" else "Manual(${_state.value.iso})"}"
             )
             // 只有在【自动曝光 + 单次闪光】时才使用预闪流程
             // 手动曝光模式下，AE_PRECAPTURE_TRIGGER 不生效（因为 AE_MODE=OFF），直接拍照
@@ -9148,7 +9148,7 @@ class Camera2Controller(private val context: Context) {
 
         } catch (e: Exception) {
             PLog.e(TAG, "Failed to capture", e)
-            PLog.e(TAG, "拍照失败", e)
+            PLog.e(TAG, "Gagal memotret", e)
             _state.value = _state.value.copy(isCapturing = false)
             burstGyroRecorder.stop()
             resetPreviewAfterCapture()

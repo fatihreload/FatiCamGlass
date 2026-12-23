@@ -1596,7 +1596,7 @@ fun CameraScreen(
                             onTap = { x, y, w, h ->
                                 if (state.isFocusLocked) {
                                     viewModel.unlockFocus()
-                                } else if (activePanel != ActivePanel.NONE) {
+                                } else if (activePanel != ActivePanel.NONE && activePanel != ActivePanel.EDIT) {
                                     activePanel = ActivePanel.NONE
                                 } else if (isVirtualApertureExpanded) {
                                     isVirtualApertureExpanded = false
@@ -1605,7 +1605,7 @@ fun CameraScreen(
                                 }
                             },
                             onLongPress = { x, y, w, h ->
-                                if (activePanel != ActivePanel.NONE) {
+                                if (activePanel != ActivePanel.NONE && activePanel != ActivePanel.EDIT) {
                                     activePanel = ActivePanel.NONE
                                 } else if (isVirtualApertureExpanded) {
                                     isVirtualApertureExpanded = false
@@ -2510,6 +2510,7 @@ fun CameraScreen(
                     onParamsPreviewChange = { previewRecipeParamsOverride = it },
                     showEffects = true,
                     backdrop = panelBackdrop,
+                    overlayOnPreview = true,
                     onDismiss = ::closeRecipeEditor,
                 )
             }

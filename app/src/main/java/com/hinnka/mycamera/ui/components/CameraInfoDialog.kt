@@ -50,7 +50,7 @@ fun CameraInfoDialog(
                 ) {
                     // 标题
                     Text(
-                        text = "摄像头信息",
+                        text = "Info Kamera",
                         color = Color.White,
                         fontSize = 24.sp,
                         fontWeight = FontWeight.Bold,
@@ -58,7 +58,7 @@ fun CameraInfoDialog(
                     )
 
                     Text(
-                        text = "设备: ${Build.MANUFACTURER} ${Build.MODEL}",
+                        text = "Perangkat: ${Build.MANUFACTURER} ${Build.MODEL}",
                         color = Color.Gray,
                         fontSize = 14.sp,
                         modifier = Modifier.padding(bottom = 16.dp)
@@ -98,7 +98,7 @@ fun CameraInfoDialog(
                             contentColor = Color.White
                         )
                     ) {
-                        Text(text = "关闭", fontSize = 16.sp)
+                        Text(text = "Tutup", fontSize = 16.sp)
                     }
                 }
             }
@@ -135,59 +135,59 @@ private fun CameraInfoItem(camera: CameraInfo) {
 
         // 硬件支持级别 - 突出显示
         InfoRow(
-            label = "硬件级别",
+            label = "Tingkat perangkat keras",
             value = camera.getHardwareLevelName(),
             highlight = true
         )
 
         // 其他详细信息
         InfoRow(
-            label = "传感器方向",
+            label = "Orientasi sensor",
             value = "${camera.sensorOrientation}°"
         )
 
         InfoRow(
-            label = "物理焦距",
+            label = "Panjang fokus fisik",
             value = if (camera.focalLength > 0) "${String.format("%.2f", camera.focalLength)}mm" else "N/A"
         )
 
         InfoRow(
-            label = "等效焦距",
+            label = "Panjang fokus ekuivalen",
             value = if (camera.focalLength35mmEquivalent > 0) "${String.format("%.1f", camera.focalLength35mmEquivalent)}mm" else "N/A"
         )
 
         InfoRow(
-            label = "固有变焦比",
+            label = "Rasio zoom bawaan",
             value = String.format("%.2fx", camera.intrinsicZoomRatio)
         )
 
         InfoRow(
-            label = "数字变焦范围",
+            label = "Rentang zoom digital",
             value = "1.0x - ${String.format("%.1f", camera.maxZoom)}x"
         )
 
         camera.isoRange?.let { range ->
             InfoRow(
-                label = "ISO 范围",
+                label = "Rentang ISO",
                 value = "${range.lower} - ${range.upper}"
             )
         }
 
         camera.exposureTimeRange?.let { range ->
             InfoRow(
-                label = "曝光时间范围",
+                label = "Rentang waktu pencahayaan",
                 value = "${formatExposureTime(range.lower)} - ${formatExposureTime(range.upper)}"
             )
         }
 
         InfoRow(
-            label = "曝光补偿范围",
-            value = "${camera.exposureCompensationRange.lower} - ${camera.exposureCompensationRange.upper} (步长: ${String.format("%.3f", camera.exposureCompensationStep)})"
+            label = "Rentang kompensasi pencahayaan",
+            value = "${camera.exposureCompensationRange.lower} - ${camera.exposureCompensationRange.upper} (langkah: ${String.format("%.3f", camera.exposureCompensationStep)})"
         )
 
         camera.activeArraySize?.let { rect ->
             InfoRow(
-                label = "传感器尺寸",
+                label = "Ukuran sensor",
                 value = "${rect.width()} x ${rect.height()}"
             )
         }

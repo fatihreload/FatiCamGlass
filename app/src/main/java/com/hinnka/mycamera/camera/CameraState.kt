@@ -225,11 +225,11 @@ data class CameraInfo(
      */
     fun getLensDisplayName(): String {
         val name = when (lensType) {
-            LensType.FRONT -> "前置"
-            LensType.BACK_MAIN -> "主摄 (1x)"
-            LensType.BACK_ULTRA_WIDE -> "广角 (0.5x)"
-            LensType.BACK_TELEPHOTO -> "长焦 (${String.format("%.1f", focalLength35mmEquivalent / 24f)}x)"
-            LensType.BACK_MACRO -> "微距"
+            LensType.FRONT -> "Depan"
+            LensType.BACK_MAIN -> "Utama (1x)"
+            LensType.BACK_ULTRA_WIDE -> "Sudut lebar (0.5x)"
+            LensType.BACK_TELEPHOTO -> "Telefoto (${String.format("%.1f", focalLength35mmEquivalent / 24f)}x)"
+            LensType.BACK_MACRO -> "Makro"
         }
         return if (isCustomLensId) "$name *" else name
     }

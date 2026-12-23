@@ -972,6 +972,7 @@ internal fun M3CameraLayout(
                 showEffects = true,
                 containerColor = colorScheme.surfaceContainerLow,
                 backdrop = null,
+                overlayOnPreview = true,
                 onDismiss = onCloseRecipeEditor
             )
         }

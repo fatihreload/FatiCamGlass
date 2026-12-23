@@ -6214,7 +6214,7 @@ object GalleryManager {
                     if (deleted) {
                         // PLog.d(TAG, "已清理空文件夹: ${file.absolutePath}")
                     } else {
-                        PLog.e(TAG, "无法删除文件夹 (可能权限不足): ${file.absolutePath}")
+                        PLog.e(TAG, "Tidak dapat menghapus folder (mungkin izin kurang): ${file.absolutePath}")
                     }
                 }
             }

@@ -187,9 +187,9 @@ fun BurstDetailScreen(
                                         viewModel.setMainBurstPhoto(photoData, file) { success ->
                                             isSaving = false
                                             if (success) {
-                                                Toast.makeText(context, "设置成功", Toast.LENGTH_SHORT).show()
+                                                Toast.makeText(context, "Berhasil diatur", Toast.LENGTH_SHORT).show()
                                             } else {
-                                                Toast.makeText(context, "设置失败", Toast.LENGTH_SHORT).show()
+                                                Toast.makeText(context, "Gagal mengatur", Toast.LENGTH_SHORT).show()
                                             }
                                         }
                                     }
@@ -209,7 +209,7 @@ fun BurstDetailScreen(
                                 } else {
                                     Icon(
                                         imageVector = if (isMainPhoto) Icons.Default.Star else AppIcons.StarBorder,
-                                        contentDescription = "设为主图"
+                                        contentDescription = "Jadikan foto utama"
                                     )
                                 }
                             }
@@ -288,9 +288,9 @@ fun BurstDetailScreen(
                                     viewModel.setMainBurstPhoto(photoData, file) { success ->
                                         isSaving = false
                                         if (success) {
-                                            Toast.makeText(context, "设置成功", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, "Berhasil diatur", Toast.LENGTH_SHORT).show()
                                         } else {
-                                            Toast.makeText(context, "设置失败", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, "Gagal mengatur", Toast.LENGTH_SHORT).show()
                                         }
                                     }
                                 }
@@ -308,7 +308,7 @@ fun BurstDetailScreen(
                             } else {
                                 Icon(
                                     imageVector = if (isMainPhoto) Icons.Default.Star else AppIcons.StarBorder,
-                                    contentDescription = "设为主图",
+                                    contentDescription = "Jadikan foto utama",
                                     tint = if (isMainPhoto) AccentColor else Color.White
                                 )
                             }

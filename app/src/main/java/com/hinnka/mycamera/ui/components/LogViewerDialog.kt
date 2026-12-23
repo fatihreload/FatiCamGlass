@@ -86,7 +86,7 @@ fun LogViewerDialog(
                     },
                     onClear = {
                         PLog.clearLogs()
-                        Toast.makeText(context, "日志已清空", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "Log dibersihkan", Toast.LENGTH_SHORT).show()
                         onDismiss()
                     },
                     onDismiss = onDismiss
@@ -130,13 +130,13 @@ private fun LogViewerHeader(
     ) {
         Column {
             Text(
-                text = "日志查看器",
+                text = "Penampil Log",
                 color = Color.White,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = "共 $logCount 条日志",
+                text = "Total $logCount log",
                 color = Color.White.copy(alpha = 0.6f),
                 fontSize = 12.sp
             )
@@ -168,7 +168,7 @@ private fun LogViewerHeader(
             ) {
                 Icon(
                     imageVector = Icons.Default.Clear,
-                    contentDescription = "清空日志",
+                    contentDescription = "Bersihkan log",
                     tint = Color(0xFFF44336)
                 )
             }
@@ -176,7 +176,7 @@ private fun LogViewerHeader(
             // 关闭按钮
             TextButton(onClick = onDismiss) {
                 Text(
-                    text = "关闭",
+                    text = "Tutup",
                     color = Color.White,
                     fontSize = 14.sp
                 )
@@ -257,12 +257,12 @@ private fun EmptyLogsView() {
                 fontSize = 48.sp
             )
             Text(
-                text = "暂无日志记录",
+                text = "Belum ada catatan log",
                 color = Color.White.copy(alpha = 0.6f),
                 fontSize = 16.sp
             )
             Text(
-                text = "应用运行时的日志将显示在这里",
+                text = "Log saat aplikasi berjalan akan tampil di sini",
                 color = Color.White.copy(alpha = 0.4f),
                 fontSize = 12.sp
             )

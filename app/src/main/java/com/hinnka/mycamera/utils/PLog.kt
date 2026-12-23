@@ -143,13 +143,13 @@ object PLog {
     fun getFormattedLogs(context: Context): String {
         val entries = getAllLogs()
         if (entries.isEmpty()) {
-            return "暂无日志记录"
+            return "Belum ada catatan log"
         }
 
         return buildString {
-            appendLine("=== MyCamera 日志记录 ===")
-            appendLine("导出时间: ${SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date())}")
-            appendLine("日志总数: ${entries.size}")
+            appendLine("=== Catatan Log MyCamera ===")
+            appendLine("Waktu ekspor: ${SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date())}")
+            appendLine("Jumlah log: ${entries.size}")
             appendLine("app.packageName: ${context.packageName}")
             appendLine("app.version: ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
             appendLine("app.flavor: ${BuildConfig.FLAVOR}")
@@ -160,9 +160,9 @@ object PLog {
                 val apk = File(apkPath)
                 appendLine("app.apk.sha256[${apk.name}]: ${sha256(apk) ?: "unavailable"}")
             }
-            appendLine("厂商: ${Build.MANUFACTURER}")
-            appendLine("型号: ${Build.MODEL}")
-            appendLine("Android 版本: ${Build.VERSION.RELEASE}")
+            appendLine("Produsen: ${Build.MANUFACTURER}")
+            appendLine("Model: ${Build.MODEL}")
+            appendLine("Versi Android: ${Build.VERSION.RELEASE}")
             appendLine("=".repeat(50))
             appendLine()
 
@@ -201,7 +201,7 @@ object PLog {
      */
     fun clearLogs() {
         logQueue.clear()
-        Log.i(TAG, "日志已清空")
+        Log.i(TAG, "Log dibersihkan")
     }
 
     /**

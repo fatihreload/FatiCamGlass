@@ -202,6 +202,7 @@ fun ColorRecipePanel(
     containerColor: Color = DefaultColorRecipePanelContainerColor,
     onResetAll: (() -> Unit)? = null,
     onScrubbingChange: (Boolean) -> Unit = {},
+    startOnBasic: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val isBakeable: (RecipeParam) -> Boolean = { param ->
@@ -234,7 +235,7 @@ fun ColorRecipePanel(
         }
     }
 
-    var activeTool by remember { mutableStateOf(RecipeDockTool.PALETTE) }
+    var activeTool by remember { mutableStateOf(if (startOnBasic) RecipeDockTool.BASIC else RecipeDockTool.PALETTE) }
     if (activeTool !in dockTools) {
         activeTool = dockTools.first()
     }
