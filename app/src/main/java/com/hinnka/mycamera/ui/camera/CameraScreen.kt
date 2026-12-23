@@ -2270,6 +2270,17 @@ fun CameraScreen(
                 )
             }
 
+            if (state.captureMode == CaptureMode.PHOTO && !isXpan) {
+                PortraitSelector(
+                    viewModel = viewModel,
+                    enabled = state.isVirtualApertureEnabled,
+                    aperture = state.virtualAperture,
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .padding(top = topBarBottom + 8.dp),
+                )
+            }
+
             CameraBottomControlsLayout(
                 viewfinderBottom = viewfinderTop + cardHeight,
                 capturePlacement = capturePlacement,
