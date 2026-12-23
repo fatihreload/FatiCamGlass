@@ -221,6 +221,11 @@ fun CameraTopSheet(
                     openTopEdge = true,
                     style = CameraPanelGlassStyle,
                 )
+                .border(
+                    3.dp,
+                    com.hinnka.mycamera.ui.components.MirrorRimBrush,
+                    RoundedCornerShape(bottomStart = 40.dp, bottomEnd = 40.dp),
+                )
                 // Keep the screen's top inset fixed, but measure content and side padding
                 // in the rotated viewport so landscape controls stay inside the sheet.
                 .padding(top = contentTopPadding)
@@ -867,7 +872,10 @@ private fun Modifier.quickSettingSurface(active: Boolean = false): Modifier {
     }
     return clip(QuickSettingShape)
         .iosGlass(QuickSettingShape, background)
-        .border(1.6.dp, outline, QuickSettingShape)
+        .then(
+            if (active) Modifier.border(3.dp, outline, QuickSettingShape)
+            else Modifier.border(3.dp, com.hinnka.mycamera.ui.components.MirrorRimBrush, QuickSettingShape)
+        )
 }
 
 @Composable

@@ -175,8 +175,8 @@ fun AppModalBottomSheet(
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         modifier = modifier.border(
-            1.8.dp,
-            Brush.verticalGradient(0f to Color.White.copy(alpha = 0.40f), 0.25f to Color.Transparent),
+            3.dp,
+            MirrorRimBrush,
             shape ?: SheetShape,
         ),
         sheetState = sheetState,

@@ -3306,7 +3306,7 @@ private fun ModeSwitcherItem(
             .fillMaxHeight()
             .clip(CircleShape)
             .background(capsuleBackground)
-            .border(width = 1.5.dp, color = capsuleBorder, shape = CircleShape)
+            .border(width = 3.dp, brush = com.hinnka.mycamera.ui.components.MirrorRimBrush, shape = CircleShape)
             .semantics { this.selected = selected }
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 16.dp),
