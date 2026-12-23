@@ -779,7 +779,7 @@ private fun QuickSettingGrid(
         verticalArrangement = Arrangement.spacedBy(8.dp),
         maxItemsInEachRow = columns
     ) {
-        content(Modifier.weight(1f).height(74.dp))
+        content(Modifier.weight(1f).height(66.dp))
     }
 }
 
@@ -858,8 +858,8 @@ private fun Modifier.quickSettingSurface(active: Boolean = false): Modifier {
         Color.White.copy(alpha = 0.12f)
     }
     return clip(QuickSettingShape)
-        .background(background)
-        .border(1.dp, outline, QuickSettingShape)
+        .iosGlass(QuickSettingShape, background)
+        .border(0.6.dp, outline, QuickSettingShape)
 }
 
 @Composable
@@ -909,11 +909,11 @@ private fun QuickSettingTile(
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
         Box(
             modifier = Modifier
-                .size(46.dp)
+                .size(44.dp)
                 .iosGlass(CircleShape, if (active) color.copy(alpha = 0.16f) else Color.Black.copy(alpha = 0.18f)),
             contentAlignment = Alignment.Center,
         ) { icon() }

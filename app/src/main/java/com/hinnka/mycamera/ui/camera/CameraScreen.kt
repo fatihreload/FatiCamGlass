@@ -1797,8 +1797,9 @@ fun CameraScreen(
             Card(
                 modifier = Modifier
                     .animateContentSize(alignment = Alignment.Center)
-                    .width(cardWidth)
-                    .height(cardHeight),
+                    .then(
+                        if (isXpan) Modifier.width(cardWidth).height(cardHeight) else Modifier.fillMaxSize()
+                    ),
                 shape = classicViewfinderShape,
                 colors = CardDefaults.cardColors(containerColor = Color.Black)
             ) {

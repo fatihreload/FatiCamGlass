@@ -16,12 +16,13 @@ fun Modifier.iosGlass(shape: Shape, base: Color): Modifier = this
         shape,
     )
     .border(
-        0.8.dp,
+        1.2.dp,
         Brush.linearGradient(
             listOf(
-                Color.White.copy(alpha = 0.55f),
+                Color.White.copy(alpha = 0.90f),
+                Color.White.copy(alpha = 0.20f),
                 Color.White.copy(alpha = 0.08f),
-                Color.White.copy(alpha = 0.30f),
+                Color.White.copy(alpha = 0.65f),
             )
         ),
         shape,
