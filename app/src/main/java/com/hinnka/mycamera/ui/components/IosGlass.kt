@@ -31,3 +31,24 @@ val MirrorRimBrush: Brush = Brush.sweepGradient(
     0.91f to Color.White,
     1.00f to Color(0xFF8A93A6),
 )
+
+/** Specular rim of a liquid glass element: lit from the top-left, with a faint bounce at the bottom-right. */
+val LiquidRimBrush: Brush = Brush.linearGradient(
+    0.00f to Color.White.copy(alpha = 0.65f),
+    0.35f to Color.White.copy(alpha = 0.10f),
+    0.65f to Color.White.copy(alpha = 0.06f),
+    1.00f to Color.White.copy(alpha = 0.40f),
+)
+
+/** Translucent glass body for elements sitting on top of a liquid glass panel. */
+fun Modifier.liquidPill(shape: Shape, base: Color): Modifier = this
+    .background(base, shape)
+    .background(
+        Brush.verticalGradient(
+            0.0f to Color.White.copy(alpha = 0.14f),
+            0.5f to Color.White.copy(alpha = 0.02f),
+            1.0f to Color.White.copy(alpha = 0.07f),
+        ),
+        shape,
+    )
+    .border(1.dp, LiquidRimBrush, shape)

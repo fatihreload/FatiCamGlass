@@ -421,6 +421,7 @@ fun CameraScreen(
     ) { if (it) 1f else 0f }
     val capturePlacement = remember(filterPanelExpansion) { CameraCapturePlacement(filterPanelExpansion) }
     val settingsPanelVisibility = remember { MutableTransitionState(false) }
+    val controlsSheetVisibility = remember { MutableTransitionState(false) }
     // The look browser changes the space below the viewfinder. Quick settings overlay it from above.
     val filterPanelVisible = filterPanelTransition.currentState ||
         filterPanelTransition.targetState || filterPanelTransition.isRunning
@@ -429,7 +430,8 @@ fun CameraScreen(
     val showShootingControls = (activePanel == ActivePanel.NONE || activePanel == ActivePanel.SETTINGS) &&
         !filterPanelVisible
     val glassPanelVisible = activePanel != ActivePanel.NONE || filterPanelVisible ||
-        settingsPanelVisibility.currentState || !settingsPanelVisibility.isIdle
+        settingsPanelVisibility.currentState || !settingsPanelVisibility.isIdle ||
+        controlsSheetVisibility.currentState || controlsSheetVisibility.targetState
     val isM3Ui = LocalCameraUiStyle.current == CameraUiStyle.MATERIAL3
     val classicViewfinderRoundedCorners by preferenceValue { it.classicViewfinderRoundedCorners }
     val panelBackdrop = rememberCameraPanelBackdrop(
@@ -2395,6 +2397,8 @@ fun CameraScreen(
 
             M3CameraControlsSheet(
                 visible = !isProShootingMode && showClassicControlsSheet,
+                visibilityState = controlsSheetVisibility,
+                backdrop = panelBackdrop,
                 state = state,
                 viewModel = viewModel,
                 selectedParameter = classicControlsParameter,

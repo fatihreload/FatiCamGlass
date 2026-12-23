@@ -4,6 +4,7 @@ import android.hardware.camera2.CameraMetadata
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -30,11 +31,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -58,6 +61,10 @@ import com.hinnka.mycamera.camera.CameraState
 import com.hinnka.mycamera.camera.MeteringMode
 import com.hinnka.mycamera.data.CameraUiStyle
 import com.hinnka.mycamera.ui.camera.CameraParameter
+import com.hinnka.mycamera.ui.components.CameraPanelGlassStyle
+import com.hinnka.mycamera.ui.components.LiquidGlassBackdrop
+import com.hinnka.mycamera.ui.components.liquidGlassBackground
+import com.hinnka.mycamera.ui.components.liquidPill
 import com.hinnka.mycamera.ui.camera.MeteringModeIcon
 import com.hinnka.mycamera.ui.camera.defaultResetValue
 import com.hinnka.mycamera.ui.camera.labelRes
@@ -102,6 +109,8 @@ private fun CameraState.isParameterManuallyModified(parameter: CameraParameter):
 @Composable
 internal fun M3CameraControlsSheet(
     visible: Boolean,
+    visibilityState: MutableTransitionState<Boolean>,
+    backdrop: LiquidGlassBackdrop,
     state: CameraState,
     viewModel: CameraViewModel,
     selectedParameter: CameraParameter,
@@ -112,9 +121,8 @@ internal fun M3CameraControlsSheet(
 ) {
     val isM3 = LocalCameraUiStyle.current == CameraUiStyle.MATERIAL3
     val colorScheme = MaterialTheme.colorScheme
-    val sheetSurfaceColor = if (isM3) colorScheme.surfaceContainerLow.copy(alpha = 0.40f) else Color(0xFF141414).copy(alpha = 0.38f)
-    val cardSurfaceColor = if (isM3) colorScheme.surfaceContainerHigh.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.12f)
-    val rulerTrackColor = if (isM3) colorScheme.surfaceContainerLow.copy(alpha = 0.3f) else Color.Black.copy(alpha = 0.3f)
+    val cardSurfaceColor = Color.White.copy(alpha = 0.06f)
+    val rulerTrackColor = Color.Black.copy(alpha = 0.18f)
     val dragHandleColor = if (isM3) colorScheme.outlineVariant else Color.White.copy(alpha = 0.24f)
 
     val availableParameters = remember(
@@ -164,8 +172,9 @@ internal fun M3CameraControlsSheet(
         }
     }
 
+    visibilityState.targetState = visible
     AnimatedVisibility(
-        visible = visible,
+        visibleState = visibilityState,
         enter = slideInVertically(
             animationSpec = M3Motion.defaultSpatial(),
             initialOffsetY = { it }
@@ -176,7 +185,7 @@ internal fun M3CameraControlsSheet(
         ) + fadeOut(M3Motion.fastEffects()),
         modifier = modifier
     ) {
-        Surface(
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .pointerInput(Unit) { detectTapGestures { } }
@@ -189,12 +198,15 @@ internal fun M3CameraControlsSheet(
                             if (dragTotal > 56.dp.toPx()) onDismiss()
                         }
                     )
-                },
-            shape = RoundedCornerShape(topStart = if (isM3) 28.dp else 24.dp, topEnd = if (isM3) 28.dp else 24.dp),
-            color = sheetSurfaceColor,
-            border = androidx.compose.foundation.BorderStroke(3.dp, com.hinnka.mycamera.ui.components.MirrorRimBrush),
-            tonalElevation = if (isM3) 3.dp else 0.dp
+                }
+                .liquidGlassBackground(
+                    backdrop = backdrop,
+                    cornerRadius = 28.dp,
+                    openBottomEdge = true,
+                    style = CameraPanelGlassStyle,
+                )
         ) {
+          CompositionLocalProvider(LocalContentColor provides Color.White) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -291,10 +303,10 @@ internal fun M3CameraControlsSheet(
                             val isEvLockedByManualExposure =
                                 parameter == CameraParameter.EXPOSURE_COMPENSATION && !state.isAutoExposure
 
-                            Surface(
-                                shape = RoundedCornerShape(if (isM3) 20.dp else 16.dp),
-                                color = cardSurfaceColor,
-                                modifier = Modifier.fillMaxWidth()
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .liquidPill(RoundedCornerShape(24.dp), cardSurfaceColor)
                             ) {
                                 M3ParameterControlBody(
                                     parameter = parameter,
@@ -428,6 +440,7 @@ internal fun M3CameraControlsSheet(
                     }
                 }
             }
+          }
         }
     }
 }
@@ -455,9 +468,8 @@ private fun M3ControlsTabPill(
     val containerColor by animateColorAsState(
         targetValue = when {
             isWarning -> colorScheme.errorContainer
-            selected -> colorScheme.secondaryContainer
-            isM3 -> colorScheme.surfaceContainerHigh
-            else -> Color(0xFF222222)
+            selected -> colorScheme.secondaryContainer.copy(alpha = 0.55f)
+            else -> Color.Black.copy(alpha = 0.22f)
         },
         animationSpec = M3Motion.fastEffects(),
         label = "m3ControlsTabBg"
@@ -476,10 +488,11 @@ private fun M3ControlsTabPill(
     Surface(
         onClick = onClick,
         shape = CircleShape,
-        color = containerColor,
+        color = Color.Transparent,
         contentColor = contentColor,
         modifier = Modifier
             .heightIn(min = 34.dp)
+            .liquidPill(CircleShape, containerColor)
             .semantics { this.selected = selected }
     ) {
         Row(
@@ -515,7 +528,7 @@ private fun M3MeteringModeSelector(
 ) {
     val isM3 = LocalCameraUiStyle.current == CameraUiStyle.MATERIAL3
     val colorScheme = MaterialTheme.colorScheme
-    val unselectedBg = if (isM3) colorScheme.surfaceContainerHigh.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.12f)
+    val unselectedBg = Color.White.copy(alpha = 0.08f)
     val unselectedFg = if (isM3) colorScheme.onSurfaceVariant else Color.White.copy(alpha = 0.72f)
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -548,7 +561,7 @@ private fun M3MeteringModeSelector(
                 val isSelected = mode == selectedMode
                 val bgColor by animateColorAsState(
                     targetValue = if (isSelected) {
-                        colorScheme.primaryContainer
+                        colorScheme.primaryContainer.copy(alpha = 0.6f)
                     } else {
                         unselectedBg
                     },
@@ -569,8 +582,9 @@ private fun M3MeteringModeSelector(
                 Column(
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(bgColor.copy(alpha = alpha))
+                        .clip(RoundedCornerShape(18.dp))
+                        // Scale the existing alpha; replacing it turned the translucent cards solid white.
+                        .liquidPill(RoundedCornerShape(18.dp), bgColor.copy(alpha = bgColor.alpha * alpha))
                         .semantics { selected = isSelected }
                         .clickable(
                             enabled = enabled,
@@ -594,7 +608,8 @@ private fun M3MeteringModeSelector(
                             lineHeight = 12.sp
                         ),
                         fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
-                        maxLines = 1,
+                        minLines = 2,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Center
                     )
@@ -614,7 +629,7 @@ private fun M3WhiteBalanceKelvinPresets(
 ) {
     val isM3 = LocalCameraUiStyle.current == CameraUiStyle.MATERIAL3
     val colorScheme = MaterialTheme.colorScheme
-    val unselectedBg = if (isM3) colorScheme.surfaceContainerHigh.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.12f)
+    val unselectedBg = Color.White.copy(alpha = 0.08f)
     val unselectedFg = if (isM3) colorScheme.onSurfaceVariant else Color.White.copy(alpha = 0.72f)
     val presets = remember(minKelvin, maxKelvin) {
         QuickKelvinPresets.filter { it in minKelvin..maxKelvin }
@@ -630,11 +645,15 @@ private fun M3WhiteBalanceKelvinPresets(
             Surface(
                 onClick = { onSelectKelvin(kelvin) },
                 shape = CircleShape,
-                color = if (isSelected) colorScheme.primaryContainer else unselectedBg,
+                color = Color.Transparent,
                 contentColor = if (isSelected) colorScheme.onPrimaryContainer else unselectedFg,
                 modifier = Modifier
                     .weight(1f)
                     .height(34.dp)
+                    .liquidPill(
+                        CircleShape,
+                        if (isSelected) colorScheme.primaryContainer.copy(alpha = 0.6f) else unselectedBg
+                    )
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Text(

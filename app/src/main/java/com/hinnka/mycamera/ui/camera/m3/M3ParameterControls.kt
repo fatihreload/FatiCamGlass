@@ -1,5 +1,8 @@
 package com.hinnka.mycamera.ui.camera.m3
 
+import androidx.compose.foundation.BorderStroke
+import com.hinnka.mycamera.ui.components.LiquidRimBrush
+import com.hinnka.mycamera.ui.components.liquidPill
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.rememberSplineBasedDecay
@@ -492,13 +495,15 @@ internal fun M3ParameterControlBody(
                     style = MaterialTheme.typography.labelLarge,
                     color = colorScheme.onSurfaceVariant
                 )
+                val valueColor = when {
+                    isWarning -> colorScheme.errorContainer
+                    isAutoMode -> colorScheme.primaryContainer
+                    else -> colorScheme.primary
+                }
                 Surface(
                     shape = CircleShape,
-                    color = when {
-                        isWarning -> colorScheme.errorContainer
-                        isAutoMode -> colorScheme.primaryContainer
-                        else -> colorScheme.primary
-                    },
+                    color = if (isM3) valueColor else Color.Transparent,
+                    modifier = if (isM3) Modifier else Modifier.liquidPill(CircleShape, valueColor.copy(alpha = 0.6f)),
                     contentColor = when {
                         isWarning -> colorScheme.onErrorContainer
                         isAutoMode -> colorScheme.onPrimaryContainer
@@ -531,7 +536,7 @@ internal fun M3ParameterControlBody(
                                 style = MaterialTheme.typography.labelMedium
                             )
                         },
-                        border = null,
+                        border = if (isM3) null else BorderStroke(1.dp, LiquidRimBrush),
                         colors = FilterChipDefaults.filterChipColors(
                             containerColor = chipUnselectedBg,
                             labelColor = chipUnselectedFg
@@ -558,7 +563,7 @@ internal fun M3ParameterControlBody(
                                 style = MaterialTheme.typography.labelMedium.tabularNumerals()
                             )
                         },
-                        border = null,
+                        border = if (isM3) null else BorderStroke(1.dp, LiquidRimBrush),
                         colors = FilterChipDefaults.filterChipColors(
                             containerColor = chipUnselectedBg,
                             labelColor = chipUnselectedFg,
@@ -586,7 +591,7 @@ internal fun M3ParameterControlBody(
                                 style = MaterialTheme.typography.labelMedium
                             )
                         },
-                        border = null,
+                        border = if (isM3) null else BorderStroke(1.dp, LiquidRimBrush),
                         colors = FilterChipDefaults.filterChipColors(
                             containerColor = chipUnselectedBg,
                             labelColor = chipUnselectedFg,
@@ -627,7 +632,10 @@ internal fun M3ParameterControlBody(
                         .fillMaxWidth()
                         .height(rulerHeight)
                         .clip(CircleShape)
-                        .background(effectiveRulerTrackColor)
+                        .then(
+                            if (isM3) Modifier.background(effectiveRulerTrackColor)
+                            else Modifier.liquidPill(CircleShape, effectiveRulerTrackColor)
+                        )
                         .clipToBounds()
                         .semantics {
                             stateDescription = displayedValueLabel
