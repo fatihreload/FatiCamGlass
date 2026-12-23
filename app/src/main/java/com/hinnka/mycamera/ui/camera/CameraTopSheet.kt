@@ -409,11 +409,13 @@ fun CameraTopSheet(
                     }
                 )
 
+            }
+
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 12.dp)
-                        .height(48.dp)
+                        .padding(vertical = 8.dp)
+                        .height(44.dp)
                         .quickSettingSurface()
                         .clickable(role = Role.Button, onClick = onMoreSettingsClick)
                         .padding(horizontal = 12.dp),
@@ -440,7 +442,6 @@ fun CameraTopSheet(
                         modifier = Modifier.size(18.dp)
                     )
                 }
-            }
         }
     }
 
@@ -778,7 +779,7 @@ private fun QuickSettingGrid(
         verticalArrangement = Arrangement.spacedBy(8.dp),
         maxItemsInEachRow = columns
     ) {
-        content(Modifier.weight(1f).height(88.dp))
+        content(Modifier.weight(1f).height(74.dp))
     }
 }
 
@@ -908,11 +909,11 @@ private fun QuickSettingTile(
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Box(
             modifier = Modifier
-                .size(56.dp)
+                .size(46.dp)
                 .iosGlass(CircleShape, if (active) color.copy(alpha = 0.16f) else Color.Black.copy(alpha = 0.18f)),
             contentAlignment = Alignment.Center,
         ) { icon() }
