@@ -112,9 +112,9 @@ internal fun M3CameraControlsSheet(
 ) {
     val isM3 = LocalCameraUiStyle.current == CameraUiStyle.MATERIAL3
     val colorScheme = MaterialTheme.colorScheme
-    val sheetSurfaceColor = if (isM3) colorScheme.surfaceContainerLow.copy(alpha = 0.96f) else Color(0xFF141414).copy(alpha = 0.95f)
-    val cardSurfaceColor = if (isM3) colorScheme.surfaceContainerHigh else Color(0xFF202020)
-    val rulerTrackColor = if (isM3) colorScheme.surfaceContainerLow else Color(0xFF141414)
+    val sheetSurfaceColor = if (isM3) colorScheme.surfaceContainerLow.copy(alpha = 0.40f) else Color(0xFF141414).copy(alpha = 0.38f)
+    val cardSurfaceColor = if (isM3) colorScheme.surfaceContainerHigh.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.12f)
+    val rulerTrackColor = if (isM3) colorScheme.surfaceContainerLow.copy(alpha = 0.3f) else Color.Black.copy(alpha = 0.3f)
     val dragHandleColor = if (isM3) colorScheme.outlineVariant else Color.White.copy(alpha = 0.24f)
 
     val availableParameters = remember(
@@ -192,6 +192,7 @@ internal fun M3CameraControlsSheet(
                 },
             shape = RoundedCornerShape(topStart = if (isM3) 28.dp else 24.dp, topEnd = if (isM3) 28.dp else 24.dp),
             color = sheetSurfaceColor,
+            border = androidx.compose.foundation.BorderStroke(3.dp, com.hinnka.mycamera.ui.components.MirrorRimBrush),
             tonalElevation = if (isM3) 3.dp else 0.dp
         ) {
             Column(
@@ -514,7 +515,7 @@ private fun M3MeteringModeSelector(
 ) {
     val isM3 = LocalCameraUiStyle.current == CameraUiStyle.MATERIAL3
     val colorScheme = MaterialTheme.colorScheme
-    val unselectedBg = if (isM3) colorScheme.surfaceContainerHigh else Color(0xFF202020)
+    val unselectedBg = if (isM3) colorScheme.surfaceContainerHigh.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.12f)
     val unselectedFg = if (isM3) colorScheme.onSurfaceVariant else Color.White.copy(alpha = 0.72f)
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -613,7 +614,7 @@ private fun M3WhiteBalanceKelvinPresets(
 ) {
     val isM3 = LocalCameraUiStyle.current == CameraUiStyle.MATERIAL3
     val colorScheme = MaterialTheme.colorScheme
-    val unselectedBg = if (isM3) colorScheme.surfaceContainerHigh else Color(0xFF202020)
+    val unselectedBg = if (isM3) colorScheme.surfaceContainerHigh.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.12f)
     val unselectedFg = if (isM3) colorScheme.onSurfaceVariant else Color.White.copy(alpha = 0.72f)
     val presets = remember(minKelvin, maxKelvin) {
         QuickKelvinPresets.filter { it in minKelvin..maxKelvin }

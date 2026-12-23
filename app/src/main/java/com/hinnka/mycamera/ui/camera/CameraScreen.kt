@@ -1,5 +1,8 @@
 package com.hinnka.mycamera.ui.camera
 
+import com.hinnka.mycamera.video.TimeLapse
+import com.hinnka.mycamera.ml.DepthModelManager
+import android.widget.Toast
 import com.hinnka.mycamera.model.forXpan
 import com.hinnka.mycamera.ui.components.iosGlass
 import androidx.compose.runtime.mutableStateListOf
@@ -155,7 +158,15 @@ internal enum class CameraShootingMode {
     VIDEO,
     PHOTO,
     PORTRAIT,
+    CINEMATIC,
+    SLOW_MOTION,
     ULTRA_HIGH_RESOLUTION
+}
+
+/** Portrait, cinematic and slow motion are presets on top of the photo or video mode. */
+internal object ExtraMode {
+    var current by mutableStateOf<CameraShootingMode?>(null)
+    var videoBefore: Pair<VideoFpsPreset, VideoAspectRatio>? = null
 }
 
 internal val CameraState.canChangeUltraHighResolutionMode: Boolean
@@ -793,7 +804,7 @@ fun CameraScreen(
         runPreviewTransition { viewModel.switchCamera() }
     }
 
-    fun setShootingModeWithPreviewTransition(mode: CameraShootingMode) {
+    fun applyShootingMode(mode: CameraShootingMode) {
         if (mode == CameraShootingMode.PROFESSIONAL && !state.isRawSupported) return
         val targetUltraHighResolution = mode == CameraShootingMode.ULTRA_HIGH_RESOLUTION
         if (targetUltraHighResolution && !state.ultraHighResolutionSupported) return
@@ -806,6 +817,8 @@ fun CameraScreen(
             CameraShootingMode.ULTRA_HIGH_RESOLUTION,
             CameraShootingMode.PHOTO -> CaptureMode.PHOTO
             CameraShootingMode.PORTRAIT -> CaptureMode.PORTRAIT
+            CameraShootingMode.CINEMATIC,
+            CameraShootingMode.SLOW_MOTION,
             CameraShootingMode.VIDEO -> CaptureMode.VIDEO
         }
         val targetUseRaw = when (mode) {
@@ -813,6 +826,8 @@ fun CameraScreen(
             CameraShootingMode.PHOTO,
             CameraShootingMode.PORTRAIT -> false
             CameraShootingMode.ULTRA_HIGH_RESOLUTION,
+            CameraShootingMode.CINEMATIC,
+            CameraShootingMode.SLOW_MOTION,
             CameraShootingMode.VIDEO -> null
         }
         if (
@@ -829,6 +844,50 @@ fun CameraScreen(
             }
             viewModel.setShootingMode(targetCaptureMode, targetUseRaw, ultraHighResolution = targetUltraHighResolution)
         }
+    }
+
+    fun setShootingModeWithPreviewTransition(mode: CameraShootingMode) {
+        if (state.videoRecordingState.isRecording) return
+        if (mode == CameraShootingMode.PORTRAIT && !DepthModelManager.isInstalled(context)) {
+            Toast.makeText(context, "Unduh dulu model kedalaman: Pengaturan > Virtual Aperture", Toast.LENGTH_LONG).show()
+            return
+        }
+        // Undo whatever the previous preset changed.
+        when (ExtraMode.current) {
+            CameraShootingMode.PORTRAIT -> viewModel.setDefaultVirtualAperture(0f)
+            CameraShootingMode.CINEMATIC, CameraShootingMode.SLOW_MOTION -> {
+                ExtraMode.videoBefore?.let { (fps, ratio) ->
+                    viewModel.setVideoFps(fps)
+                    viewModel.setVideoAspectRatio(ratio)
+                }
+                TimeLapse.speed = 1
+            }
+            else -> {}
+        }
+        ExtraMode.current = null
+        when (mode) {
+            CameraShootingMode.PORTRAIT -> {
+                applyShootingMode(CameraShootingMode.PHOTO)
+                viewModel.setDefaultVirtualAperture(2f)
+            }
+            CameraShootingMode.CINEMATIC, CameraShootingMode.SLOW_MOTION -> {
+                ExtraMode.videoBefore = state.videoConfig.fps to state.videoConfig.aspectRatio
+                applyShootingMode(CameraShootingMode.VIDEO)
+                if (mode == CameraShootingMode.CINEMATIC) {
+                    viewModel.setVideoFps(VideoFpsPreset.FPS_24)
+                    viewModel.setVideoAspectRatio(VideoAspectRatio.RATIO_21_9)
+                } else {
+                    state.videoCapabilities.availableFps.filter { it.fps >= 50 }.maxByOrNull { it.fps }
+                        ?.let(viewModel::setVideoFps)
+                    TimeLapse.speed = TimeLapse.SLOW_MOTION
+                }
+            }
+            else -> {
+                applyShootingMode(mode)
+                return
+            }
+        }
+        ExtraMode.current = mode
     }
 
     fun presetTargetAspectRatio(preset: CameraPreset?): AspectRatio {
@@ -2236,11 +2295,10 @@ fun CameraScreen(
 
             topBar()
 
-            if (state.captureMode == CaptureMode.VIDEO) {
+            if (state.captureMode == CaptureMode.VIDEO && ExtraMode.current == null) {
                 TimeLapseSelector(
                     isRecording = state.videoRecordingState.isRecording,
-                    slowMotionFps = state.videoCapabilities.availableFps
-                        .filter { it.fps >= 50 }.maxByOrNull { it.fps },
+                    slowMotionFps = null,
                     currentFps = state.videoConfig.fps,
                     onFpsChange = viewModel::setVideoFps,
                     modifier = Modifier
@@ -2264,17 +2322,7 @@ fun CameraScreen(
                 )
             }
 
-            if (state.captureMode == CaptureMode.VIDEO) {
-                CinematicChip(
-                    viewModel = viewModel,
-                    state = state,
-                    modifier = Modifier
-                        .align(Alignment.TopCenter)
-                        .padding(top = viewfinderTopOverlayPadding + 56.dp),
-                )
-            }
-
-            if (state.captureMode == CaptureMode.PHOTO && !isXpan) {
+            if (ExtraMode.current == CameraShootingMode.PORTRAIT && state.captureMode == CaptureMode.PHOTO && !isXpan) {
                 PortraitSelector(
                     viewModel = viewModel,
                     enabled = state.isVirtualApertureEnabled,
@@ -2771,7 +2819,9 @@ private fun Controls(
                 val showUltraHighResolution = state.ultraHighResolutionSupported || state.ultraHighResolutionEnabled
                 key(showUltraHighResolution) {
                     CaptureModeSwitcher(
-                        shootingMode = when {
+                        shootingMode = ExtraMode.current?.takeIf {
+                            (state.captureMode == CaptureMode.VIDEO) != (it == CameraShootingMode.PORTRAIT)
+                        } ?: when {
                             state.captureMode == CaptureMode.VIDEO -> CameraShootingMode.VIDEO
                             state.captureMode == CaptureMode.PORTRAIT && CaptureMode.PORTRAIT.isAvailable ->
                                 CameraShootingMode.PORTRAIT
@@ -2780,6 +2830,9 @@ private fun Controls(
                             else -> CameraShootingMode.PHOTO
                         },
                         professionalModeEnabled = state.isRawSupported,
+                        cinematicAvailable = VideoFpsPreset.FPS_24 in state.videoCapabilities.availableFps &&
+                            VideoAspectRatio.RATIO_21_9 in state.videoCapabilities.availableAspectRatios,
+                        slowMotionAvailable = state.videoCapabilities.availableFps.any { it.fps >= 50 },
                         showUltraHighResolution = showUltraHighResolution,
                         ultraHighResolutionModeEnabled = state.ultraHighResolutionSupported &&
                             state.canChangeUltraHighResolutionMode,
@@ -3134,15 +3187,19 @@ internal fun rememberPhotoCaptureProgress(progress: PhotoCaptureProgress?): Stat
 private fun CaptureModeSwitcher(
     shootingMode: CameraShootingMode,
     professionalModeEnabled: Boolean,
+    cinematicAvailable: Boolean,
+    slowMotionAvailable: Boolean,
     showUltraHighResolution: Boolean,
     ultraHighResolutionModeEnabled: Boolean,
     enabled: Boolean,
     onModeSelected: (CameraShootingMode) -> Unit
 ) {
-    val modes = remember(showUltraHighResolution) {
+    val modes = remember(showUltraHighResolution, cinematicAvailable, slowMotionAvailable) {
         CameraShootingMode.entries.filter { mode ->
             when (mode) {
-                CameraShootingMode.PORTRAIT -> CaptureMode.PORTRAIT.isAvailable
+                CameraShootingMode.PORTRAIT -> true
+                CameraShootingMode.CINEMATIC -> cinematicAvailable
+                CameraShootingMode.SLOW_MOTION -> slowMotionAvailable
                 CameraShootingMode.ULTRA_HIGH_RESOLUTION -> showUltraHighResolution
                 else -> true
             }
@@ -3153,7 +3210,7 @@ private fun CaptureModeSwitcher(
     val currentOnModeSelected by rememberUpdatedState(onModeSelected)
     val scope = rememberCoroutineScope()
     // Item centres in row coordinates, filled in by onPlaced.
-    val itemCenters = remember { mutableStateListOf(*Array(modes.size) { Float.NaN }) }
+    val itemCenters = remember(modes) { mutableStateListOf(*Array(modes.size) { Float.NaN }) }
     // Horizontal offset of the row inside the switcher, in px.
     val rowOffset = remember { Animatable(0f) }
     var positioned by remember { mutableStateOf(false) }
@@ -3269,6 +3326,8 @@ internal val CameraShootingMode.labelRes: Int
         CameraShootingMode.PROFESSIONAL -> R.string.capture_mode_professional
         CameraShootingMode.PHOTO -> R.string.capture_mode_photo
         CameraShootingMode.PORTRAIT -> R.string.capture_mode_portrait
+        CameraShootingMode.CINEMATIC -> R.string.capture_mode_cinematic
+        CameraShootingMode.SLOW_MOTION -> R.string.capture_mode_slow_motion
         CameraShootingMode.ULTRA_HIGH_RESOLUTION -> R.string.capture_mode_ultra_high_resolution
         CameraShootingMode.VIDEO -> R.string.capture_mode_video
     }

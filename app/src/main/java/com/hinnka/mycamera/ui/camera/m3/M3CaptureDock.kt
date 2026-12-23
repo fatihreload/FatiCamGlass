@@ -853,6 +853,7 @@ private fun M3CaptureModeSwitcher(
         CameraShootingMode.entries.filter { mode ->
             when (mode) {
                 CameraShootingMode.PORTRAIT -> CaptureMode.PORTRAIT.isAvailable
+                CameraShootingMode.CINEMATIC, CameraShootingMode.SLOW_MOTION -> false
                 CameraShootingMode.ULTRA_HIGH_RESOLUTION -> showUltraHighResolution
                 else -> true
             }

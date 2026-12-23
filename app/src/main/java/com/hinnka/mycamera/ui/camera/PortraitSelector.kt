@@ -23,19 +23,7 @@ import kotlin.math.abs
 /** Portrait switch built on the app's virtual aperture (background blur added to the photo). */
 @Composable
 fun PortraitSelector(viewModel: CameraViewModel, enabled: Boolean, aperture: Float, modifier: Modifier = Modifier) {
-    val context = LocalContext.current
     Row(modifier.iosGlass(CircleShape, Color.Black.copy(alpha = 0.25f)).padding(3.dp)) {
-        PortraitChip("Potret", enabled) {
-            when {
-                enabled -> viewModel.setDefaultVirtualAperture(0f)
-                DepthModelManager.isInstalled(context) -> viewModel.setDefaultVirtualAperture(2f)
-                else -> Toast.makeText(
-                    context,
-                    "Unduh dulu model kedalaman: Pengaturan > Virtual Aperture",
-                    Toast.LENGTH_LONG,
-                ).show()
-            }
-        }
         if (enabled) {
             listOf(1.4f, 2f, 2.8f, 4f).forEach { value ->
                 PortraitChip("f/${value.toString().removeSuffix(".0")}", abs(aperture - value) < 0.05f) {
