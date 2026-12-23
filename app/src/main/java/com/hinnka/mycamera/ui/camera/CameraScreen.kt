@@ -2255,6 +2255,15 @@ fun CameraScreen(
                 )
             }
 
+            if (state.captureMode == CaptureMode.PHOTO && !isXpan) {
+                NightModeChip(
+                    viewModel = viewModel,
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .padding(top = topBarBottom + 8.dp),
+                )
+            }
+
             CameraBottomControlsLayout(
                 viewfinderBottom = viewfinderTop + cardHeight,
                 capturePlacement = capturePlacement,
