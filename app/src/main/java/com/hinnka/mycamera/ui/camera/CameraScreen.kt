@@ -2239,6 +2239,10 @@ fun CameraScreen(
             if (state.captureMode == CaptureMode.VIDEO) {
                 TimeLapseSelector(
                     isRecording = state.videoRecordingState.isRecording,
+                    slowMotionFps = state.videoCapabilities.availableFps
+                        .filter { it.fps >= 50 }.maxByOrNull { it.fps },
+                    currentFps = state.videoConfig.fps,
+                    onFpsChange = viewModel::setVideoFps,
                     modifier = Modifier
                         .align(Alignment.TopCenter)
                         .padding(top = viewfinderTopOverlayPadding + 8.dp),
@@ -3302,7 +3306,7 @@ private fun ModeSwitcherItem(
             .fillMaxHeight()
             .clip(CircleShape)
             .background(capsuleBackground)
-            .border(width = 0.5.dp, color = capsuleBorder, shape = CircleShape)
+            .border(width = 1.5.dp, color = capsuleBorder, shape = CircleShape)
             .semantics { this.selected = selected }
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 16.dp),

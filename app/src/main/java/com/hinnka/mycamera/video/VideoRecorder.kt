@@ -179,6 +179,7 @@ class VideoRecorder(
     @Volatile
     private var audioEnabled = true
     private var timeLapseFactor = 1
+    private var slowMotionFactor = 1
     private var lastTimeLapseFrameNs = Long.MIN_VALUE
     private var pendingVideoSamples = mutableListOf<EncodedSample>()
     private var pendingAudioSamples = mutableListOf<EncodedSample>()
@@ -297,7 +298,8 @@ class VideoRecorder(
             runBlocking(renderDispatcher) {
                 initializeRealtimeRenderer(isFrameOpticallyInverted)
             }
-            timeLapseFactor = TimeLapse.speed
+            timeLapseFactor = TimeLapse.speed.coerceAtLeast(1)
+            slowMotionFactor = if (TimeLapse.speed == TimeLapse.SLOW_MOTION && fps >= 50) 2 else 1
             lastTimeLapseFrameNs = Long.MIN_VALUE
             // Keep one frame per interval; half a source frame of slack absorbs timestamp jitter.
             val keepIntervalNs = (timeLapseFactor - 0.5) * 1_000_000_000.0 / fps.coerceAtLeast(1)
@@ -309,7 +311,7 @@ class VideoRecorder(
             }
             createMuxer()
             // Time-lapse videos are silent.
-            audioEnabled = timeLapseFactor == 1 && initAudioEncoder(startLoop = false)
+            audioEnabled = timeLapseFactor == 1 && slowMotionFactor == 1 && initAudioEncoder(startLoop = false)
             startVideoDrain()
         } catch (e: Exception) {
             PLog.e(TAG, "Failed to prepare video recording before start", e)
@@ -1535,7 +1537,7 @@ class VideoRecorder(
             }
             info.presentationTimeUs - originUs -
                 pausedDurationBetweenLocked(originUs, info.presentationTimeUs)
-        }.let { it / timeLapseFactor }
+        }.let { it * slowMotionFactor / timeLapseFactor }
         val lastPresentationTimeUs = if (isVideo) {
             lastMuxedVideoPresentationTimeUs
         } else {

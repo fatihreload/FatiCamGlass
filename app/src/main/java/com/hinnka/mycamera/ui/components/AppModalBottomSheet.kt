@@ -175,7 +175,7 @@ fun AppModalBottomSheet(
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         modifier = modifier.border(
-            0.8.dp,
+            1.8.dp,
             Brush.verticalGradient(0f to Color.White.copy(alpha = 0.40f), 0.25f to Color.Transparent),
             shape ?: SheetShape,
         ),

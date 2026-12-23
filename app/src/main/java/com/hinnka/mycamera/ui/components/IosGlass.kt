@@ -16,7 +16,7 @@ fun Modifier.iosGlass(shape: Shape, base: Color): Modifier = this
         shape,
     )
     .border(
-        1.2.dp,
+        2.2.dp,
         Brush.linearGradient(
             listOf(
                 Color.White.copy(alpha = 0.90f),

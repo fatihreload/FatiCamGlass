@@ -859,7 +859,7 @@ private fun Modifier.quickSettingSurface(active: Boolean = false): Modifier {
     }
     return clip(QuickSettingShape)
         .iosGlass(QuickSettingShape, background)
-        .border(0.6.dp, outline, QuickSettingShape)
+        .border(1.6.dp, outline, QuickSettingShape)
 }
 
 @Composable
