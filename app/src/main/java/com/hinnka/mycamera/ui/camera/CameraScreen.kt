@@ -1,5 +1,6 @@
 package com.hinnka.mycamera.ui.camera
 
+import com.hinnka.mycamera.model.forXpan
 import com.hinnka.mycamera.ui.components.iosGlass
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.layout.onPlaced
@@ -1500,7 +1501,7 @@ fun CameraScreen(
                             currentLut = currentLutLook.config,
                             enginePreviewSettings = viewModel.currentEnginePreviewSettings,
                             baselineColorRecipeParams = currentBaselineRecipeParams,
-                            colorRecipeParams = previewRecipeParams,
+                            colorRecipeParams = previewRecipeParams.forXpan(isXpan),
                             focusPoint = state.focusPoint,
                             meteringPoint = state.meteringPoint,
                             canMoveMeteringPoint = state.canSetMeteringPoint &&
@@ -2236,6 +2237,21 @@ fun CameraScreen(
                     modifier = Modifier
                         .align(Alignment.TopCenter)
                         .padding(top = viewfinderTopOverlayPadding + 8.dp),
+                )
+            }
+
+            if (isXpan) {
+                val mainFocal = state.availableCameras
+                    .find { it.lensType == LensType.BACK_MAIN }
+                    ?.focalLength35mmEquivalent ?: 0f
+                XpanSelector(
+                    // Focal presets are relative to the rear main camera.
+                    mainFocal = if (state.currentLensType == LensType.FRONT) 0f else mainFocal,
+                    zoom = viewModel.zoomRatioByMain,
+                    onZoom = { setZoomWithPreviewTransition(it) },
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .padding(top = topBarBottom + 8.dp),
                 )
             }
 

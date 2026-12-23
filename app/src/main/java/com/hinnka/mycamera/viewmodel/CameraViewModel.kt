@@ -1,6 +1,7 @@
 // Modified for FatiCam
 package com.hinnka.mycamera.viewmodel
 
+import com.hinnka.mycamera.model.forXpan
 import com.hinnka.mycamera.mgc.PhotonLookContract
 import android.app.Application
 import android.app.ActivityManager
@@ -3391,7 +3392,7 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
             preferences = userPreferencesRepository.current,
             lutId = look.id,
             frameId = currentFrameId,
-            recipe = look.recipe,
+            recipe = look.recipe.forXpan(state.value.aspectRatio == com.hinnka.mycamera.camera.AspectRatio.XPAN),
             photoColorRecipeEdits = look.photoColorRecipeEdits(),
             cameraId = captureState.currentCameraId,
             sensorSizeGroup = captureState.getCurrentCameraInfo()?.sensorSizeGroup,
