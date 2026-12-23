@@ -1,8 +1,6 @@
-<!-- Modified for FatiCam -->
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">FatiCam</string>
-    
-    <!-- Camera Controls -->
     <string name="switch_camera">Ganti Kamera</string>
     <string name="settings">Pengaturan</string>
     <string name="flash">Lampu Kilat</string>
@@ -14,21 +12,9 @@
     <string name="camera_ultra_high_resolution_unavailable">Ultra HD tidak tersedia untuk lensa ini. Kamera telah kembali ke resolusi standar.</string>
     <string name="histogram">Histogram</string>
     <string name="back">Kembali</string>
-    
-    <!-- Exposure Controls -->
-    
-    <!-- Focus -->
-    
-    <!-- Aspect Ratio -->
     <string name="aspect_ratio">Rasio Aspek</string>
-    
-    <!-- Permissions -->
     <string name="camera_permission_required">Izin Kamera dan Mikrofon diperlukan</string>
     <string name="grant_permission">Berikan Izin</string>
-    
-    <!-- Zoom -->
-    
-    <!-- Gallery -->
     <string name="share">Bagikan</string>
     <string name="delete">Hapus</string>
     <string name="export">Ekspor</string>
@@ -72,8 +58,6 @@
     <string name="photo_info_aperture">Apertur</string>
     <string name="photo_info_iso">ISO</string>
     <string name="photo_info_shutter_speed">Kecepatan Rana</string>
-    
-    <!-- Frame Watermark -->
     <string name="frame">Bingkai</string>
     <string name="none">Tidak ada</string>
     <string name="lut_clear_filter">Hapus filter</string>
@@ -93,8 +77,6 @@
     <string name="font_option">Font</string>
     <string name="default_text">Default</string>
     <string name="custom_import">Impor...</string>
-    
-    <!-- Settings -->
     <string name="settings_title">Pengaturan</string>
     <string name="settings_section_capture">Tangkap</string>
     <string name="settings_use_raw">Tangkapan RAW</string>
@@ -163,13 +145,9 @@
     <string name="settings_background">Latar Belakang</string>
     <string name="settings_background_description">Ganti gambar latar belakang aplikasi</string>
     <string name="settings_custom_background">Kustom...</string>
-    
-    <!-- LUT -->
     <string name="filter_intensity">Intensitas LUT</string>
     <string name="filters_panel">LUT</string>
     <string name="toggle_display_mode">Alihkan Mode Tampilan</string>
-    
-    <!-- Billing & Premium -->
     <string name="billing_vip_tag">VIP</string>
     <string name="billing_premium_unlock_title">Buka Semua LUT VIP</string>
     <string name="billing_premium_unlock_description">Pembayaran satu kali untuk akses seumur hidup ke semua filter LUT premium dan fitur pro di masa mendatang.</string>
@@ -180,17 +158,11 @@
     <string name="billing_price_region_notice">Harga bervariasi menurut wilayah</string>
     <string name="settings_premium_title">FatiCam Pro</string>
     <string name="settings_premium_description">Buka semua LUT premium dan dukung kami.</string>
-    
-    <!-- Custom Import -->
     <string name="custom_tag">KUSTOM</string>
     <string name="delete_confirm_title">Konfirmasi Hapus</string>
     <string name="name">Nama</string>
     <string name="confirm">Konfirmasi</string>
-    
-    <!-- Color Recipe -->
     <string name="color_recipe">Resep Warna</string>
-    
-    <!-- Color Recipe Parameters -->
     <string name="recipe_param_exposure">Eksposur</string>
     <string name="recipe_param_contrast">Kontras</string>
     <string name="recipe_param_saturation">Saturasi</string>
@@ -209,8 +181,6 @@
     <string name="recipe_param_soft_light">Cahaya Lembut</string>
     <string name="recipe_param_halation">Halasi</string>
     <string name="recipe_param_lut_intensity">LUT</string>
-    
-    <!-- Color Recipe Tabs -->
     <string name="edit_sync_lut_recipe">Sinkronkan LUT</string>
     <string name="edit_sync_lut_recipe_description">Warna, efek, dan intensitas LUT juga disimpan ke LUT yang dipilih.</string>
     <string name="edit_select_lut_hint">Pilih LUT sebelum menyesuaikan warna dan efek.</string>
@@ -228,15 +198,9 @@
     <string name="effects_group_optics">Optik</string>
     <string name="effects_group_texture">Tekstur</string>
     <string name="recipe_tab_post">Pasca</string>
-    
-    <!-- Post-Processing Parameters (Capture/Edit only) -->
-    
-    <!-- Developer Options -->
     <string name="settings_log_viewer">Penampil Log</string>
     <string name="settings_log_viewer_description">Lihat dan ekspor log aplikasi untuk diagnostik</string>
     <string name="logs">Log</string>
-    
-    <!-- Filter/Frame Management -->
     <string name="settings_section_management">Manajemen Konten</string>
     <string name="settings_filter_management">Manajemen LUT</string>
     <string name="settings_filter_management_description">Kelola LUT, setel default, urutkan ulang</string>
@@ -274,10 +238,6 @@
     <string name="lut_category_film">Film</string>
     <string name="custom">Kustom</string>
     <string name="input_curve">Kurva Input</string>
-    
-    <!-- Frame Import Help -->
-    
-    <!-- Camera Calibration -->
     <string name="settings_section_calibration">Kalibrasi Kamera</string>
     <string name="settings_camera_orientation">Orientasi Foto</string>
     <string name="settings_camera_orientation_description">Atur koreksi rotasi foto secara terpisah untuk setiap lensa.</string>
@@ -289,8 +249,6 @@
     <string name="front_camera">Kamera Depan</string>
     <string name="camera">Kamera</string>
     <string name="current_camera">Kamera Saat Ini</string>
-    
-    <!-- About & Donation -->
     <string name="settings_donation">Donasi</string>
     <string name="settings_donation_description">Dukung pengembangan FatiCam</string>
     <string name="settings_default_focal_length">Panjang Fokus Default</string>
@@ -394,8 +352,6 @@
     <string name="settings_raw_leica_color_matrix_m9">M9</string>
     <string name="camera_focus_point_label">Fokus</string>
     <string name="camera_metering_point_label">Pengukuran</string>
-    <string name="spektrafilm_section_film">Eksposur dan pencucian film</string>
-    <!-- Fotufilm controls -->
     <string name="fotufilm_section_filmStock">Film</string>
     <string name="fotufilm_section_filmGrain">Butiran</string>
     <string name="fotufilm_section_filmHalation">Halasi</string>
@@ -519,7 +475,6 @@
     <string name="fotufilm_value_seconds">%1$s dtk</string>
     <string name="fotufilm_value_minutes">%1$s mnt</string>
     <string name="fotufilm_value_years">%1$s thn</string>
-    <!-- /Fotufilm controls -->
     <string name="save_as_preset">Simpan sebagai preset</string>
     <string name="frequent_filters">Sering digunakan</string>
     <string name="camera_looks_more">Lainnya</string>
@@ -559,7 +514,6 @@
     <string name="settings_photo_capture_option_manual">Manual</string>
     <string name="settings_photo_capture_option_custom">Kustom</string>
     <string name="settings_photo_capture_option_motion_tracking">Pelacakan gerakan</string>
-    <!-- Material 3 UI Style -->
     <string name="settings_ui_style">Gaya Antarmuka</string>
     <string name="settings_ui_style_description">Pilih antara tata letak kamera klasik dan sistem desain Material 3</string>
     <string name="settings_ui_style_classic">Klasik</string>
@@ -585,4 +539,617 @@
     <string name="quick_settings_presets">Preset</string>
     <string name="settings_classic_viewfinder_rounded_corners">Sudut Jendela Bidik Membulat</string>
     <string name="settings_classic_viewfinder_rounded_corners_description">Terapkan sudut membulat pada jendela bidik di UI Klasik</string>
+    <string name="camera_video_fps_unavailable">Perekaman tidak tersedia karena kamera tidak menyediakan rentang laju bingkai yang valid.</string>
+    <string name="toolbox_description">Alat bantu dan fitur kreatif</string>
+    <string name="film_library_title">Pustaka Film</string>
+    <string name="film_library_desc">Jelajahi berbagai jenis film dan karakteristiknya.</string>
+    <string name="color_walk_title">Jelajah Warna</string>
+    <string name="color_walk_desc">Jelajah Warna adalah bentuk latihan kesadaran diri. Dengan berfokus pada warna tertentu, kita memperlambat langkah dan menemukan keindahan tersembunyi di sekitar kita. Pilih warna yang sesuai dengan suasana hati Anda hari ini, lalu biarkan warna tersebut memandu sudut pandang Anda.</string>
+    <string name="color_walk_short_desc">Temukan ketenangan melalui perjalanan warna.</string>
+    <string name="color_walk_recommendations">Filter yang Direkomendasikan</string>
+    <string name="color_walk_random">Acak Pilihan</string>
+    <string name="color_walk_recommended_frame">Bingkai yang Direkomendasikan</string>
+    <string name="color_walk_apply_frame">Terapkan Bingkai</string>
+    <string name="color_walk_select_color">Pilih Warna</string>
+    <string name="unknown">Tidak diketahui</string>
+    <string name="take_photo">Ambil Foto</string>
+    <string name="camera_parameter_exposure" translatable="false">EV</string>
+    <string name="camera_parameter_shutter" translatable="false">Tv</string>
+    <string name="camera_parameter_aperture" translatable="false">Av</string>
+    <string name="camera_aperture_f_number" translatable="false">f/%1$s</string>
+    <string name="camera_parameter_iso" translatable="false">ISO</string>
+    <string name="camera_parameter_focus" translatable="false">AF</string>
+    <string name="camera_parameter_white_balance" translatable="false">AWB</string>
+    <string name="camera_white_balance_kelvin" translatable="false">%1$d K</string>
+    <string name="camera_parameter_auto" translatable="false">A</string>
+    <string name="camera_hyperfocal_label">HYP</string>
+    <string name="camera_hyperfocal_distance_meters">%.1fm</string>
+    <string name="camera_hyperfocal_distance_centimeters">%dcm</string>
+    <string name="settings_top_sheet_aspect_ratios_description">Pilih hingga 5 rasio aspek untuk ditampilkan pada panel atas kamera.</string>
+    <string name="video_log_chip">Log</string>
+    <string name="video_aspect_16_9">16:9</string>
+    <string name="video_aspect_21_9">21:9</string>
+    <string name="video_microphone_bluetooth">Bluetooth</string>
+    <string name="video_microphone_ble">BLE</string>
+    <string name="video_microphone_usb">USB</string>
+    <string name="video_bitrate_chip">Laju bit</string>
+    <string name="video_bitrate_value">%1$d Mbps</string>
+    <string name="gallery_photon">Photon</string>
+    <string name="gallery_prepare_edit_failed">Tidak dapat menyiapkan foto ini untuk diedit</string>
+    <string name="permission_required_gallery">Izin media diperlukan untuk mengakses galeri sistem</string>
+    <string name="dng_format">DNG</string>
+    <string name="export_video_resolution_dimensions">%1$d × %2$d</string>
+    <string name="export_video_confirm">Terapkan efek ke video dan simpan ke galeri? Proses ini mungkin memerlukan waktu, tergantung durasi video. Video asli tidak akan berubah.</string>
+    <string name="export_video_requires_android12">Ekspor video memerlukan Android 12 atau versi lebih baru</string>
+    <string name="crop_free">Bebas</string>
+    <string name="crop_original">Asli</string>
+    <string name="crop_reset">Atur Ulang</string>
+    <string name="rotate">Putar</string>
+    <string name="flip_horizontal">Balik secara horizontal</string>
+    <string name="crop_straighten">Luruskan</string>
+    <string name="crop_straighten_degrees">%1$.1f°</string>
+    <string name="crop_straighten_range_min">−45°</string>
+    <string name="crop_straighten_range_zero">0°</string>
+    <string name="crop_straighten_range_max">+45°</string>
+    <string name="delete_exported_photos_count">Hapus juga %d foto hasil ekspor</string>
+    <string name="yes">Ya</string>
+    <string name="no">Tidak</string>
+    <string name="video_info_bitrate">Laju bit</string>
+    <string name="gallery_raw_badge">RAW</string>
+    <string name="settings_eye_focus_description">Detect faces and prioritize a stable eye for autofocus</string>
+    <string name="settings_separate_video_lut_description">Use and remember an independent LUT selection in video mode.</string>
+    <string name="settings_video_lock_lens_description">Prevent zooming from switching cameras while video is recording.</string>
+    <string name="settings_video_stabilization_default_description">Choose the mode stabilisasi used when video mode starts. EIS+ uses gyro-driven rolling-shutter correction on rear cameras.</string>
+    <string name="settings_oppo_super_stabilization_description">Use OPPO\'s Ultra Steady mode for video recording.</string>
+    <string name="settings_video_stabilization_strength_description">Higher values apply more of the recovered pose correction; lower values follow camera movement more closely. Changes take effect when the next recording starts.</string>
+    <string name="settings_video_stabilization_lookahead_description">Lower frames reduce latency for better responsiveness; higher frames provide smoother stabilization. Default is 7 frames.</string>
+    <string name="settings_external_lens_stabilization_description">Correct EIS+ optics when a teleconverter is installed.</string>
+    <string name="settings_external_lens_stabilization_configured">%1$s · %2$s external magnification</string>
+    <string name="settings_external_lens_stabilization_enabled_description">Disable this after removing the external lens, otherwise EIS+ will apply incorrect optical calibration.</string>
+    <string name="settings_external_lens_stabilization_inverted_description">Rotate the viewfinder, photos, and videos by 180° and correct the EIS+ stabilization axes. If you set Photo Orientation manually, reset it to 0°.</string>
+    <string name="settings_external_lens_stabilization_physical_lens_description">Select the physical Camera ID actually covered by the external lens.</string>
+    <string name="settings_external_lens_stabilization_magnification_value" translatable="false">%1$s×</string>
+    <string name="settings_external_lens_stabilization_magnification_description">Use the real optical magnification of the teleconverter. This corrects panjang fokus and OIS motion for EIS+.</string>
+    <string name="settings_external_lens_stabilization_magnification_error">Enter a valid magnification lebih besar dari 1.0x</string>
+    <string name="settings_external_lens_stabilization_no_physical_lens">No compatible rear lensa fisik was discovered.</string>
+    <string name="settings_video_lock_white_balance_description">Keep automatic keseimbangan putih fixed while video is recording.</string>
+    <string name="settings_raw_capture_format_raw12" translatable="false">RAW12</string>
+    <string name="settings_raw_capture_format_raw10" translatable="false">RAW10</string>
+    <string name="settings_raw_capture_format_raw_sensor" translatable="false">RAW_SENSOR</string>
+    <string name="settings_raw_preview_stream_raw" translatable="false">RAW</string>
+    <string name="settings_raw_preview_stream_yuv" translatable="false">YUV</string>
+    <string name="preset_professional_mode_only">Hanya tersedia dalam mode Profesional</string>
+    <string name="settings_focus_peaking_description">Show focus peaking highlights during manual focus</string>
+    <string name="settings_photo_preview_stabilization_description">Stabilize the photo viewfinder using gyro motion. The saved photo is unchanged; rear cameras only.</string>
+    <string name="multiple_exposure_finish">Selesai</string>
+    <string name="multiple_exposure_undo">Urungkan</string>
+    <string name="multiple_exposure_cancel">Batalkan Sesi</string>
+    <string name="settings_multiple_exposure_count_description">How many exposures to combine for one final image. Default is 2 for a classic double exposure workflow.</string>
+    <string name="settings_raw_max_output_scale_description">1× keeps the original dimensions. Higher values increase image dimensions and file size and may take longer to process.</string>
+    <string name="settings_raw_output_upscale_mode_description">Selects the super-resolution algorithm for professional mode. RAISR and Lanczos-3 magnification are mutually exclusive.</string>
+    <string name="settings_raw_color_calibration_mode_description">Choose which color matrix to use. Auto ignores placeholder matrices reported by the camera. DNG default prefers ForwardMatrix and skips the placeholder check. Built-in fix always uses the built-in matrix.</string>
+    <string name="settings_raw_max_output_scale_description_raisr">RAISR magnifies only at 2×, so the output scale is fixed while it is selected.</string>
+    <string name="settings_multi_frame_denoise_frame_count_description">Number of frames used for multi-frame denoising in Photo mode. More frames reduce noise further but take longer to process.</string>
+    <string name="settings_hdr_plus_frame_count_description">With bracketing on, a 2-frame shot uses a standard exposure and a longer exposure when possible. At 3 frames or more, a shorter exposure is also captured.</string>
+    <string name="settings_hdr_plus_bracket_exposure_description">Capture frames at different exposures to preserve more detail in highlights and shadows.</string>
+    <string name="settings_hdr_plus_long_frame_ev_description">Exposure offset from the normal frame. The sensor shutter and ISO limits still apply.</string>
+    <string name="settings_hdr_plus_short_frame_ev_description">Exposure offset from the normal frame for preserving highlights.</string>
+    <string name="settings_ml_ae_max_hdr_ratio_description">Limits the long-to-short exposure ratio when balancing the exposure targets calculated by the model.</string>
+    <string name="raw_dcp_title">DCP</string>
+    <string name="raw_dcp_import_partial">Imported %1$d DCP profiles, %2$d failed</string>
+    <string name="raw_dcp_summary_with_overrides">Unified + %1$d lens overrides</string>
+    <string name="raw_dcp_lens_override_title">Separate DCP for lensa saat ini</string>
+    <string name="raw_dcp_lens_override_description">When off, semua lensa uses the unified DCP. Turn on to override only %1$s.</string>
+    <string name="raw_dcp_non_adobe_curve_warning">Outside Adobe Curve, DCP color rendering and baseline exposure offset still apply; the built-in DCP tone curve is ignored.</string>
+    <string name="raw_noise_profile_import_partial">Imported %1$d noise models, %2$d failed</string>
+    <string name="raw_noise_profile_summary_with_overrides">Unified + %1$d lens overrides</string>
+    <string name="raw_noise_profile_adaptive">Adaptive (estimated for lensa saat ini)</string>
+    <string name="raw_noise_profile_agc26" translatable="false">26 · GC02M1 - LMIPRO</string>
+    <string name="raw_noise_profile_lgv50" translatable="false">48 · LG V50 IMX363</string>
+    <string name="raw_noise_profile_galaxy_m51" translatable="false">70 · Galaxy M51 SLSI - GC5035 54</string>
+    <string name="raw_noise_profile_pixel5">Pixel 5</string>
+    <string name="raw_noise_profile_pixel8_pro">Pixel 8 Pro</string>
+    <string name="raw_noise_profile_x9_ultra">X9 Ultra</string>
+    <string name="raw_noise_profile_x9_ultra_3x">X9 Ultra 3X</string>
+    <string name="delete_raw_noise_profile_confirm_message">Delete noise model "%s"?</string>
+    <string name="settings_baseline_dialog_description">Select a baseline LUT for this target. It will be applied before the regular creative LUT.</string>
+    <string name="lut_selector_baseline_tab">Dasar</string>
+    <string name="baseline_target_raw">RAW</string>
+    <string name="settings_mirror_front_camera_description">Mirror kamera depan photos to match preview</string>
+    <string name="settings_save_location_description">Save location info (GPS) in photo metadata</string>
+    <string name="settings_add_isz_lens_description">Create a virtual ISZ/DCG lens from a lensa fisik. Added: %1$d</string>
+    <string name="settings_isz_base_lens_description">Choose the real lens used by the lensa virtual.</string>
+    <string name="settings_isz_zoom_ratio_description">The visible panjang fokus is calculated as physical panjang fokus multiplied by this ratio.</string>
+    <string name="settings_isz_macro_lens_description">Treat this lensa virtual as a lensa makro.</string>
+    <string name="settings_isz_raw_black_border_crop_description">Pixels cropped from selected RAW edges before RAW crop, auto exposure, and PGTM statistics. 0 disables that edge.</string>
+    <string name="settings_isz_raw_black_border_crop_summary">RAW crop L %1$d · T %2$d · R %3$d · B %4$dpx</string>
+    <string name="settings_isz_lens_no_physical_lens">No usable rear lensa fisik is available.</string>
+    <string name="settings_isz_existing_lens_description">%1$s · visible %2$s · %3$s · %4$s · %5$s</string>
+    <string name="settings_isz_virtual_lens_name">%1$s + ISZ %2$s (visible %3$s)</string>
+    <string name="settings_vendor_capture_description">Lens: %1$s. These experimental device-specific keys apply only to this lens. Support is not guaranteed. If capture fails or the app crashes, turn these off.</string>
+    <string name="settings_custom_vendor_keys_description">Create Camera2 vendor keys and assign them to a lens or semua lensa. Configured: %1$d</string>
+    <string name="settings_custom_vendor_keys_warning">Vendor keys are device-specific and may prevent a camera session or request from working. Remove an unsupported key if camera startup, preview, recording, or capture fails.</string>
+    <string name="settings_custom_vendor_keys_empty">No custom vendor keys configured.</string>
+    <string name="settings_custom_vendor_key_name_description">Full Camera2 vendor key name; whitespace is not allowed.</string>
+    <string name="settings_custom_vendor_key_invalid_name">Enter a key name without whitespace.</string>
+    <string name="settings_custom_vendor_key_duplicate">This key already targets the same scope, or an overlapping scope uses a different value type.</string>
+    <string name="settings_custom_vendor_key_target_capture_description">Applied to preview, video, and still CaptureRequest builders.</string>
+    <string name="settings_custom_vendor_key_target_session_description">Applied when the Camera2 session is created. Saving a change recreates the active session.</string>
+    <string name="settings_custom_vendor_key_type_int32">int32</string>
+    <string name="settings_custom_vendor_key_type_u8">u8</string>
+    <string name="settings_custom_vendor_key_invalid_value">Value is outside the selected type range.</string>
+    <string name="settings_custom_vendor_key_summary">%1$s · %2$s=%3$d · %4$s</string>
+    <string name="settings_use_heic_export_description">Prefer native HEIC export on supported devices.</string>
+    <string name="settings_use_jpeg_444_export_description">Export JPEGs with 4:4:4 chroma sampling for maximum color detail. Files are larger, HEIC export is disabled, and Ultra HDR gain maps are preserved when available.</string>
+    <string name="settings_capture_button_description">Customize the capture button with the default design, a color, or an image. Video controls keep their standard red appearance.</string>
+    <string name="mgc_filter_selection_failed">Tidak dapat menerapkan LUT</string>
+    <string name="effects_title">Efek</string>
+    <string name="color_recipe_reset_all">Atur Ulang</string>
+    <string name="recipe_param_hdf">HDF</string>
+    <string name="recipe_param_chromatic_aberration">CA</string>
+    <string name="recipe_tab_lch">LCH</string>
+    <string name="log_download">Unduh log</string>
+    <string name="log_download_success">Saved to Downloads as %1$s</string>
+    <string name="log_download_failed">Gagal mengunduh log</string>
+    <string name="settings_backup_settings_description">Backup your preferences and impor kustom LUTs, frames, and DCP profiles.</string>
+    <string name="settings_restore_settings_description">Restore from a previous backup ZIP file. App may require a restart to apply.</string>
+    <string name="backup_select_content_description">Choose minimal one category. Preferences and presets can be backed up separately; select any custom resources they need as well.</string>
+    <string name="backup_in_progress">Mencadangkan pengaturan dan konten kustom...</string>
+    <string name="restore_success">Pemulihan berhasil. Silakan mulai ulang aplikasi.</string>
+    <string name="restore_failed">Pemulihan gagal</string>
+    <string name="restore_in_progress">Memulihkan pengaturan dan konten kustom...</string>
+    <string name="apply_lut_permission_message">Applying LUT from shared images requires file management access. Please grant access for this app first.</string>
+    <string name="delete_dcp_confirm_message">Delete DCP \"%s\"?</string>
+    <string name="copy_frame_dialog_title">Copy Frame</string>
+    <string name="favorite">Favorit</string>
+    <string name="add_to_favorites">Tambahkan ke Favorit</string>
+    <string name="remove_from_favorites">Hapus dari Favorit</string>
+    <string name="favorite_empty_title">Belum ada favorit</string>
+    <string name="favorite_empty_message">Ketuk ikon bintang pada filter agar muncul di sini.</string>
+    <string name="uncategorized">Tanpa Kategori</string>
+    <string name="photo_lut">LUT Foto</string>
+    <string name="video_lut">LUT Video</string>
+    <string name="video_lut_photo_conversion_hint">Used for color conversion when applying this video LUT to photos.</string>
+    <string name="more_options">Opsi lainnya</string>
+    <string name="copy_settings">Salin pengaturan</string>
+    <string name="paste_settings">Tempel pengaturan</string>
+    <string name="copy_settings_success">Pengaturan disalin</string>
+    <string name="paste_settings_success">Pengaturan ditempel</string>
+    <string name="copy_settings_failed">Tidak dapat menyalin pengaturan</string>
+    <string name="paste_settings_failed">Couldn’t paste settings</string>
+    <string name="paste_settings_complete">Pengaturan ditempel to %1$d of %2$d photos</string>
+    <string name="pasting_settings_progress">Pasting settings · %1$d/%2$d</string>
+    <string name="discard">Buang</string>
+    <string name="frame_editor_discard_message">Perubahan yang belum disimpan akan hilang.</string>
+    <string name="frame_editor_validation_name_required">Please enter a frame name and required image source.</string>
+    <string name="frame_editor_photo_shadow_offset_y">Shadow Y Offset (px)</string>
+    <string name="frame_editor_photo_shadow_color">Shadow Color</string>
+    <string name="frame_editor_image_hint">Image frames use a transparent PNG or WebP. The selected asset will be copied into app storage.</string>
+    <string name="frame_editor_pick_image">Pilih Gambar Bingkai</string>
+    <string name="frame_editor_image_source_path">Sumber gambar: %s</string>
+    <string name="frame_editor_image_source_builtin">Built-in asset: %s</string>
+    <string name="frame_editor_image_source_missing">Belum ada gambar bingkai yang dipilih.</string>
+    <string name="frame_editor_elements_disabled_title">Elements Unavailable</string>
+    <string name="frame_editor_elements_disabled_message">IMAGE mode only uses the selected frame image. Switch to another position to edit text, logo, divider, or spacer elements.</string>
+    <string name="frame_editor_add_element">Tambah Elemen</string>
+    <string name="frame_editor_text_type">Jenis Teks</string>
+    <string name="frame_editor_alignment">Alignment</string>
+    <string name="frame_editor_line">Line</string>
+    <string name="frame_editor_text_size">Ukuran Teks (px)</string>
+    <string name="frame_editor_text_color">Warna Teks</string>
+    <string name="frame_editor_font_weight">Ketebalan Font</string>
+    <string name="frame_editor_font_family">Jenis Font</string>
+    <string name="frame_editor_text_custom_value">Teks Kustom</string>
+    <string name="frame_editor_text_override">Pengganti Teks</string>
+    <string name="frame_editor_text_format">Format</string>
+    <string name="frame_editor_text_prefix">Prefix</string>
+    <string name="frame_editor_text_suffix">Suffix</string>
+    <string name="frame_editor_logo_type">Jenis Logo</string>
+    <string name="frame_editor_logo_source">Sumber Logo</string>
+    <string name="frame_editor_logo_size">Lebar Logo (px)</string>
+    <string name="frame_editor_logo_legacy_height">Legacy Logo Height (px)</string>
+    <string name="frame_editor_logo_missing">This logo file is missing. Import the image again or choose another source.</string>
+    <string name="frame_editor_logo_max_width">Logo Max Width (px)</string>
+    <string name="frame_editor_margin">Margin (px)</string>
+    <string name="frame_editor_logo_light">Gunakan varian logo terang</string>
+    <string name="frame_editor_divider_orientation">Arah Pemisah</string>
+    <string name="frame_editor_divider_length">Panjang Pemisah (px)</string>
+    <string name="frame_editor_divider_thickness">Ketebalan Pemisah (px)</string>
+    <string name="frame_editor_divider_color">Warna Pemisah</string>
+    <string name="frame_editor_spacer_width">Lebar Jarak (px)</string>
+    <string name="frame_editor_rules_title_render">Aturan Render</string>
+    <string name="frame_editor_rule_line_global">Line = -1 means a global element that advances every visible row together.</string>
+    <string name="frame_editor_rule_vertical_divider">Vertical dividers appear only when there is minimal one visible non-divider element on both sides in the same row.</string>
+    <string name="frame_editor_rule_image_mode">IMAGE mode ignores text, logo, divider, and spacer elements and only uses the selected frame image asset.</string>
+    <string name="frame_editor_rules_title_fonts">Font</string>
+    <string name="frame_editor_rule_font_default">Default uses the system font chosen by the renderer.</string>
+    <string name="frame_editor_rule_font_dsdigib">DS-DIGIB.TTF is suited for digital timestamp styles.</string>
+    <string name="frame_editor_rule_font_slackside">SlacksideOne.ttf is suited for handwritten branding styles.</string>
+    <string name="frame_editor_element_text">Teks</string>
+    <string name="frame_editor_element_logo">Logo</string>
+    <string name="frame_editor_element_divider">Pemisah</string>
+    <string name="frame_editor_element_spacer">Jarak</string>
+    <string name="frame_editor_position_top">Atas</string>
+    <string name="frame_editor_position_bottom">Bawah</string>
+    <string name="frame_editor_position_both">Atas + Bawah</string>
+    <string name="frame_editor_position_overlay">Hamparan</string>
+    <string name="frame_editor_position_border">Batas</string>
+    <string name="frame_editor_position_image">Gambar</string>
+    <string name="frame_editor_text_type_device_model">Model Perangkat</string>
+    <string name="frame_editor_text_type_brand">Merek</string>
+    <string name="frame_editor_text_type_date">Tanggal</string>
+    <string name="frame_editor_text_type_time">Waktu</string>
+    <string name="frame_editor_text_type_datetime">Tanggal &amp; Waktu</string>
+    <string name="frame_editor_text_type_location">Lokasi</string>
+    <string name="frame_editor_text_type_iso">ISO</string>
+    <string name="frame_editor_text_type_shutter_speed">Kecepatan Rana</string>
+    <string name="frame_editor_text_type_focal_length">Panjang Fokus</string>
+    <string name="frame_editor_text_type_focal_length_35mm">Setara 35 mm</string>
+    <string name="frame_editor_text_type_aperture">Bukaan Diafragma</string>
+    <string name="frame_editor_text_type_resolution">Resolusi</string>
+    <string name="frame_editor_text_type_custom">Teks Kustom</string>
+    <string name="frame_editor_text_type_app_name">Nama Aplikasi</string>
+    <string name="frame_editor_logo_type_brand">Logo Merek</string>
+    <string name="frame_editor_logo_type_app">Logo Aplikasi</string>
+    <string name="frame_editor_alignment_start">Mulai</string>
+    <string name="frame_editor_alignment_center">Tengah</string>
+    <string name="frame_editor_alignment_end">Akhir</string>
+    <string name="frame_editor_font_weight_normal">Normal</string>
+    <string name="frame_editor_font_weight_medium">Sedang</string>
+    <string name="frame_editor_font_weight_bold">Tebal</string>
+    <string name="frame_editor_divider_orientation_horizontal">Horizontal</string>
+    <string name="frame_editor_divider_orientation_vertical">Vertikal</string>
+    <string name="frame_editor_summary_text">%1$s • %2$s • line=%3$d</string>
+    <string name="frame_editor_summary_logo">%1$s • %2$s • %3$.3f px</string>
+    <string name="frame_editor_summary_divider">%1$s • %2$s • %3$.3f px</string>
+    <string name="frame_editor_summary_spacer">line=%1$d • %2$.3f px</string>
+    <string name="settings_community_group_telegram_description">Telegram: https://t.me/photoncameraapp</string>
+    <string name="settings_check_update_running">Memeriksa dan mengunduh pembaruan...</string>
+    <string name="update_checking">Memeriksa pembaruan...</string>
+    <string name="update_no_update">Aplikasi sudah menggunakan versi terbaru</string>
+    <string name="update_downloading">Pembaruan ditemukan. Mengunduh APK...</string>
+    <string name="update_failed">Pembaruan gagal. Silakan coba lagi nanti.</string>
+    <string name="update_ready_title">Pembaruan Siap</string>
+    <string name="update_ready_message">File APK pembaruan telah diunduh. Pasang sekarang?</string>
+    <string name="update_install_now">Pasang</string>
+    <string name="update_install_permission_hint">Izinkan aplikasi ini memasang aplikasi tidak dikenal, lalu ketuk Pasang kembali.</string>
+    <string name="settings_main_camera_id_description">Choose which 1x kamera belakang ID is used as the kamera utama.</string>
+    <string name="settings_macro_camera_id_description">Choose a kamera belakang ID to force as the lensa makro. Auto keeps the current camera discovery behavior.</string>
+    <string name="settings_logical_multi_camera_discovery_description">Detect physical lenses exposed by logical multi-camera IDs. Off by default for compatibility.</string>
+    <string name="settings_logical_camera_binding_whitelist">Logical/Physical Camera Whitelist</string>
+    <string name="settings_logical_camera_binding_whitelist_description">Force logical/physical bindings such as 0/2,0/3. These bindings apply even when automatic discovery is off.</string>
+    <string name="settings_custom_lens_ids_description">Add camera IDs manually, separated by commas. Available IDs will appear in the lens list with a special marker.</string>
+    <string name="settings_lens_id_blacklist_description">Separate multiple camera IDs with commas. Matching lenses will be blocked regardless of how they are discovered.</string>
+    <string name="settings_raw_color_engine_adobe_curve_description">Classic curve-based rendering with support for DCP camera profiles.</string>
+    <string name="settings_raw_color_engine_agx">AgX</string>
+    <string name="settings_raw_color_engine_agx_description">Blender AgX tone formation， Soft highlight roll-off.</string>
+    <string name="settings_raw_color_engine_darktable_sigmoid">Sigmoid</string>
+    <string name="settings_raw_color_engine_darktable_sigmoid_description">Darktable default scene-referred sigmoid rendering.</string>
+    <string name="settings_raw_color_engine_darktable_filmic">Filmic</string>
+    <string name="settings_raw_color_engine_hncs">HNCS</string>
+    <string name="settings_raw_oppo_master_tone_map_description">Use OPPO embedded master tonal rendering.</string>
+    <string name="settings_raw_profile_tone_map_description">Choose the Adobe profile tone curve.</string>
+    <string name="settings_raw_profile_tone_map_oppo_master">OPPO Master</string>
+    <string name="settings_raw_photon_hdr_edit_description">Apply HDRNet rentang dinamis optimization to this imported RAW. Off by default.</string>
+    <string name="settings_raw_adaptive_exposure_mode_description">Adjusts exposure and local tones in the professional viewfinder and when developing RAW photos.</string>
+    <string name="settings_raw_adaptive_exposure_mode_qualcomm_adrc">Qualcomm ADRC</string>
+    <string name="settings_raw_adaptive_exposure_mode_hdrnet">HDRNet</string>
+    <string name="settings_raw_adaptive_exposure_mode_google_ltm" translatable="false">Google LTM</string>
+    <string name="settings_spectral_film_description">Simulate film negatif klasik and media cetak kurva warna.</string>
+    <string name="settings_spectral_film_tuning_description">Fine-tune the jenis film yang dipilih respons warna.</string>
+    <string name="settings_raw_auto_exposure_description">Automatically meters RAW linear data during development and applies kompensasi pencahayaan.</string>
+    <string name="settings_raw_min_shutter_speed_description">When shutter speed and ISO are both set to Auto, the camera adjusts ISO to keep the shutter speed near this setting.</string>
+    <string name="settings_raw_dro_description">Intelligently lifts shadows while protecting highlights in high-contrast scenes.</string>
+    <string name="settings_raw_lens_shading_correction_description">Compensate for darkening toward the edges of the image, including in multi-frame processing.</string>
+    <string name="settings_export_dng_with_raw_export_description">Choose the files exported to the system gallery for Professional mode photos.</string>
+    <string name="settings_professional_export_jpg">JPG</string>
+    <string name="settings_professional_export_raw_jpg">RAW+JPG</string>
+    <string name="settings_raw_black_level_correction_description">Set the black level for each lens to correct color casts during development.</string>
+    <string name="settings_raw_white_level_correction_description">Set the sensor saturation level used for development and DNG metadata for each lens.</string>
+    <string name="settings_white_level_raw10">10-bit (1023)</string>
+    <string name="settings_white_level_raw12">12-bit (4095)</string>
+    <string name="settings_white_level_raw14">14-bit (16383)</string>
+    <string name="settings_white_level_raw_sensor">16-bit (65535)</string>
+    <string name="settings_raw_cfa_correction_description">Set the color filter pattern written to DNG for each lens.</string>
+    <string name="settings_raw_dng_metadata_corrections">CFA, Black &amp; White Level Correction</string>
+    <string name="settings_raw_dng_metadata_corrections_description">Configure the CFA pattern and black and white levels separately for each lens.</string>
+    <string name="settings_raw_dng_metadata_corrections_summary">CFA: %1$s · Black: %2$s · White: %3$s</string>
+    <string name="settings_cfa_correction_2x2_rggb">2x2 RGGB</string>
+    <string name="settings_cfa_correction_2x2_grbg">2x2 GRBG</string>
+    <string name="settings_cfa_correction_2x2_gbrg">2x2 GBRG</string>
+    <string name="settings_cfa_correction_2x2_bggr">2x2 BGGR</string>
+    <string name="settings_cfa_correction_4x4_rggb">4x4 RGGB</string>
+    <string name="settings_cfa_correction_4x4_grbg">4x4 GRBG</string>
+    <string name="settings_cfa_correction_4x4_gbrg">4x4 GBRG</string>
+    <string name="settings_cfa_correction_4x4_bggr">4x4 BGGR</string>
+    <string name="settings_cfa_correction_8x8_rggb">8x8 RGGB</string>
+    <string name="settings_cfa_correction_8x8_grbg">8x8 GRBG</string>
+    <string name="settings_cfa_correction_8x8_gbrg">8x8 GBRG</string>
+    <string name="settings_cfa_correction_8x8_bggr">8x8 BGGR</string>
+    <string name="settings_use_p3_color_space_description">Enable Display P3 output on supported devices. Default is off.</string>
+    <string name="settings_ultra_hdr_gain_map">Ultra HDR</string>
+    <string name="settings_ultra_hdr_gain_map_description">Generate Ultra HDR output for photos captured in Professional mode.</string>
+    <string name="settings_screen_hdr_description">Enable High Dynamic Range (HDR) for the screen window. Turn off if screen causes yellowing or dimming.</string>
+    <string name="hdr_label">HDR</string>
+    <string name="hdr_strength_label">HDR Strength</string>
+    <string name="hdr_toggle_failed">Failed to update HDR switch</string>
+    <string name="hdr_strength_update_failed">Failed to update HDR strength</string>
+    <string name="ghost_mode">Phantom Mode</string>
+    <string name="close_ghost_mode">Close Phantom Mode</string>
+    <string name="ghost_mode_dialog_title">Enable Phantom Mode</string>
+    <string name="ghost_mode_dialog_description">When enabled, the app will automatically apply the current LUT to photos taken by the system camera (DCIM/Camera directory) in the background.</string>
+    <string name="ghost_mode_permissions_required">Permissions required:</string>
+    <string name="ghost_mode_overlay_permission">• Overlay Permission: Allows the app to run stably in the background to ensure continuous monitoring.</string>
+    <string name="screen_capture_test_status_idle">Ready to start screen capture preview.</string>
+    <string name="screen_capture_status_running">Screen capture is active and shown in picture-in-picture.</string>
+    <string name="screen_capture_return_to_pip">PiP</string>
+    <string name="screen_capture_test_status_stopped">Screen capture stopped.</string>
+    <string name="screen_capture_test_status_permission_denied">Screen capture permission denied.</string>
+    <string name="screen_capture_test_status_failed">Failed to start screen capture.</string>
+    <string name="screen_capture_test_notification_channel">Screen capture test</string>
+    <string name="screen_capture_test_notification_title">Screen capture test is running</string>
+    <string name="screen_capture_test_notification_text">The app is keeping a screen capture preview active.</string>
+    <string name="ghost_mode_file_permission">• All Files Access: Allows the app to read and write system camera photos for a seamless auto-editing experience.</string>
+    <string name="ghost_mode_dialog_confirm">Agree and Go to Settings</string>
+    <string name="settings_phantom_button_hidden_description">Hide the floating button in Phantom Mode. You can still control it via Quick Settings or App Shortcuts.</string>
+    <string name="settings_launch_camera_on_phantom_mode_description">Automatically launch the system camera when enabling Phantom Mode via Quick Settings or App Shortcut.</string>
+    <string name="settings_phantom_pip_preview_description">When Phantom Mode is enabled, also start the screen capture PiP live preview.</string>
+    <string name="settings_phantom_pip_crop_description">Choose which part of the recorded screen should be shown in PiP.</string>
+    <string name="settings_phantom_frame_description">Choose a frame used only for Phantom Mode exports. The app\'s default frame is not used.</string>
+    <string name="settings_phantom_save_as_new_description">When enabled, the app will save the edited photo as a new image instead of overwriting the original one.</string>
+    <string name="color_space">Color Space</string>
+    <string name="recipe_tab_palette">Palette</string>
+    <string name="settings_widget_theme_description">Set the color scheme for the home screen widget</string>
+    <string name="lut_creator_desc">Pair originals with styled images to recreate a color style as a custom LUT.</string>
+    <string name="lut_creator_local_mode_desc">Add one or more image pairs. Each pair is an original and a color-graded version of the same scene.</string>
+    <string name="lut_creator_local_pairs_hint">More pairs with closely matching framing and exposure give a more accurate LUT.</string>
+    <string name="lut_creator_local_step_select_source_desc">Choose the unstyled original first. After that, the next step will clearly ask for the matching styled image.</string>
+    <string name="lut_creator_local_step_select_target_desc">This step is for the styled image. Pick the version that matches the original scene as closely as possible.</string>
+    <string name="lut_creator_local_pending_target">1 pair is still waiting for its styled image</string>
+    <string name="lut_creator_local_ready_status">You can add more pairs or start analysis now</string>
+    <string name="lut_creator_generating">Generating 3D Interpolated LUT...</string>
+    <string name="lut_creator_success">LUT Created Successfully!</string>
+    <string name="lut_creator_finish">Selesai</string>
+    <string name="lut_creator_error">Error: %s</string>
+    <string name="lut_creator_try_again">Try Again</string>
+    <string name="imaging">Imaging</string>
+    <string name="phantom">Phantom</string>
+    <string name="virtual_aperture_viewfinder_hint">f/%1$s</string>
+    <string name="settings_default_virtual_aperture_description">Automatically enable virtual aperture with the selected f-stop value for new photos.</string>
+    <string name="virtual_aperture_depth_model_description">Uses the Depth Anything 3 depth model. Download it on first use.</string>
+    <string name="gallery_large_aperture_blur_title">Wide-Aperture Blur</string>
+    <string name="gallery_large_aperture_blur_description">Simulates the shallow depth of field and background blur of a wide aperture</string>
+    <string name="gallery_bokeh_style_title">Bokeh style</string>
+    <string name="gallery_bokeh_processing">Applying bokeh…</string>
+    <string name="gallery_denoise_processing">Applying pengurangan derau…</string>
+    <string name="gallery_bokeh_style_default">Swirl</string>
+    <string name="gallery_bokeh_style_natural">Natural</string>
+    <string name="gallery_bokeh_style_bubble">Bubble</string>
+    <string name="edit_panel_title">Editing Controls</string>
+    <string name="edit_panel_expand">Expand editing controls</string>
+    <string name="edit_panel_minimize">Minimize editing controls</string>
+    <string name="depth_model_download_title">Depth Model</string>
+    <string name="depth_model_download_description">Depth-aware blur requires the Depth Anything 3 depth model (about 55 MB). It will be downloaded, verified and stored privately by the app.</string>
+    <string name="depth_model_da3_name" translatable="false">Depth Anything V3</string>
+    <string name="depth_model_apple_name" translatable="false">Apple Depth Pro 2</string>
+    <string name="depth_model_apple_license_url" translatable="false">https://huggingface.co/apple/DepthPro2-B/blob/main/LICENSE</string>
+    <string name="depth_model_download_action">Unduh</string>
+    <string name="depth_model_downloading">Downloading model…</string>
+    <string name="depth_model_downloading_progress">Downloading model… %1$d%%</string>
+    <string name="depth_model_installing">Verifying and installing model…</string>
+    <string name="depth_model_download_failed">The model could not be downloaded or verified. Check your connection and try again.</string>
+    <string name="depth_model_download_ready">The depth model is ready.</string>
+    <string name="depth_model_retry">Coba Lagi</string>
+    <string name="depth_model_done">Selesai</string>
+    <string name="ai_denoise_title">AI Deep Denoise</string>
+    <string name="ai_denoise_description">Use neural network to reconstruct image details</string>
+    <string name="ai_denoise_processing">Processing... %1$.1f%%</string>
+    <string name="ai_denoise_failed">AI Denoise Failed</string>
+    <string name="frame_editor_text_type_filter_name">Filter Name</string>
+    <string name="film_specs">Specs</string>
+    <string name="film_example_photos">Example Photos</string>
+    <string name="set_as_reference">Set as Reference</string>
+    <string name="reference_photo_set_success">Set as reference photo. It will display in next edit!</string>
+    <string name="zoom_in">Enlarge</string>
+    <string name="zoom_out">Shrink</string>
+    <string name="close">Tutup</string>
+    <string name="lut_synthesis_title">LUT Synthesis</string>
+    <string name="lut_synthesis_desc">Blend multiple LUTs and color recipes to generate a premium custom LUT.</string>
+    <string name="lut_synthesis_save_success">Synthesized LUT imported successfully!</string>
+    <string name="lut_synthesis_save_failed">Failed to synthesize and import LUT</string>
+    <string name="lut_synthesis_add_lut">Add LUT Layer</string>
+    <string name="lut_synthesis_bake_params">Color Baking</string>
+    <string name="lut_synthesis_empty_layers">No LUT layers added yet. Click plus below to add.</string>
+    <string name="lut_synthesis_enter_name">Enter LUT Details</string>
+    <string name="lut_synthesis_saving">Synthesizing and exporting LUT...</string>
+    <string name="lut_synthesis_default_preview">Default Preview</string>
+    <string name="lut_synthesis_select_gallery">Select Gallery Image</string>
+    <string name="lut_synthesis_compare_tip">Long press image to compare with original</string>
+    <string name="lut_synthesis_category_label">Category</string>
+    <string name="lut_synthesis_name_label">LUT Name</string>
+    <string name="lut_synthesis_mask_all">All</string>
+    <string name="lut_synthesis_mask_skin">Skin</string>
+    <string name="lut_synthesis_mask_sky">Sky</string>
+    <string name="toolbox_puzzle_title">Collage</string>
+    <string name="toolbox_puzzle_desc">Smart staggered collage, one-click layout</string>
+    <string name="puzzle_select_photos">Select Photos</string>
+    <string name="puzzle_columns">Columns</string>
+    <string name="puzzle_corner_radius">Corner Radius</string>
+    <string name="puzzle_padding">Spacing</string>
+    <string name="puzzle_frame_watermark">Frame Watermark</string>
+    <string name="puzzle_save">Simpan</string>
+    <string name="puzzle_save_success">Collage saved to gallery</string>
+    <string name="puzzle_save_fail">Save failed</string>
+    <string name="puzzle_no_photos">Please select photos first</string>
+    <string name="puzzle_background">Background Color</string>
+    <string name="puzzle_background_white">White</string>
+    <string name="puzzle_background_black">Black</string>
+    <string name="edit_embedded_video_simultaneously">Simultaneously edit embedded video</string>
+    <string name="apply_frame_success">Apply frame success</string>
+    <string name="preset_title">Presets</string>
+    <string name="preset_new">New Preset</string>
+    <string name="preset_delete_confirm">Are you sure you want to delete this preset?</string>
+    <string name="preset_name_hint">Preset name</string>
+    <string name="preset_builtin_hasselblad_natural">Hasselblad Natural</string>
+    <string name="preset_builtin_portrait">Portrait Style</string>
+    <string name="preset_builtin_classic_film">Classic Film</string>
+    <string name="preset_builtin_monochrome">Monochrome</string>
+    <string name="preset_builtin_cinematic">Cinematic</string>
+    <string name="preset_builtin_leica_m9_moment">Leica Moment</string>
+    <string name="preset_save">Simpan</string>
+    <string name="preset_reset">Atur Ulang</string>
+    <string name="preset_update">Pembaruan</string>
+    <string name="preset_save_as">Save As</string>
+    <string name="preset_editor_title">Edit Preset</string>
+    <string name="preset_new_preset_default">New Preset</string>
+    <string name="preset_name_label">Preset Name</string>
+    <string name="preset_restore_defaults">Restore Default Presets</string>
+    <string name="preset_restore_defaults_confirm">Restoring default presets will clear all custom modifications. Do you want to continue?</string>
+    <string name="preset_custom_badge">Kustom</string>
+    <string name="preset_builtin_badge">Bawaan</string>
+    <string name="gallery">Galeri</string>
+    <string name="settings_raw_tuning_import_success_count">Imported %1$d configuration files</string>
+    <string name="settings_raw_tuning_import_failed">Could not import the configuration file</string>
+    <string name="settings_raw_tuning_export_failed">Could not export the configuration file</string>
+    <string name="settings_raw_tuning_select_failed">Could not load the selected configuration file</string>
+    <string name="settings_raw_tuning_rename_failed">Could not rename the configuration file</string>
+    <string name="settings_raw_tuning_delete_confirm_message">Are you sure you want to delete \"%1$s\"?</string>
+    <string name="settings_raw_tuning_delete_failed">Could not delete the configuration file</string>
+    <string name="settings_raw_tuning_missing_profiles">Configuration file imported. Unavailable noise profiles use the default calibration until installed.</string>
+    <string name="settings_raw_tuning_profile_unavailable">Noise profile unavailable (%1$s). Using the default calibration.</string>
+    <string name="settings_raw_max_default_luma_denoise_description">Reduce grain after merging. The result is saved in the DNG.</string>
+    <string name="settings_raw_max_default_chroma_denoise_description">Reduce colored speckles after merging. The result is saved in the DNG.</string>
+    <string name="settings_language_english" translatable="false">English</string>
+    <string name="settings_language_german" translatable="false">Deutsch</string>
+    <string name="settings_language_spanish" translatable="false">Español</string>
+    <string name="settings_language_french" translatable="false">Français</string>
+    <string name="settings_language_indonesian" translatable="false">Bahasa Indonesia</string>
+    <string name="settings_language_japanese" translatable="false">日本語</string>
+    <string name="settings_language_korean" translatable="false">한국어</string>
+    <string name="settings_language_portuguese_brazil" translatable="false">Português (Brasil)</string>
+    <string name="settings_language_russian" translatable="false">Русский</string>
+    <string name="settings_language_thai" translatable="false">ไทย</string>
+    <string name="settings_language_chinese_simplified" translatable="false">简体中文</string>
+    <string name="settings_language_chinese_hong_kong" translatable="false">繁體中文（香港）</string>
+    <string name="settings_language_chinese_traditional" translatable="false">繁體中文（台灣）</string>
+    <string name="eis_plus_unavailable_title">EIS+ unavailable</string>
+    <string name="eis_plus_unavailable_message">This device cannot disable its built-in camera stabilization. EIS+ has been turned off to avoid unstable video caused by double stabilization.</string>
+    <string name="settings_raw_color_engine_lumix">Lumix</string>
+    <string name="settings_raw_color_engine_lumix_description">LUMIX S9 rendering with selectable PhotoStyles.</string>
+    <string name="settings_raw_lumix_photo_style">S9 PhotoStyle</string>
+    <string name="settings_raw_lumix_photo_style_description">Choose the LUMIX S9 photo style. Standard is the default.</string>
+    <string name="settings_raw_lumix_style_standard">Standard</string>
+    <string name="settings_raw_lumix_style_vivid">Vivid</string>
+    <string name="settings_raw_lumix_style_natural">Natural</string>
+    <string name="settings_raw_lumix_style_landscape">Landscape</string>
+    <string name="settings_raw_lumix_style_portrait">Portrait</string>
+    <string name="settings_raw_lumix_style_monochrome">Monochrome</string>
+    <string name="settings_raw_lumix_style_l_monochrome">L.Monochrome</string>
+    <string name="settings_raw_lumix_style_l_monochrome_d">L.Monochrome D</string>
+    <string name="settings_raw_lumix_style_l_monochrome_s">L.Monochrome S</string>
+    <string name="settings_raw_lumix_style_leica_monochrome">LEICA Monochrome</string>
+    <string name="settings_raw_lumix_style_l_classicneo">L.ClassicNeo</string>
+    <string name="settings_raw_lumix_style_flat">Flat</string>
+    <string name="settings_raw_lumix_style_cinelike_d2">Cinelike D2</string>
+    <string name="settings_raw_lumix_style_cinelike_v2">Cinelike V2</string>
+    <string name="settings_raw_lumix_style_709like">Like709</string>
+    <string name="settings_raw_lumix_style_vlog">V-Log</string>
+    <string name="settings_raw_color_engine_canon">Canon</string>
+    <string name="settings_raw_color_engine_canon_description">Canon Picture Style color and tone.</string>
+    <string name="settings_raw_canon_picture_style">Picture Style</string>
+    <string name="settings_raw_canon_picture_style_description">Choose a Canon Picture Style. Standard is the default.</string>
+    <string name="settings_raw_canon_style_standard">Standard</string>
+    <string name="settings_raw_canon_style_portrait">Portrait</string>
+    <string name="settings_raw_canon_style_landscape">Landscape</string>
+    <string name="settings_raw_canon_style_neutral">Neutral</string>
+    <string name="settings_raw_canon_style_faithful">Faithful</string>
+    <string name="settings_raw_canon_style_monochrome">Monochrome</string>
+    <string name="settings_raw_canon_exposure_compensation">Canon kompensasi pencahayaan (EV)</string>
+    <string name="settings_raw_canon_exposure_compensation_description">Additional exposure adjustment for Canon rendering.</string>
+    <string name="category_empty_title">No filters in this category</string>
+    <string name="category_empty_message">Import filters here, or assign existing filters to this category using Edit Category. Empty categories stay until you delete them.</string>
+    <string name="category_name_unavailable">This name is already used or reserved. Choose another name.</string>
+    <string name="frame_editor_free_layer">Free layer</string>
+    <string name="frame_editor_layer_order_hint">Drag to reorder. Free layers overlay the photo and frame; layers lower in this list appear on top.</string>
+    <string name="frame_editor_placement_hint">Position is measured from the upper-left corner of the reference area. The anchor selects the point on the layer placed at that position. Photo layers are clipped to the photo, including rounded corners; canvas layers can extend across the frame.</string>
+    <string name="frame_editor_rule_free_layers">Free layers can use the photo or the whole canvas as their reference area, independently of the frame layout. They draw above the photo and row content, in list order, with later layers on top. When both top and bottom areas are enabled, free layers from the top list appear above those from the bottom list.</string>
+    <string name="frame_editor_reference">Reference area</string>
+    <string name="frame_editor_reference_photo">Foto</string>
+    <string name="frame_editor_reference_canvas">Whole canvas (including frame)</string>
+    <string name="frame_editor_position_x" formatted="false">Horizontal position (%)</string>
+    <string name="frame_editor_position_y" formatted="false">Vertical position (%)</string>
+    <string name="frame_editor_anchor_x">Horizontal anchor</string>
+    <string name="frame_editor_anchor_y">Vertical anchor</string>
+    <string name="frame_editor_anchor_left">Left edge</string>
+    <string name="frame_editor_anchor_center">Tengah</string>
+    <string name="frame_editor_anchor_right">Right edge</string>
+    <string name="frame_editor_anchor_top">Top edge</string>
+    <string name="frame_editor_anchor_bottom">Bottom edge</string>
+    <string name="frame_editor_anchor_custom">Custom (%1$.1f%%)</string>
+    <string name="frame_editor_text_box_width" formatted="false">Text box width (% of reference area)</string>
+    <string name="frame_editor_rotation">Rotation (°)</string>
+    <string name="frame_editor_opacity" formatted="false">Opacity (%)</string>
+    <string name="frame_editor_text_italic">Italic</string>
+    <string name="frame_editor_text_letter_spacing">Letter spacing (em, −0.1 to 1)</string>
+    <string name="frame_editor_text_line_spacing">Line spacing multiplier (0.5 to 3)</string>
+    <string name="frame_editor_text_stroke">Text outline</string>
+    <string name="frame_editor_text_stroke_width">Outline width</string>
+    <string name="frame_editor_text_stroke_color">Outline color</string>
+    <string name="frame_editor_text_shadow">Text shadow</string>
+    <string name="frame_editor_text_shadow_radius">Shadow blur radius</string>
+    <string name="frame_editor_text_shadow_x">Shadow horizontal offset</string>
+    <string name="frame_editor_text_shadow_y">Shadow vertical offset</string>
+    <string name="frame_editor_text_shadow_color">Shadow color</string>
+    <string name="frame_editor_text_gradient">Gradient fill</string>
+    <string name="frame_editor_text_gradient_end">Gradient end color</string>
+    <string name="frame_editor_text_gradient_hint">The fill blends vertically from the text color to the gradient end color.</string>
+    <string name="frame_editor_summary_free_layer">Free layer · %1$s · X %2$.1f%% · Y %3$.1f%%</string>
+    <string name="settings_raw_color_engine_leica">Leica M9</string>
+    <string name="ai_denoise_model_title">AI Denoise Model</string>
+    <string name="ai_denoise_model_description">AI denoise needs the SCUNet denoise model (about 47 MB). Download it now? It is stored privately by the app.</string>
+    <string name="hf_model_downloading">Downloading model… %1$d%%</string>
+    <string name="hf_model_installing">Verifying and installing model…</string>
+    <string name="hf_model_failed">The model could not be downloaded or verified. Check your connection and try again.</string>
+    <string name="hf_model_download">Unduh</string>
+    <string name="hf_model_retry">Coba Lagi</string>
+    <string name="model_download_source">Download source</string>
+    <string name="model_download_source_hugging_face" translatable="false">Hugging Face</string>
+    <string name="model_download_source_mirror">HF Mirror (hf-mirror.com)</string>
+    <string name="ai_color_match_action">AI color match</string>
+    <string name="ai_color_match_active">AI color match · this photo only</string>
+    <string name="ai_color_match_hint">Matches this photo\'s colors to a reference image. Tap a saved reference to reuse it. The result applies to this photo only and is not added to the filter library.</string>
+    <string name="ai_color_match_add">Add reference</string>
+    <string name="ai_color_match_delete_reference_title">Delete reference?</string>
+    <string name="ai_color_match_delete_reference_message">It will be removed from the list. Photos already matched with it keep their colors.</string>
+    <string name="ai_color_match_remove">Hapus</string>
+    <string name="ai_color_match_progress">Matching colors…</string>
+    <string name="ai_color_match_failed">AI color match failed. Try another reference image.</string>
+    <string name="ai_color_match_model_title">AI Color Match Model</string>
+    <string name="ai_color_match_model_description">AI color match needs the ColorFM model (about 62 MB). Download it now? It is stored privately by the app. The model weights are licensed for non-commercial use only (CC BY-NC 4.0).</string>
+    <string name="gallery_aesthetic_score">Aesthetic score</string>
+    <string name="aesthetic_model_title">Aesthetic Score Model</string>
+    <string name="aesthetic_model_description">Aesthetic scoring needs the CLIP aesthetic model (about 176 MB). Download it now? It is stored privately by the app, and photos are scored on this device without being uploaded.</string>
+    <string name="aesthetic_sheet_subtitle">On-device model · photos never leave this device</string>
+    <string name="aesthetic_score_out_of">/ 10</string>
+    <string name="aesthetic_scoring">Scoring…</string>
+    <string name="aesthetic_failed">This photo could not be scored.</string>
+    <string name="aesthetic_tier_exceptional">Exceptional</string>
+    <string name="aesthetic_tier_great">Great</string>
+    <string name="aesthetic_tier_good">Good</string>
+    <string name="aesthetic_tier_fair">Fair</string>
+    <string name="aesthetic_tier_weak">Weak</string>
+    <string name="aesthetic_rank">Higher than %1$d%% of the %2$d other scored photos in this album</string>
+    <string name="aesthetic_rank_pending">Browse more of this album with scores shown to see how this photo ranks.</string>
+    <string name="aesthetic_show_in_gallery">Show scores in gallery</string>
+    <string name="aesthetic_show_in_gallery_description">Scores photos in the background as you browse.</string>
+    <string name="aesthetic_note">Scored by an on-device CLIP aesthetic model (LAION Aesthetic Predictor) trained on large-scale human ratings. It reflects broad visual appeal rather than artistic intent, so use it as a reference.</string>
+    <string name="settings_video_input_mode">Video processing</string>
+    <string name="settings_video_input_mode_description">Choose who converts video colors: the system or the app. Both modes support filters; EIS+ requires App processing.</string>
+    <string name="settings_video_input_eis_required">EIS+ is enabled, so App processing is required. Turn off EIS+ to choose another mode.</string>
+    <string name="settings_video_input_oes">System processing</string>
+    <string name="settings_video_input_yuv">App processing</string>
+    <string name="settings_video_nr_yuv_description">App processing does not support High quality pengurangan derau. Fast is used instead when High quality is selected.</string>
+    <string name="settings_oppo_super_stabilization_yuv_disabled">Unavailable with App processing. Switch to System processing to use Ultra Steady.</string>
+    <string name="capture_mode_cinematic" translatable="false">Sinematik</string>
+    <string name="capture_mode_slow_motion" translatable="false">Lambat</string>
 </resources>
