@@ -1113,6 +1113,11 @@ fun CameraScreen(
         val topBar = @Composable {
             val targetLensType = if (state.currentLensType == LensType.FRONT) LensType.BACK_MAIN else LensType.FRONT
             CameraTopBar(
+                onNightToggle = if (state.captureMode == CaptureMode.PHOTO && !isXpan) {
+                    { NightMode.toggle(viewModel) }
+                } else {
+                    null
+                },
                 captureMode = state.captureMode,
                 isRecording = state.videoRecordingState.isRecording,
                 recordingElapsedMs = state.videoRecordingState.elapsedMs,
@@ -2255,12 +2260,13 @@ fun CameraScreen(
                 )
             }
 
-            if (state.captureMode == CaptureMode.PHOTO && !isXpan) {
-                NightModeChip(
+            if (state.captureMode == CaptureMode.VIDEO) {
+                CinematicChip(
                     viewModel = viewModel,
+                    state = state,
                     modifier = Modifier
                         .align(Alignment.TopCenter)
-                        .padding(top = topBarBottom + 8.dp),
+                        .padding(top = viewfinderTopOverlayPadding + 56.dp),
                 )
             }
 

@@ -57,7 +57,8 @@ fun CameraTopBar(
     onVideoResolutionClick: () -> Unit,
     onVideoFpsClick: () -> Unit,
     onSettingsClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onNightToggle: (() -> Unit)? = null,
 ) {
     if (captureMode == CaptureMode.VIDEO) {
         VideoTopBar(
@@ -122,6 +123,21 @@ fun CameraTopBar(
                     contentDescription = stringResource(R.string.timer),
                     modifier = Modifier.size(20.dp).autoRotate(),
                     tint = Color.White
+                )
+            }
+        }
+
+        if (onNightToggle != null) {
+            PhysicalButton(
+                modifier = Modifier.size(36.dp),
+                onClick = onNightToggle
+            ) {
+                Text(
+                    text = "☾",
+                    color = if (NightMode.enabled) AccentColor else Color.White,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.autoRotate()
                 )
             }
         }
