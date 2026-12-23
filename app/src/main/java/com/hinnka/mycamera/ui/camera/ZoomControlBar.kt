@@ -1,5 +1,6 @@
 package com.hinnka.mycamera.ui.camera
 
+import com.hinnka.mycamera.ui.components.iosGlass
 import com.hinnka.mycamera.ui.prefs.preferenceValue
 import androidx.compose.animation.*
 import androidx.compose.foundation.Canvas
@@ -175,6 +176,7 @@ fun ZoomControlBar(
             .fillMaxWidth()
             .padding(horizontal = 8.dp)
             .height(CameraControlsLayoutDefaults.ZoomBarHeight)
+            .iosGlass(androidx.compose.foundation.shape.CircleShape, Color.Black.copy(alpha = 0.18f))
             .pointerInput(isCameraReady, minZoom, maxZoom, zoomStops, frontCamera?.cameraId) {
                 if (!isCameraReady) return@pointerInput
                 var dragAccumulated = 0f

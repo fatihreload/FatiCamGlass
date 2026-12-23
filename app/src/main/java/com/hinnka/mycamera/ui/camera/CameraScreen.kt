@@ -1103,7 +1103,11 @@ fun CameraScreen(
         } else {
             ((contentHeight - cardHeight) / 2).coerceAtLeast(0.dp)
         }
-        val viewfinderTopOverlayPadding = (topBarBottom - viewfinderTop).coerceAtLeast(0.dp)
+        val viewfinderTopOverlayPadding = if (isXpan) {
+            (topBarBottom - viewfinderTop).coerceAtLeast(0.dp)
+        } else {
+            topBarBottom
+        }
 
         val topBar = @Composable {
             val targetLensType = if (state.currentLensType == LensType.FRONT) LensType.BACK_MAIN else LensType.FRONT
@@ -1590,7 +1594,7 @@ fun CameraScreen(
                                 state.videoConfig.enhancedStabilizationStrength,
                             videoPreviewStabilizationLookahead =
                                 state.videoConfig.enhancedStabilizationLookahead,
-                            modifier = Modifier.fillMaxSize()
+                            modifier = Modifier.coverViewfinder(previewAspectRatio, !isXpan).fillMaxSize()
                         )
                     }
 
@@ -1662,7 +1666,7 @@ fun CameraScreen(
                             GridOverlay(
                                 aspectRatio = previewAspectRatio,
                                 style = state.gridStyle,
-                                modifier = Modifier.fillMaxSize()
+                                modifier = Modifier.coverViewfinder(previewAspectRatio, !isXpan)
                             )
                         }
 
@@ -2178,10 +2182,15 @@ fun CameraScreen(
             // to the full available area before camera controls are overlaid.
             Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(cardHeight)
+                    .then(
+                        // Full screen preview; XPAN keeps its framed layout.
+                        if (isXpan) {
+                            Modifier.fillMaxWidth().height(cardHeight).offset(y = viewfinderTop)
+                        } else {
+                            Modifier.fillMaxSize()
+                        }
+                    )
                     .align(Alignment.TopCenter)
-                    .offset(y = viewfinderTop)
                     .onGloballyPositioned { coordinates ->
                         viewfinderAreaBounds = coordinates.boundsInRoot()
                     },
@@ -3396,3 +3405,16 @@ private fun Context.findActivity(): Activity? {
     }
     return null
 }
+
+/** Centre-crops the camera frame so it fills the screen without stretching. */
+private fun Modifier.coverViewfinder(aspectRatio: Float, enabled: Boolean): Modifier =
+    if (!enabled) fillMaxSize() else layout { measurable, constraints ->
+        val width = constraints.maxWidth
+        val height = constraints.maxHeight
+        val coverWidth = maxOf(width, (height * aspectRatio).roundToInt())
+        val coverHeight = maxOf(height, (width / aspectRatio).roundToInt())
+        val placeable = measurable.measure(Constraints.fixed(coverWidth, coverHeight))
+        layout(width, height) {
+            placeable.place((width - coverWidth) / 2, (height - coverHeight) / 2)
+        }
+    }

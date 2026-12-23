@@ -82,12 +82,12 @@ data class LiquidGlassStyle(
 )
 
 internal val CameraPanelGlassStyle = LiquidGlassStyle(
-    blurRadius = 28.dp,
-    refractionAmount = 32.dp,
+    blurRadius = 12.dp,
+    refractionAmount = 40.dp,
     saturation = 1.7f,
-    tint = AppPanelMaterial.Tint.copy(alpha = 0.40f),
+    tint = AppPanelMaterial.Tint.copy(alpha = 0.14f),
     highlightAlpha = 0.6f,
-    fallbackColor = AppPanelMaterial.Tint.copy(alpha = 0.70f),
+    fallbackColor = AppPanelMaterial.Tint.copy(alpha = 0.38f),
 )
 
 /** Backdrop captured by [liquidGlassBackdropSource] and sampled by [LiquidGlassSurface]. */

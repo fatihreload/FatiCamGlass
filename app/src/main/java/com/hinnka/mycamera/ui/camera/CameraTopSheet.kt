@@ -264,12 +264,14 @@ fun CameraTopSheet(
                     Spacer(Modifier.height(12.dp))
                     QuickSettingGrid(columns = 2) { itemModifier ->
                         QuickSettingToggle(
+                            icon = AppIcons.BarChart,
                             title = stringResource(R.string.histogram),
                             checked = showHistogram,
                             onCheckedChange = onHistogramChange,
                             modifier = itemModifier
                         )
                         QuickSettingToggle(
+                            icon = AppIcons.ScreenRotation,
                             title = stringResource(R.string.settings_level_indicator),
                             checked = showLevelIndicator,
                             onCheckedChange = onLevelIndicatorChange,
@@ -292,6 +294,7 @@ fun CameraTopSheet(
                             )
                         } else {
                             QuickSettingToggle(
+                                icon = AppIcons.Grain,
                                 title = stringResource(R.string.settings_use_jpg_max),
                                 checked = useJpgMax && !ultraHighResolutionEnabled,
                                 onCheckedChange = onJpgMaxToggle,
@@ -299,6 +302,7 @@ fun CameraTopSheet(
                                 modifier = itemModifier
                             )
                             QuickSettingToggle(
+                                icon = AppIcons.BurstMode,
                                 title = stringResource(R.string.settings_use_multiple_exposure),
                                 checked = useMultipleExposure,
                                 onCheckedChange = onMultipleExposureToggle,
@@ -307,12 +311,14 @@ fun CameraTopSheet(
                             )
                         }
                         QuickSettingToggle(
+                            icon = AppIcons.Contrast,
                             title = stringResource(R.string.settings_ultra_hdr_gain_map),
                             checked = ultraHdrEnabled,
                             onCheckedChange = onUltraHdrToggle,
                             modifier = itemModifier
                         )
                         QuickSettingToggle(
+                            icon = AppIcons.Stabilization,
                             title = stringResource(R.string.camera_preview_stabilization),
                             checked = photoPreviewStabilizationEnabled,
                             onCheckedChange = onPhotoPreviewStabilizationChange,
@@ -377,6 +383,7 @@ fun CameraTopSheet(
                     Spacer(Modifier.height(12.dp))
                     QuickSettingGrid(columns = 2) { itemModifier ->
                         QuickSettingToggle(
+                            icon = AppIcons.ScreenRotation,
                             title = stringResource(R.string.settings_level_indicator),
                             checked = showLevelIndicator,
                             onCheckedChange = onLevelIndicatorChange,
@@ -871,6 +878,7 @@ private fun QuickSettingButton(
 @Composable
 private fun QuickSettingToggle(
     title: String,
+    icon: ImageVector,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     enabled: Boolean = true,
@@ -884,7 +892,7 @@ private fun QuickSettingToggle(
         modifier.toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange),
         title, tint, active,
     ) {
-        Box(Modifier.size(10.dp).background(if (checked) tint else Color.White.copy(alpha = 0.3f * contentAlpha), CircleShape))
+        Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = Modifier.size(24.dp))
     }
 }
 

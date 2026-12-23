@@ -47,7 +47,7 @@ fun PhysicalButton(
     Box(
         modifier = modifier
             .clip(shape)
-            .background(backgroundColor)
+            .iosGlass(shape, backgroundColor)
             .then(clickModifier),
         contentAlignment = contentAlignment
     ) {

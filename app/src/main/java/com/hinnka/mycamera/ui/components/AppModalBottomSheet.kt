@@ -59,7 +59,7 @@ object AppPanelMaterial {
     val Tint = Color(0xFF1C1C1E)
 
     /** Tint alpha of a translucent panel that keeps the content behind it visible. */
-    const val TranslucentAlpha = 0.66f
+    const val TranslucentAlpha = 0.42f
 
     /** Hairline that separates a translucent panel from bright content behind it. */
     val EdgeHighlight = Color.White.copy(alpha = 0.10f)
@@ -81,7 +81,7 @@ enum class AppSheetStyle {
 
 private val SheetCornerRadius = 38.dp
 private val SheetShape = RoundedCornerShape(topStart = SheetCornerRadius, topEnd = SheetCornerRadius)
-private const val FrostedTintAlpha = 0.46f
+private const val FrostedTintAlpha = 0.22f
 private const val FrostedTintAlphaWithoutBlur = 0.92f
 private val FrostedScrimColor = Color.Black.copy(alpha = 0.28f)
 private val FrostedBlurRadius = 36.dp
