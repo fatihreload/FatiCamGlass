@@ -2230,6 +2230,15 @@ fun CameraScreen(
 
             topBar()
 
+            if (state.captureMode == CaptureMode.VIDEO) {
+                TimeLapseSelector(
+                    isRecording = state.videoRecordingState.isRecording,
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .padding(top = viewfinderTopOverlayPadding + 8.dp),
+                )
+            }
+
             CameraBottomControlsLayout(
                 viewfinderBottom = viewfinderTop + cardHeight,
                 capturePlacement = capturePlacement,

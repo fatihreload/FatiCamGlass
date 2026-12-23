@@ -239,6 +239,9 @@ class RealtimeVideoRenderer(
      *
      * @return 写入编码器的帧时间戳（纳秒）；没有有效帧时返回 null。
      */
+    /** Returns false for frames that must not reach the encoder (time-lapse). */
+    var frameGate: ((presentationTimeNs: Long) -> Boolean)? = null
+
     fun renderLatestFrame(
         mapPresentationTimeNs: (cameraTimestampNs: Long) -> Long,
         yuvImage: Image? = null,
@@ -364,8 +367,9 @@ class RealtimeVideoRenderer(
         val snapshotPbo = if (onSnapshot != null) beginSnapshotReadback() else 0
         try {
             timing.cpu("encoder.submit") {
+                val keepFrame = frameGate?.invoke(presentationTimeNs) ?: true
                 EGLExt.eglPresentationTimeANDROID(eglDisplay, encoderEglSurface, presentationTimeNs)
-                if (!EGL14.eglSwapBuffers(eglDisplay, encoderEglSurface)) {
+                if (keepFrame && !EGL14.eglSwapBuffers(eglDisplay, encoderEglSurface)) {
                     throw IllegalStateException(
                         "Realtime video eglSwapBuffers failed: 0x${Integer.toHexString(EGL14.eglGetError())}"
                     )
