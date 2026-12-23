@@ -849,7 +849,7 @@ fun CameraScreen(
     fun setShootingModeWithPreviewTransition(mode: CameraShootingMode) {
         if (state.videoRecordingState.isRecording) return
         if (mode == CameraShootingMode.PORTRAIT && !DepthModelManager.isInstalled(context)) {
-            Toast.makeText(context, "Unduh dulu model kedalaman: Pengaturan > Virtual Aperture", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, "Unduh dulu model kedalaman: Pengaturan > Apertur Virtual", Toast.LENGTH_LONG).show()
             return
         }
         // Undo whatever the previous preset changed.
