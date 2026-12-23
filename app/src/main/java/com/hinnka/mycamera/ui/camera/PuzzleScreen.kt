@@ -528,7 +528,7 @@ fun PuzzleScreen(
                                                         // 左移按钮
                                                         Icon(
                                                             imageVector = AppIcons.AutoMirroredArrowLeft,
-                                                            contentDescription = "Move Left",
+                                                            contentDescription = androidx.compose.ui.res.stringResource(com.hinnka.mycamera.R.string.a11y_move_left),
                                                             tint = if (index > 0) Color.White else Color.White.copy(alpha = 0.2f),
                                                             modifier = Modifier
                                                                 .size(22.dp)
@@ -547,7 +547,7 @@ fun PuzzleScreen(
                                                         // 右移按钮
                                                         Icon(
                                                             imageVector = AppIcons.AutoMirroredArrowRight,
-                                                            contentDescription = "Move Right",
+                                                            contentDescription = androidx.compose.ui.res.stringResource(com.hinnka.mycamera.R.string.a11y_move_right),
                                                             tint = if (index < selectedPhotoUris.size - 1) Color.White else Color.White.copy(alpha = 0.2f),
                                                             modifier = Modifier
                                                                 .size(22.dp)

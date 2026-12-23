@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_drag_reorder">Drag to reorder</string>
+    <string name="a11y_select_all">Select All</string>
+    <string name="a11y_batch_categorize">Batch Categorize</string>
+    <string name="a11y_batch_delete">Batch Delete</string>
+    <string name="a11y_show_reference">Show Reference</string>
+    <string name="a11y_reference_photo">Reference Photo</string>
+    <string name="a11y_move_left">Move Left</string>
+    <string name="a11y_move_right">Move Right</string>
+    <string name="a11y_add_layer">Add Layer</string>
+    <string name="a11y_reset_params">Reset Params</string>
+    <string name="a11y_tune_params">Tune Parameters</string>
+</resources>

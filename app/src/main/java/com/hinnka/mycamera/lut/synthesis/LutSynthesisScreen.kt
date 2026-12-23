@@ -322,7 +322,7 @@ fun LutSynthesisScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Add,
-                                contentDescription = "Add Layer",
+                                contentDescription = androidx.compose.ui.res.stringResource(com.hinnka.mycamera.R.string.a11y_add_layer),
                                 tint = Color.White
                             )
                         }
@@ -462,7 +462,7 @@ fun LutSynthesisScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Refresh,
-                        contentDescription = "Reset Params",
+                        contentDescription = androidx.compose.ui.res.stringResource(com.hinnka.mycamera.R.string.a11y_reset_params),
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
@@ -485,7 +485,7 @@ fun LutSynthesisScreen(
                 ) {
                     Icon(
                         imageVector = AppIcons.Tune,
-                        contentDescription = "Tune Parameters",
+                        contentDescription = androidx.compose.ui.res.stringResource(com.hinnka.mycamera.R.string.a11y_tune_params),
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))

@@ -390,7 +390,7 @@ fun FilterManagementScreen(
                     }) {
                         Icon(
                             imageVector = if (selectedIds.size == filteredLutList.size) AppIcons.CheckBox else AppIcons.CheckBoxOutlineBlank,
-                            contentDescription = "Select All",
+                            contentDescription = androidx.compose.ui.res.stringResource(com.hinnka.mycamera.R.string.a11y_select_all),
                             tint = Color.White
                         )
                     }
@@ -406,7 +406,7 @@ fun FilterManagementScreen(
                     ) {
                         Icon(
                             imageVector = AppIcons.Label,
-                            contentDescription = "Batch Categorize",
+                            contentDescription = androidx.compose.ui.res.stringResource(com.hinnka.mycamera.R.string.a11y_batch_categorize),
                             tint = Color.White
                         )
                     }
@@ -436,7 +436,7 @@ fun FilterManagementScreen(
                     }) {
                         Icon(
                             imageVector = Icons.Default.Delete,
-                            contentDescription = "Batch Delete",
+                            contentDescription = androidx.compose.ui.res.stringResource(com.hinnka.mycamera.R.string.a11y_batch_delete),
                             tint = Color.White
                         )
                     }
@@ -1618,7 +1618,7 @@ private fun FilterManagementItem(
             ) {
                 Icon(
                     imageVector = AppIcons.DragHandle,
-                    contentDescription = "Drag to reorder",
+                    contentDescription = androidx.compose.ui.res.stringResource(com.hinnka.mycamera.R.string.a11y_drag_reorder),
                     tint = Color.White.copy(alpha = 0.5f),
                     modifier = dragModifier.size(24.dp)
                 )

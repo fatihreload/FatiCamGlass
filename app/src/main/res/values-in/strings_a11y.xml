@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_drag_reorder">Seret untuk mengurutkan</string>
+    <string name="a11y_select_all">Pilih semua</string>
+    <string name="a11y_batch_categorize">Kategorikan massal</string>
+    <string name="a11y_batch_delete">Hapus massal</string>
+    <string name="a11y_show_reference">Tampilkan referensi</string>
+    <string name="a11y_reference_photo">Foto referensi</string>
+    <string name="a11y_move_left">Geser ke kiri</string>
+    <string name="a11y_move_right">Geser ke kanan</string>
+    <string name="a11y_add_layer">Tambah lapisan</string>
+    <string name="a11y_reset_params">Atur ulang parameter</string>
+    <string name="a11y_tune_params">Sesuaikan parameter</string>
+</resources>

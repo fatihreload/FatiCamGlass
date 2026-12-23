@@ -26,7 +26,7 @@
     <string name="raw_noise_profile_use_unified">Pakai model terpadu (%1$s)</string>
     <string name="raw_noise_profile_system">Bawaan sistem (Camera2 API)</string>
     <string name="recipe_param_sharpness">Ketajaman</string>
-    <string name="recipe_param_noise">Noise</string>
+    <string name="recipe_param_noise">Derau</string>
     <string name="recipe_param_low_res">Pikselasi</string>
     <string name="recipe_param_skin_hue">Rona Kulit</string>
     <string name="recipe_param_skin_chroma">Kroma Kulit</string>
@@ -84,7 +84,7 @@
     <string name="frame_editor_create_menu">Buat atau impor bingkai</string>
     <string name="frame_editor_new_title">Bingkai Baru</string>
     <string name="frame_editor_new_image_title">Bingkai Gambar Baru</string>
-    <string name="frame_editor_edit_title">Edit Gaya Bingkai</string>
+    <string name="frame_editor_edit_title">Sunting Gaya Bingkai</string>
     <string name="frame_editor_discard_title">Buang perubahan?</string>
     <string name="frame_editor_save_failed">Bingkai ini tidak bisa disimpan.</string>
     <string name="frame_editor_save_as_copy">Simpan sebagai Salinan</string>

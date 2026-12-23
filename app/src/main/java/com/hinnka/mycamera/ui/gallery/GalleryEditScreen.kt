@@ -1031,7 +1031,7 @@ fun GalleryEditScreen(
                             ) {
                                 Icon(
                                     imageVector = AppIcons.PushPin,
-                                    contentDescription = "Show Reference",
+                                    contentDescription = androidx.compose.ui.res.stringResource(com.hinnka.mycamera.R.string.a11y_show_reference),
                                     tint = AccentColor,
                                     modifier = Modifier.size(20.dp)
                                 )
@@ -1054,7 +1054,7 @@ fun GalleryEditScreen(
                                             .data(url)
                                             .placeholder(R.mipmap.ic_launcher)
                                             .build(),
-                                        contentDescription = "Reference Photo",
+                                        contentDescription = androidx.compose.ui.res.stringResource(com.hinnka.mycamera.R.string.a11y_reference_photo),
                                         modifier = Modifier
                                             .fillMaxWidth(),
                                         contentScale = ContentScale.FillWidth

@@ -69,7 +69,7 @@
     <string name="settings_ml_ae_max_hdr_ratio">Batas rasio HDR</string>
     <string name="settings_develop_animation">Animasi Cuci Foto</string>
     <string name="settings_baseline_raw_title">Koreksi Warna Dasar</string>
-    <string name="settings_baseline_edit_recipe">Edit Resep</string>
+    <string name="settings_baseline_edit_recipe">Sunting Resep</string>
     <string name="settings_baseline_clear">Hapus</string>
     <string name="settings_mirror_front_camera">Cermin Swafoto</string>
     <string name="settings_storage_path_photo_title_arg">Foto</string>
