@@ -36,6 +36,5 @@
     <string name="metering_system_default">Bawaan Sistem</string>
     <string name="metering_average">Rata-rata</string>
     <string name="metering_highlight_priority">Area Terang</string>
-    <string name="toolbox_title">Alat</string>
     <string name="toolbox_title">Kotak Alat</string>
 </resources>
