@@ -11,6 +11,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
@@ -46,6 +47,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -63,6 +65,7 @@ import com.hinnka.mycamera.data.CameraUiStyle
 import com.hinnka.mycamera.ui.camera.CameraParameter
 import com.hinnka.mycamera.ui.components.CameraPanelGlassStyle
 import com.hinnka.mycamera.ui.components.LiquidGlassBackdrop
+import com.hinnka.mycamera.ui.components.MirrorRimBrush
 import com.hinnka.mycamera.ui.components.liquidGlassBackground
 import com.hinnka.mycamera.ui.components.liquidPill
 import com.hinnka.mycamera.ui.camera.MeteringModeIcon
@@ -109,20 +112,20 @@ private fun CameraState.isParameterManuallyModified(parameter: CameraParameter):
 @Composable
 internal fun M3CameraControlsSheet(
     visible: Boolean,
-    visibilityState: MutableTransitionState<Boolean>,
-    backdrop: LiquidGlassBackdrop,
     state: CameraState,
     viewModel: CameraViewModel,
     selectedParameter: CameraParameter,
     onSelectParameter: (CameraParameter) -> Unit,
     onMeteringModeChange: (MeteringMode) -> Unit,
     onDismiss: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    backdrop: LiquidGlassBackdrop? = null,
+    visibilityState: MutableTransitionState<Boolean> = remember { MutableTransitionState(false) }
 ) {
     val isM3 = LocalCameraUiStyle.current == CameraUiStyle.MATERIAL3
     val colorScheme = MaterialTheme.colorScheme
-    val cardSurfaceColor = Color.White.copy(alpha = 0.06f)
-    val rulerTrackColor = Color.Black.copy(alpha = 0.18f)
+    val cardSurfaceColor = if (isM3) colorScheme.surfaceContainerHigh.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.06f)
+    val rulerTrackColor = if (isM3) colorScheme.surfaceContainerLow.copy(alpha = 0.3f) else Color.Black.copy(alpha = 0.18f)
     val dragHandleColor = if (isM3) colorScheme.outlineVariant else Color.White.copy(alpha = 0.24f)
 
     val availableParameters = remember(
@@ -199,14 +202,25 @@ internal fun M3CameraControlsSheet(
                         }
                     )
                 }
-                .liquidGlassBackground(
-                    backdrop = backdrop,
-                    cornerRadius = 28.dp,
-                    openBottomEdge = true,
-                    style = CameraPanelGlassStyle,
+                .then(
+                    if (backdrop != null) {
+                        Modifier.liquidGlassBackground(
+                            backdrop = backdrop,
+                            cornerRadius = 28.dp,
+                            openBottomEdge = true,
+                            style = CameraPanelGlassStyle,
+                        )
+                    } else {
+                        val shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+                        Modifier
+                            .background(colorScheme.surfaceContainerLow.copy(alpha = 0.40f), shape)
+                            .border(3.dp, MirrorRimBrush, shape)
+                    }
                 )
         ) {
-          CompositionLocalProvider(LocalContentColor provides Color.White) {
+          CompositionLocalProvider(
+              LocalContentColor provides if (isM3) colorScheme.onSurface else Color.White
+          ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -306,7 +320,7 @@ internal fun M3CameraControlsSheet(
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .liquidPill(RoundedCornerShape(24.dp), cardSurfaceColor)
+                                    .pillSurface(isM3, RoundedCornerShape(if (isM3) 20.dp else 24.dp), cardSurfaceColor)
                             ) {
                                 M3ParameterControlBody(
                                     parameter = parameter,
@@ -445,6 +459,10 @@ internal fun M3CameraControlsSheet(
     }
 }
 
+/** Flat fill in Material 3, liquid glass in the classic style. */
+private fun Modifier.pillSurface(isM3: Boolean, shape: Shape, color: Color): Modifier =
+    if (isM3) background(color, shape) else liquidPill(shape, color)
+
 @Composable
 private fun M3ControlsTabPill(
     parameter: CameraParameter,
@@ -468,7 +486,8 @@ private fun M3ControlsTabPill(
     val containerColor by animateColorAsState(
         targetValue = when {
             isWarning -> colorScheme.errorContainer
-            selected -> colorScheme.secondaryContainer.copy(alpha = 0.55f)
+            selected -> colorScheme.secondaryContainer.copy(alpha = if (isM3) 1f else 0.55f)
+            isM3 -> colorScheme.surfaceContainerHigh
             else -> Color.Black.copy(alpha = 0.22f)
         },
         animationSpec = M3Motion.fastEffects(),
@@ -492,7 +511,7 @@ private fun M3ControlsTabPill(
         contentColor = contentColor,
         modifier = Modifier
             .heightIn(min = 34.dp)
-            .liquidPill(CircleShape, containerColor)
+            .pillSurface(isM3, CircleShape, containerColor)
             .semantics { this.selected = selected }
     ) {
         Row(
@@ -528,7 +547,7 @@ private fun M3MeteringModeSelector(
 ) {
     val isM3 = LocalCameraUiStyle.current == CameraUiStyle.MATERIAL3
     val colorScheme = MaterialTheme.colorScheme
-    val unselectedBg = Color.White.copy(alpha = 0.08f)
+    val unselectedBg = if (isM3) colorScheme.surfaceContainerHigh.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.08f)
     val unselectedFg = if (isM3) colorScheme.onSurfaceVariant else Color.White.copy(alpha = 0.72f)
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -561,7 +580,7 @@ private fun M3MeteringModeSelector(
                 val isSelected = mode == selectedMode
                 val bgColor by animateColorAsState(
                     targetValue = if (isSelected) {
-                        colorScheme.primaryContainer.copy(alpha = 0.6f)
+                        colorScheme.primaryContainer.copy(alpha = if (isM3) 1f else 0.6f)
                     } else {
                         unselectedBg
                     },
@@ -584,7 +603,7 @@ private fun M3MeteringModeSelector(
                         .weight(1f)
                         .clip(RoundedCornerShape(18.dp))
                         // Scale the existing alpha; replacing it turned the translucent cards solid white.
-                        .liquidPill(RoundedCornerShape(18.dp), bgColor.copy(alpha = bgColor.alpha * alpha))
+                        .pillSurface(isM3, RoundedCornerShape(18.dp), bgColor.copy(alpha = bgColor.alpha * alpha))
                         .semantics { selected = isSelected }
                         .clickable(
                             enabled = enabled,
@@ -629,7 +648,7 @@ private fun M3WhiteBalanceKelvinPresets(
 ) {
     val isM3 = LocalCameraUiStyle.current == CameraUiStyle.MATERIAL3
     val colorScheme = MaterialTheme.colorScheme
-    val unselectedBg = Color.White.copy(alpha = 0.08f)
+    val unselectedBg = if (isM3) colorScheme.surfaceContainerHigh.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.08f)
     val unselectedFg = if (isM3) colorScheme.onSurfaceVariant else Color.White.copy(alpha = 0.72f)
     val presets = remember(minKelvin, maxKelvin) {
         QuickKelvinPresets.filter { it in minKelvin..maxKelvin }
@@ -650,9 +669,10 @@ private fun M3WhiteBalanceKelvinPresets(
                 modifier = Modifier
                     .weight(1f)
                     .height(34.dp)
-                    .liquidPill(
+                    .pillSurface(
+                        isM3,
                         CircleShape,
-                        if (isSelected) colorScheme.primaryContainer.copy(alpha = 0.6f) else unselectedBg
+                        if (isSelected) colorScheme.primaryContainer.copy(alpha = if (isM3) 1f else 0.6f) else unselectedBg
                     )
             ) {
                 Box(contentAlignment = Alignment.Center) {
