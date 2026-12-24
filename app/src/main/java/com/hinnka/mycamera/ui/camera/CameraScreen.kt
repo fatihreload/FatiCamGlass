@@ -2121,6 +2121,7 @@ fun CameraScreen(
                 onGalleryClick = {
                     onGalleryClick()
                 },
+                onSwitchCamera = ::switchCameraWithPreviewTransition,
                 sideControlInset = if (isXpan) {
                     ((xpanSideWidth - CameraControlsLayoutDefaults.SideButtonSize) / 2).coerceAtLeast(0.dp)
                 } else {
@@ -2667,6 +2668,7 @@ private fun Controls(
     modeSwitchEnabled: Boolean,
     onCaptureTap: () -> Unit,
     onGalleryClick: () -> Unit,
+    onSwitchCamera: () -> Unit,
     sideControlInset: Dp?,
     shutterLift: Dp = 0.dp,
     modifier: Modifier = Modifier.fillMaxSize()
@@ -2719,37 +2721,6 @@ private fun Controls(
                     .coerceAtLeast(0.dp)
                 val filterWidth = minOf(CameraControlsLayoutDefaults.SideButtonSize, availableFilterWidth)
                 val filterEndInset = minOf(sideControlInset ?: 40.dp, availableFilterWidth - filterWidth)
-
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.CenterStart)
-                        .padding(start = sideControlInset ?: 32.dp)
-                        .onGloballyPositioned { coordinates ->
-                            onGalleryThumbnailBoundsChanged(coordinates.boundsInRoot())
-                        }
-                        .autoRotate()
-                ) {
-                    GalleryThumbnail(
-                        latestPhoto = latestPhoto,
-                        viewModel = galleryViewModel,
-                        capturedThumbnail = capturedThumbnail,
-                        onCapturedThumbnailLoaded = viewModel::acknowledgeCapturedThumbnail,
-                        onClick = onGalleryClick
-                    )
-                    key(capturedThumbnail?.captureId) {
-                        GalleryProcessingOverlay(
-                            pendingCount = if (capturedThumbnail == null || capturedThumbnail?.bitmap != null ||
-                                capturedThumbnail?.finalThumbnailLoaded == true
-                            ) {
-                                captureProcessingState.pendingCount
-                            } else {
-                                0
-                            },
-                            completedCount = captureProcessingState.completedCount,
-                            modifier = Modifier.matchParentSize()
-                        )
-                    }
-                }
 
                 CaptureButton(
                     captureMode = state.captureMode,
@@ -2847,31 +2818,87 @@ private fun Controls(
             ) {
                 Spacer(Modifier.height(CameraControlsLayoutDefaults.ModeSwitcherSpacing))
                 val showUltraHighResolution = state.ultraHighResolutionSupported || state.ultraHighResolutionEnabled
-                key(showUltraHighResolution) {
-                    CaptureModeSwitcher(
-                        shootingMode = ExtraMode.current?.takeIf {
-                            (state.captureMode == CaptureMode.VIDEO) != (it == CameraShootingMode.PORTRAIT)
-                        } ?: when {
-                            state.captureMode == CaptureMode.VIDEO -> CameraShootingMode.VIDEO
-                            state.captureMode == CaptureMode.PORTRAIT && CaptureMode.PORTRAIT.isAvailable ->
-                                CameraShootingMode.PORTRAIT
-                            state.ultraHighResolutionEnabled -> CameraShootingMode.ULTRA_HIGH_RESOLUTION
-                            state.isProfessionalMode -> CameraShootingMode.PROFESSIONAL
-                            else -> CameraShootingMode.PHOTO
-                        },
-                        professionalModeEnabled = state.isRawSupported,
-                        cinematicAvailable = VideoFpsPreset.FPS_24 in state.videoCapabilities.availableFps &&
-                            VideoAspectRatio.RATIO_21_9 in state.videoCapabilities.availableAspectRatios,
-                        slowMotionAvailable = state.videoCapabilities.availableFps.any { it.fps >= 50 },
-                        showUltraHighResolution = showUltraHighResolution,
-                        ultraHighResolutionModeEnabled = state.ultraHighResolutionSupported &&
-                            state.canChangeUltraHighResolutionMode,
-                        enabled = modeSwitchEnabled &&
-                            !state.videoRecordingState.isRecording &&
-                            !state.videoRecordingState.isProcessing &&
-                            (!state.ultraHighResolutionEnabled || state.canChangeUltraHighResolutionMode),
-                        onModeSelected = onCaptureModeSelected
-                    )
+                // Galeri, pilihan mode, dan balik kamera dalam satu baris.
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                        Box(
+                            modifier = Modifier
+                                .onGloballyPositioned { coordinates ->
+                                    onGalleryThumbnailBoundsChanged(coordinates.boundsInRoot())
+                                }
+                                .autoRotate()
+                        ) {
+                            GalleryThumbnail(
+                                latestPhoto = latestPhoto,
+                                viewModel = galleryViewModel,
+                                capturedThumbnail = capturedThumbnail,
+                                onCapturedThumbnailLoaded = viewModel::acknowledgeCapturedThumbnail,
+                                onClick = onGalleryClick
+                            )
+                            key(capturedThumbnail?.captureId) {
+                                GalleryProcessingOverlay(
+                                    pendingCount = if (capturedThumbnail == null || capturedThumbnail?.bitmap != null ||
+                                        capturedThumbnail?.finalThumbnailLoaded == true
+                                    ) {
+                                        captureProcessingState.pendingCount
+                                    } else {
+                                        0
+                                    },
+                                    completedCount = captureProcessingState.completedCount,
+                                    modifier = Modifier.matchParentSize()
+                                )
+                            }
+                        }
+
+                    Box(Modifier.weight(1f).padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {
+                        key(showUltraHighResolution) {
+                            CaptureModeSwitcher(
+                                shootingMode = ExtraMode.current?.takeIf {
+                                    (state.captureMode == CaptureMode.VIDEO) != (it == CameraShootingMode.PORTRAIT)
+                                } ?: when {
+                                    state.captureMode == CaptureMode.VIDEO -> CameraShootingMode.VIDEO
+                                    state.captureMode == CaptureMode.PORTRAIT && CaptureMode.PORTRAIT.isAvailable ->
+                                        CameraShootingMode.PORTRAIT
+                                    state.ultraHighResolutionEnabled -> CameraShootingMode.ULTRA_HIGH_RESOLUTION
+                                    state.isProfessionalMode -> CameraShootingMode.PROFESSIONAL
+                                    else -> CameraShootingMode.PHOTO
+                                },
+                                professionalModeEnabled = state.isRawSupported,
+                                cinematicAvailable = VideoFpsPreset.FPS_24 in state.videoCapabilities.availableFps &&
+                                    VideoAspectRatio.RATIO_21_9 in state.videoCapabilities.availableAspectRatios,
+                                slowMotionAvailable = state.videoCapabilities.availableFps.any { it.fps >= 50 },
+                                showUltraHighResolution = showUltraHighResolution,
+                                ultraHighResolutionModeEnabled = state.ultraHighResolutionSupported &&
+                                    state.canChangeUltraHighResolutionMode,
+                                enabled = modeSwitchEnabled &&
+                                    !state.videoRecordingState.isRecording &&
+                                    !state.videoRecordingState.isProcessing &&
+                                    (!state.ultraHighResolutionEnabled || state.canChangeUltraHighResolutionMode),
+                                onModeSelected = onCaptureModeSelected
+                            )
+                        }
+                    }
+
+                    PhysicalButton(
+                        onClick = onSwitchCamera,
+                        enabled = !state.videoRecordingState.isRecording &&
+                            !state.videoRecordingState.isProcessing,
+                        modifier = Modifier
+                            .size(CameraControlsLayoutDefaults.SideButtonSize)
+                            .autoRotate(),
+                        shape = CircleShape
+                    ) {
+                        Icon(
+                            imageVector = AppIcons.Cameraswitch,
+                            contentDescription = stringResource(R.string.switch_camera),
+                            tint = Color.White,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
                 }
             }
 

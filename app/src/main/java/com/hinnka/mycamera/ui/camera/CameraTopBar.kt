@@ -159,18 +159,6 @@ fun CameraTopBar(
             )
         }
 
-        PhysicalButton(
-            modifier = Modifier.size(36.dp),
-            onClick = onSwitchCameraClick,
-            enabled = cameraSwitchEnabled
-        ) {
-            Icon(
-                imageVector = AppIcons.Cameraswitch,
-                contentDescription = stringResource(R.string.switch_camera),
-                modifier = Modifier.size(20.dp).autoRotate(),
-                tint = Color.White.copy(alpha = if (cameraSwitchEnabled) 1f else 0.3f)
-            )
-        }
 
         PhysicalButton(
             modifier = Modifier.size(36.dp),
