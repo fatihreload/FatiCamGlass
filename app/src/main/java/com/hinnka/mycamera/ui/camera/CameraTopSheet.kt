@@ -43,6 +43,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
@@ -802,7 +803,8 @@ private fun QuickSettingLabel(
     color: Color,
     modifier: Modifier = Modifier,
     fontWeight: FontWeight = FontWeight.Normal,
-    maxFontSize: TextUnit = 10.sp
+    maxFontSize: TextUnit = 10.sp,
+    textAlign: TextAlign = TextAlign.Unspecified
 ) {
     BasicText(
         text = text,
@@ -811,7 +813,8 @@ private fun QuickSettingLabel(
             color = color,
             fontWeight = fontWeight,
             fontSize = maxFontSize,
-            lineHeight = 1.2.em
+            lineHeight = 1.2.em,
+            textAlign = textAlign
         ),
         maxLines = 2,
         autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = maxFontSize)
@@ -933,6 +936,12 @@ private fun QuickSettingTile(
                 .iosGlass(CircleShape, if (active) color.copy(alpha = 0.16f) else Color.Black.copy(alpha = 0.18f)),
             contentAlignment = Alignment.Center,
         ) { icon() }
-        QuickSettingLabel(text = title, color = color, fontWeight = FontWeight.Medium, modifier = Modifier)
+        QuickSettingLabel(
+            text = title,
+            color = color,
+            fontWeight = FontWeight.Medium,
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center
+        )
     }
 }
