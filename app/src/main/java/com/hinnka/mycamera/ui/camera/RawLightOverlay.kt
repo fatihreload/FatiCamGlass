@@ -1,20 +1,21 @@
 package com.hinnka.mycamera.ui.camera
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.ui.unit.sp
+import androidx.compose.material3.Slider
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -33,8 +34,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.hinnka.mycamera.R
-import com.hinnka.mycamera.camera.RawPreviewStream
-import com.hinnka.mycamera.ui.components.RawLightAdjustmentSliders
+import com.hinnka.mycamera.raw.MeteringSystem
 import com.hinnka.mycamera.ui.prefs.rememberUserPreferencesRepository
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.conflate
@@ -53,7 +53,10 @@ private data class RawLight(
 fun RawLightOverlay(rawEnabled: Boolean) {
     var open by rememberSaveable { mutableStateOf(false) }
 
-    BoxWithConstraints(Modifier.fillMaxSize()) {
+    // Tanpa mode RAW pengaturan ini tidak berpengaruh, jadi tidak perlu ditampilkan.
+    if (!rawEnabled) return
+
+    Box(Modifier.fillMaxSize()) {
         if (!open) {
             OverlayButton(
                 text = stringResource(R.string.recipe_tab_light),
@@ -65,18 +68,15 @@ fun RawLightOverlay(rawEnabled: Boolean) {
             Column(
                 Modifier
                     .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .heightIn(max = maxHeight * 0.45f)
-                    .background(
-                        Color.Black.copy(alpha = 0.45f),
-                        RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
-                    )
-                    // Cegah sentuhan di panel tembus ke pratinjau.
-                    .pointerInput(Unit) { detectTapGestures { } }
                     .navigationBarsPadding()
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
+                    // Di atas tombol rana, supaya tetap bisa memotret sambil mengatur.
+                    .padding(start = 12.dp, end = 12.dp, bottom = 200.dp)
+                    .fillMaxWidth()
+                    .background(Color.Black.copy(alpha = 0.55f), RoundedCornerShape(16.dp))
+                    .pointerInput(Unit) { detectTapGestures { } }
+                    .padding(horizontal = 12.dp, vertical = 4.dp)
             ) {
-                RawLightControls(rawEnabled = rawEnabled, onClose = { open = false })
+                RawLightControls(onClose = { open = false })
             }
         }
     }
@@ -97,7 +97,7 @@ private fun OverlayButton(text: String, onClick: () -> Unit, modifier: Modifier 
 }
 
 @Composable
-private fun RawLightControls(rawEnabled: Boolean, onClose: () -> Unit) {
+private fun RawLightControls(onClose: () -> Unit) {
     val repository = rememberUserPreferencesRepository()
     var values by remember {
         val prefs = repository.current
@@ -134,40 +134,65 @@ private fun RawLightControls(rawEnabled: Boolean, onClose: () -> Unit) {
         }
     }
 
-    Row(
-        Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(stringResource(R.string.recipe_tab_light), color = Color.White)
-        OverlayButton(text = stringResource(R.string.close), onClick = onClose)
-    }
+    var selected by rememberSaveable { mutableStateOf(0) }
+    val labels = listOf(
+        R.string.settings_raw_exposure_compensation,
+        R.string.settings_raw_highlights_adjustment,
+        R.string.settings_raw_shadows_adjustment,
+        R.string.settings_raw_blacks_adjustment,
+        R.string.settings_raw_whites_adjustment,
+    )
+    val current = listOf(
+        values.exposure, values.highlights, values.shadows, values.blacks, values.whites
+    )[selected]
 
-    if (!rawEnabled) {
-        Text("Aktifkan mode RAW agar pengaturan Cahaya berlaku.", color = Color.White)
-        return
-    }
-
-    Column(Modifier.verticalScroll(rememberScrollState())) {
-        if (repository.current.rawPreviewStream != RawPreviewStream.RAW) {
-            Text(
-                "Jika perubahan selain eksposur tidak terlihat, pilih Aliran pratinjau: RAW di pengaturan.",
-                color = Color.White.copy(alpha = 0.7f),
-            )
+    fun change(value: Float) {
+        values = when (selected) {
+            0 -> values.copy(exposure = value)
+            1 -> values.copy(highlights = value)
+            2 -> values.copy(shadows = value)
+            3 -> values.copy(blacks = value)
+            else -> values.copy(whites = value)
         }
-        RawLightAdjustmentSliders(
-            rawExposureCompensation = values.exposure,
-            rawHighlightsAdjustment = values.highlights,
-            rawShadowsAdjustment = values.shadows,
-            rawBlackPointCorrection = values.blacks,
-            rawWhitePointCorrection = values.whites,
-            onRawExposureCompensationChange = { values = values.copy(exposure = it) },
-            onRawHighlightsAdjustmentChange = { values = values.copy(highlights = it) },
-            onRawShadowsAdjustmentChange = { values = values.copy(shadows = it) },
-            onRawBlackPointCorrectionChange = { values = values.copy(blacks = it) },
-            onRawWhitePointCorrectionChange = { values = values.copy(whites = it) },
-            onAdjustmentStart = {},
-            onAdjustmentEnd = { save(values) },
+    }
+
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.weight(1f).horizontalScroll(rememberScrollState())) {
+            labels.forEachIndexed { index, label ->
+                Text(
+                    text = stringResource(label),
+                    color = if (index == selected) Color(0xFFFFD60A) else Color.White,
+                    fontSize = 12.sp,
+                    modifier = Modifier.clickable { selected = index }.padding(8.dp),
+                )
+            }
+        }
+        Text(
+            text = "✕",
+            color = Color.White,
+            modifier = Modifier.clickable(onClick = onClose).padding(8.dp),
+        )
+    }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Slider(
+            value = current,
+            onValueChange = ::change,
+            onValueChangeFinished = { save(values) },
+            valueRange = if (selected == 0) {
+                MeteringSystem.RAW_EXPOSURE_MIN_EV..MeteringSystem.RAW_EXPOSURE_MAX_EV
+            } else {
+                -1f..1f
+            },
+            modifier = Modifier.weight(1f),
+        )
+        // Ketuk angka untuk kembali ke 0.
+        Text(
+            text = String.format("%.2f", current),
+            color = Color.White,
+            fontSize = 12.sp,
+            modifier = Modifier
+                .clickable { change(0f); save(values) }
+                .padding(start = 8.dp, top = 8.dp, bottom = 8.dp),
         )
     }
 }

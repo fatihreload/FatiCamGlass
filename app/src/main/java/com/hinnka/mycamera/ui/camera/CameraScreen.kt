@@ -2,6 +2,8 @@ package com.hinnka.mycamera.ui.camera
 
 import com.hinnka.mycamera.video.TimeLapse
 import com.hinnka.mycamera.ml.DepthModelManager
+import com.hinnka.mycamera.ui.components.DepthModelDownloadDialog
+import com.hinnka.mycamera.ml.HfModelSource
 import android.widget.Toast
 import com.hinnka.mycamera.model.forXpan
 import com.hinnka.mycamera.ui.components.iosGlass
@@ -848,10 +850,12 @@ fun CameraScreen(
         }
     }
 
+    var showPortraitDownload by remember { mutableStateOf(false) }
+
     fun setShootingModeWithPreviewTransition(mode: CameraShootingMode) {
         if (state.videoRecordingState.isRecording) return
         if (mode == CameraShootingMode.PORTRAIT && !DepthModelManager.isInstalled(context)) {
-            Toast.makeText(context, "Unduh dulu model kedalaman: Pengaturan > Apertur Virtual", Toast.LENGTH_LONG).show()
+            showPortraitDownload = true
             return
         }
         // Undo whatever the previous preset changed.
@@ -2516,6 +2520,20 @@ fun CameraScreen(
             }
         }
         }
+        if (showPortraitDownload) {
+            val depthState by remember(context.applicationContext) {
+                DepthModelManager.observe(context)
+            }.collectAsState()
+            var source by remember { mutableStateOf(HfModelSource.preferred(context)) }
+            DepthModelDownloadDialog(
+                state = depthState,
+                source = source,
+                onSourceChange = { source = it },
+                onDownload = { DepthModelManager.download(context, source) },
+                onDismiss = { showPortraitDownload = false },
+            )
+        }
+
         // Simulasi efek potret sebelum foto diambil
         if (state.captureMode == CaptureMode.PHOTO && state.isVirtualApertureEnabled &&
             activePanel == ActivePanel.NONE && state.countdownValue == 0 && !phantomMode
