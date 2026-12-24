@@ -2408,6 +2408,13 @@ fun CameraScreen(
                 modifier = Modifier.align(Alignment.BottomCenter)
             )
         }
+        // Panel Cahaya RAW langsung di atas pratinjau
+        if (state.captureMode != CaptureMode.VIDEO && activePanel == ActivePanel.NONE &&
+            state.countdownValue == 0 && !phantomMode
+        ) {
+            RawLightOverlay(rawEnabled = state.isRawCaptureEnabled)
+        }
+
         // TopSheet for settings
         CameraTopSheet(
             visible = activePanel == ActivePanel.SETTINGS,
