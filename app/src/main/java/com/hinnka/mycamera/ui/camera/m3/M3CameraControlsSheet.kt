@@ -1,5 +1,6 @@
 package com.hinnka.mycamera.ui.camera.m3
 
+import com.hinnka.mycamera.ui.components.iosGlass
 import android.hardware.camera2.CameraMetadata
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -213,8 +214,8 @@ internal fun M3CameraControlsSheet(
                     } else {
                         val shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
                         Modifier
-                            .background(colorScheme.surfaceContainerLow.copy(alpha = 0.40f), shape)
-                            .border(3.dp, MirrorRimBrush, shape)
+                            .background(colorScheme.surfaceContainerLow.copy(alpha = 0.75f), shape)
+                            .border(1.dp, MirrorRimBrush, shape)
                     }
                 )
         ) {
@@ -461,7 +462,7 @@ internal fun M3CameraControlsSheet(
 
 /** Flat fill in Material 3, liquid glass in the classic style. */
 private fun Modifier.pillSurface(isM3: Boolean, shape: Shape, color: Color): Modifier =
-    if (isM3) background(color, shape) else liquidPill(shape, color)
+    if (isM3) iosGlass(shape, color.copy(alpha = color.alpha * 0.55f)) else liquidPill(shape, color)
 
 @Composable
 private fun M3ControlsTabPill(

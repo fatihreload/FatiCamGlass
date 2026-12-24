@@ -150,7 +150,8 @@ private fun androidx.compose.material3.ColorScheme.asIosGlass(accent: Color) = c
     surfaceDim = Color.Black,
     surfaceContainerLowest = Color(0xFF0B0B0D),
     surfaceContainerLow = Color(0x1FFFFFFF),
-    surfaceContainer = Color(0x1FFFFFFF),
+    // Dipakai menu pilihan (dropdown): harus pekat agar teks di belakang tidak tembus.
+    surfaceContainer = Color(0xFF2C2C2E),
     surfaceContainerHigh = Color(0xE62C2C2E),
     surfaceContainerHighest = Color(0x1FFFFFFF),
     surfaceVariant = Color(0x24FFFFFF),

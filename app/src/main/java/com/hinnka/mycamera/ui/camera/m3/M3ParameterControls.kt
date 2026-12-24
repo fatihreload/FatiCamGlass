@@ -1,5 +1,6 @@
 package com.hinnka.mycamera.ui.camera.m3
 
+import com.hinnka.mycamera.ui.components.iosGlass
 import androidx.compose.foundation.BorderStroke
 import com.hinnka.mycamera.ui.components.LiquidRimBrush
 import com.hinnka.mycamera.ui.components.liquidPill
@@ -126,9 +127,10 @@ internal fun M3ParameterBar(
             )
     ) {
         Surface(
-            modifier = Modifier.fillMaxWidth(),
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            modifier = (Modifier.fillMaxWidth()).iosGlass(M3CameraShapeTokens.ParameterStripShape, (stripColor).let { it.copy(alpha = it.alpha * 0.55f) }),
             shape = M3CameraShapeTokens.ParameterStripShape,
-            color = stripColor
+            color = Color.Transparent
         ) {
             Row(
                 modifier = Modifier
@@ -162,9 +164,10 @@ internal fun M3ParameterBarVertical(
 ) {
     val colorScheme = MaterialTheme.colorScheme
     Surface(
-        modifier = modifier,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        modifier = (modifier).iosGlass(M3CameraShapeTokens.ParameterStripShape, (colorScheme.surfaceContainerLow).let { it.copy(alpha = it.alpha * 0.55f) }),
         shape = M3CameraShapeTokens.ParameterStripShape,
-        color = colorScheme.surfaceContainerLow
+        color = Color.Transparent
     ) {
         Column(
             modifier = Modifier
@@ -327,11 +330,12 @@ internal fun M3ParameterRulerCard(
 ) {
     val colorScheme = MaterialTheme.colorScheme
     Surface(
-        modifier = modifier
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        modifier = (modifier
             .fillMaxWidth()
-            .padding(horizontal = horizontalInset, vertical = 4.dp),
+            .padding(horizontal = horizontalInset, vertical = 4.dp)).iosGlass(M3CameraShapeTokens.ParameterRulerCardShape, (colorScheme.surfaceContainerHigh.copy(alpha = 0.94f)).let { it.copy(alpha = it.alpha * 0.55f) }),
         shape = M3CameraShapeTokens.ParameterRulerCardShape,
-        color = colorScheme.surfaceContainerHigh.copy(alpha = 0.94f)
+        color = Color.Transparent
     ) {
         M3ParameterControlBody(
             parameter = parameter,

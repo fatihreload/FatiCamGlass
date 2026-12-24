@@ -179,7 +179,6 @@ import com.hinnka.mycamera.ui.components.LogViewerDialog
 import com.hinnka.mycamera.ui.components.PaymentDialog
 import com.hinnka.mycamera.ui.components.DepthModelDownloadDialog
 import com.hinnka.mycamera.ui.components.RawBaselineColorCorrectionSelector
-import com.hinnka.mycamera.ui.components.RawLightAdjustmentSliders
 import com.hinnka.mycamera.ui.components.RawRenderingEngineSettingsPanel
 import com.hinnka.mycamera.ui.components.SliderSettingItem
 import com.hinnka.mycamera.ui.components.RawNoiseProfileSelector
@@ -2603,25 +2602,6 @@ fun SettingsScreen(
                             onCommit = { strength ->
                                 editProRawTuning { it.copy(rawMaxChromaNoiseReduction = strength) }
                             },
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(24.dp))
-
-                    SettingsSection(title = stringResource(R.string.recipe_tab_light)) {
-                        RawLightAdjustmentSliders(
-                            rawExposureCompensation = rawExposureCompensationUi,
-                            rawHighlightsAdjustment = rawHighlightsAdjustmentUi,
-                            rawShadowsAdjustment = rawShadowsAdjustmentUi,
-                            rawBlackPointCorrection = rawBlackPointCorrectionUi,
-                            rawWhitePointCorrection = rawWhitePointCorrectionUi,
-                            onRawExposureCompensationChange = { rawExposureCompensationUi = it },
-                            onRawHighlightsAdjustmentChange = { rawHighlightsAdjustmentUi = it },
-                            onRawShadowsAdjustmentChange = { rawShadowsAdjustmentUi = it },
-                            onRawBlackPointCorrectionChange = { rawBlackPointCorrectionUi = it },
-                            onRawWhitePointCorrectionChange = { rawWhitePointCorrectionUi = it },
-                            onAdjustmentStart = { isRawSliderAdjusting = true },
-                            onAdjustmentEnd = ::commitRawSliderValues,
                         )
                     }
 

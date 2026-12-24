@@ -1,5 +1,7 @@
 package com.hinnka.mycamera.ui.camera.m3
 
+import androidx.compose.material3.minimumInteractiveComponentSize
+import com.hinnka.mycamera.ui.components.iosGlass
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
@@ -278,12 +280,12 @@ internal fun M3CaptureDock(
                                 }
                             },
                             colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                containerColor = colorScheme.surfaceContainerHigh,
+                                containerColor = Color.Transparent,
                                 contentColor = colorScheme.onSurface
                             ),
-                            modifier = Modifier
+                            modifier = (Modifier
                                 .size(recordingActionSize)
-                                .autoRotate()
+                                .autoRotate()).minimumInteractiveComponentSize().iosGlass(CircleShape, (colorScheme.surfaceContainerHigh).let { it.copy(alpha = it.alpha * 0.55f) })
                         ) {
                             Icon(
                                 imageVector = if (state.videoRecordingState.isPaused) Icons.Default.PlayArrow else AppIcons.Pause,
@@ -300,12 +302,12 @@ internal fun M3CaptureDock(
                         FilledTonalIconButton(
                             onClick = { viewModel.captureVideoFrame() },
                             colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                containerColor = colorScheme.surfaceContainerHigh,
+                                containerColor = Color.Transparent,
                                 contentColor = colorScheme.onSurface
                             ),
-                            modifier = Modifier
+                            modifier = (Modifier
                                 .size(recordingActionSize)
-                                .autoRotate()
+                                .autoRotate()).minimumInteractiveComponentSize().iosGlass(CircleShape, (colorScheme.surfaceContainerHigh).let { it.copy(alpha = it.alpha * 0.55f) })
                         ) {
                             Icon(
                                 imageVector = AppIcons.CameraAlt,
@@ -403,9 +405,10 @@ private fun M3GalleryButton(
 
     Surface(
         onClick = onClick,
-        modifier = modifier.size(size),
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        modifier = (modifier.size(size)).minimumInteractiveComponentSize().iosGlass(shape, (colorScheme.surfaceContainerHigh).let { it.copy(alpha = it.alpha * 0.55f) }),
         shape = shape,
-        color = colorScheme.surfaceContainerHigh
+        color = Color.Transparent
     ) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             if (latestPhoto != null) {
@@ -516,9 +519,9 @@ private fun M3LookToggleButton(
     Surface(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier.semantics { selected = isOpen },
+        modifier = (modifier.semantics { selected = isOpen }).minimumInteractiveComponentSize().iosGlass(RoundedCornerShape(cornerRadius), (containerColor).let { it.copy(alpha = it.alpha * 0.55f) }),
         shape = RoundedCornerShape(cornerRadius),
-        color = containerColor,
+        color = Color.Transparent,
         contentColor = contentColor
     ) {
         Box(contentAlignment = Alignment.Center) {
@@ -876,7 +879,8 @@ private fun M3CaptureModeSwitcher(
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
-            .height(M3ModeSwitcherHeight),
+            .height(M3ModeSwitcherHeight)
+            .iosGlass(CircleShape, Color.Black.copy(alpha = 0.35f)),
         contentAlignment = Alignment.CenterStart
     ) {
         val centerPx by rememberUpdatedState(constraints.maxWidth / 2f)
@@ -974,7 +978,7 @@ private fun M3CaptureModeSwitcher(
                         }
                         .height(34.dp)
                         .clip(CircleShape)
-                        .background(pillBg)
+                        .iosGlass(CircleShape, pillBg.copy(alpha = pillBg.alpha * 0.6f))
                         .semantics { this.selected = isSelected }
                         .clickable(enabled = itemEnabled, role = Role.Tab) {
                             currentOnModeSelected(mode)
