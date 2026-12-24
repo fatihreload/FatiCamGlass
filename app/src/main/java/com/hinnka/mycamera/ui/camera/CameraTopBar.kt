@@ -83,6 +83,8 @@ fun CameraTopBar(
             .fillMaxWidth()
             // Kapsul ikon ringkas di kanan atas.
             .wrapContentWidth(Alignment.End)
+            // Turunkan sedikit agar tidak menimpa batas latar hitam.
+            .offset(y = 10.dp)
             .padding(top = 32.dp, bottom = 8.dp)
             .padding(horizontal = 12.dp)
             .iosGlass(CircleShape, Color.Black.copy(alpha = 0.35f))

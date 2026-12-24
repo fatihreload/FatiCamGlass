@@ -165,19 +165,16 @@ fun CameraTopSheet(
 ) {
     var expandedMenu by remember(captureMode) { mutableStateOf<QuickSettingMenuId?>(null) }
     var showRenderingEngineSheet by rememberSaveable { mutableStateOf(false) }
-    var showContentManagementOptions by rememberSaveable { mutableStateOf(false) }
     val renderingEngineSheetVisible = visible && useRaw && showRenderingEngineSheet
     val showTopPanel = visible && !renderingEngineSheetVisible
     val panelVisibility = visibilityState ?: remember { MutableTransitionState(showTopPanel) }
     panelVisibility.targetState = showTopPanel
 
     fun handleContentManagementAction(action: () -> Unit) {
-        showContentManagementOptions = false
         action()
     }
 
     LaunchedEffect(visible, captureMode) {
-        showContentManagementOptions = false
         if (!visible) {
             expandedMenu = null
             showRenderingEngineSheet = false
@@ -200,13 +197,6 @@ fun CameraTopSheet(
         modifier = modifier
     ) {
         val panelScrollState = rememberScrollState()
-        // The library options open below the tile grid, so bring them into view.
-        LaunchedEffect(showContentManagementOptions) {
-            if (showContentManagementOptions) {
-                delay(350) // wait for the expand animation so maxValue is final
-                panelScrollState.animateScrollTo(panelScrollState.maxValue)
-            }
-        }
         val dropdownMaxHeight = with(LocalDensity.current) {
             (panelScrollState.viewportSize.toDp() - QuickSettingDropdownTriggerHeight - QuickSettingDropdownGap)
                 .coerceIn(0.dp, 220.dp)
@@ -214,7 +204,7 @@ fun CameraTopSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .aspectRatio(1f)
+                .aspectRatio(0.8f)
                 .padding(horizontal = 8.dp)
                 .clip(RoundedCornerShape(bottomStart = 40.dp, bottomEnd = 40.dp))
                 .liquidGlassBackground(
@@ -339,7 +329,9 @@ fun CameraTopSheet(
                             modifier = itemModifier
                         )
                         ContentManagementQuickSetting(
-                            onClick = { showContentManagementOptions = !showContentManagementOptions },
+                            onFilterManageClick = { handleContentManagementAction(onFilterManageClick) },
+                            onFrameManageClick = { handleContentManagementAction(onFrameManageClick) },
+                            onPresetManageClick = { handleContentManagementAction(onPresetManageClick) },
                             modifier = itemModifier
                         )
                     }
@@ -399,24 +391,14 @@ fun CameraTopSheet(
                             modifier = itemModifier
                         )
                         ContentManagementQuickSetting(
-                            onClick = { showContentManagementOptions = !showContentManagementOptions },
+                            onFilterManageClick = { handleContentManagementAction(onFilterManageClick) },
+                            onFrameManageClick = { handleContentManagementAction(onFrameManageClick) },
+                            onPresetManageClick = { handleContentManagementAction(onPresetManageClick) },
                             modifier = itemModifier
                         )
                     }
                 }
 
-                ContentManagementOptionsPanel(
-                    visible = showContentManagementOptions,
-                    onFilterManageClick = {
-                        handleContentManagementAction(onFilterManageClick)
-                    },
-                    onFrameManageClick = {
-                        handleContentManagementAction(onFrameManageClick)
-                    },
-                    onPresetManageClick = {
-                        handleContentManagementAction(onPresetManageClick)
-                    }
-                )
 
             }
 
@@ -762,15 +744,30 @@ private fun ToolboxQuickSetting(
     )
 }
 
+// Tiga pintasan pustaka ditampilkan langsung di kisi, tanpa menu perantara.
 @Composable
 private fun ContentManagementQuickSetting(
-    onClick: () -> Unit,
+    onFilterManageClick: () -> Unit,
+    onFrameManageClick: () -> Unit,
+    onPresetManageClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     QuickSettingButton(
-        title = stringResource(R.string.quick_settings_library),
-        icon = AppIcons.Tune,
-        onClick = onClick,
+        title = stringResource(R.string.quick_settings_luts),
+        icon = AppIcons.AutoAwesome,
+        onClick = onFilterManageClick,
+        modifier = modifier
+    )
+    QuickSettingButton(
+        title = stringResource(R.string.quick_settings_frames),
+        icon = AppIcons.BorderBottom,
+        onClick = onFrameManageClick,
+        modifier = modifier
+    )
+    QuickSettingButton(
+        title = stringResource(R.string.quick_settings_presets),
+        icon = AppIcons.Bookmark,
+        onClick = onPresetManageClick,
         modifier = modifier
     )
 }
@@ -814,44 +811,6 @@ private fun QuickSettingLabel(
         maxLines = 2,
         autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = maxFontSize)
     )
-}
-
-@Composable
-private fun ContentManagementOptionsPanel(
-    visible: Boolean,
-    onFilterManageClick: () -> Unit,
-    onFrameManageClick: () -> Unit,
-    onPresetManageClick: () -> Unit
-) {
-    AnimatedVisibility(
-        visible = visible,
-        enter = expandVertically() + fadeIn(),
-        exit = shrinkVertically() + fadeOut()
-    ) {
-        Column {
-            Spacer(modifier = Modifier.height(12.dp))
-            QuickSettingGrid { itemModifier ->
-                QuickSettingButton(
-                    title = stringResource(R.string.quick_settings_luts),
-                    icon = AppIcons.AutoAwesome,
-                    onClick = onFilterManageClick,
-                    modifier = itemModifier
-                )
-                QuickSettingButton(
-                    title = stringResource(R.string.quick_settings_frames),
-                    icon = AppIcons.BorderBottom,
-                    onClick = onFrameManageClick,
-                    modifier = itemModifier
-                )
-                QuickSettingButton(
-                    title = stringResource(R.string.quick_settings_presets),
-                    icon = AppIcons.Bookmark,
-                    onClick = onPresetManageClick,
-                    modifier = itemModifier
-                )
-            }
-        }
-    }
 }
 
 private val QuickSettingShape = RoundedCornerShape(12.dp)
