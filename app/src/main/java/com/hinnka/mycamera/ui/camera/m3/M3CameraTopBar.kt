@@ -1,5 +1,6 @@
 package com.hinnka.mycamera.ui.camera.m3
 
+import com.hinnka.mycamera.ui.components.iosGlass
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateDpAsState
@@ -123,9 +124,10 @@ internal fun M3CameraTopBar(
     ) {
         // Left: Unified Tonal Pill for capture toggles (Flash, Timer, Live Photo) — matches Video top bar
         Surface(
-            color = colorScheme.surfaceContainerHigh,
+            color = Color.Transparent,
             shape = CircleShape,
-            modifier = Modifier.height(38.dp)
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            modifier = (Modifier.height(38.dp)).iosGlass(CircleShape, (colorScheme.surfaceContainerHigh).let { it.copy(alpha = it.alpha * 0.55f) })
         ) {
             Row(
                 modifier = Modifier.padding(horizontal = 3.dp),
@@ -154,11 +156,11 @@ internal fun M3CameraTopBar(
                     Surface(
                         onClick = onTimerToggle,
                         shape = CircleShape,
-                        color = colorScheme.primaryContainer,
+                        color = Color.Transparent,
                         contentColor = colorScheme.onPrimaryContainer,
-                        modifier = Modifier
+                        modifier = (Modifier
                             .height(32.dp)
-                            .semantics { selected = true }
+                            .semantics { selected = true }).minimumInteractiveComponentSize().iosGlass(CircleShape, (colorScheme.primaryContainer).let { it.copy(alpha = it.alpha * 0.55f) })
                     ) {
                         Box(
                             modifier = Modifier.padding(horizontal = 10.dp),
@@ -206,9 +208,10 @@ internal fun M3CameraTopBar(
 
         // Right: Unified Tonal Action Pill (Switch Camera, Quick Settings) — aligns with Video top bar
         Surface(
-            color = colorScheme.surfaceContainerHigh,
+            color = Color.Transparent,
             shape = CircleShape,
-            modifier = Modifier.height(38.dp)
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            modifier = (Modifier.height(38.dp)).iosGlass(CircleShape, (colorScheme.surfaceContainerHigh).let { it.copy(alpha = it.alpha * 0.55f) })
         ) {
             Row(
                 modifier = Modifier.padding(horizontal = 3.dp),
@@ -305,9 +308,10 @@ private fun M3VideoTopBar(
             ) {
                 // Left: Compact Resolution & FPS Tonal Pill (exact 38.dp height)
                 Surface(
-                    color = colorScheme.surfaceContainerHigh,
+                    color = Color.Transparent,
                     shape = CircleShape,
-                    modifier = Modifier.height(38.dp)
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    modifier = (Modifier.height(38.dp)).iosGlass(CircleShape, (colorScheme.surfaceContainerHigh).let { it.copy(alpha = it.alpha * 0.55f) })
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 4.dp),
@@ -336,9 +340,10 @@ private fun M3VideoTopBar(
 
                 // Right: Unified Tonal Action Pill (exact 38.dp height, clean spacing, zero crowding)
                 Surface(
-                    color = colorScheme.surfaceContainerHigh,
+                    color = Color.Transparent,
                     shape = CircleShape,
-                    modifier = Modifier.height(38.dp)
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    modifier = (Modifier.height(38.dp)).iosGlass(CircleShape, (colorScheme.surfaceContainerHigh).let { it.copy(alpha = it.alpha * 0.55f) })
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 3.dp),
@@ -616,12 +621,12 @@ internal fun M3ExpressiveToolbarToggle(
         label = "m3ToolbarContent"
     )
     Surface(
-        modifier = modifier
+        modifier = (modifier
             .minimumInteractiveComponentSize()
             .size(size)
-            .semantics { this.selected = selected },
+            .semantics { this.selected = selected }).minimumInteractiveComponentSize().iosGlass(RoundedCornerShape(cornerRadius), (containerColor).let { it.copy(alpha = it.alpha * 0.55f) }),
         shape = RoundedCornerShape(cornerRadius),
-        color = containerColor,
+        color = Color.Transparent,
         contentColor = contentColor,
         enabled = enabled,
         onClick = onClick

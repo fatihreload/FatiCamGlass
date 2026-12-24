@@ -1,5 +1,7 @@
 package com.hinnka.mycamera.ui.camera.m3
 
+import androidx.compose.material3.minimumInteractiveComponentSize
+import com.hinnka.mycamera.ui.components.iosGlass
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -248,9 +250,9 @@ internal fun M3ZoomControlBar(
             Surface(
                 onClick = { viewModel.saveZoomDisplayMode(displayMode.next()) },
                 shape = CircleShape,
-                color = pillSurfaceColor,
+                color = Color.Transparent,
                 contentColor = colorScheme.onSurface,
-                modifier = Modifier.size(M3ZoomBarHeight)
+                modifier = (Modifier.size(M3ZoomBarHeight)).minimumInteractiveComponentSize().iosGlass(CircleShape, (pillSurfaceColor).let { it.copy(alpha = it.alpha * 0.55f) })
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
@@ -273,8 +275,9 @@ internal fun M3ZoomControlBar(
             } else {
                 Surface(
                     shape = CircleShape,
-                    color = pillSurfaceColor,
-                    modifier = Modifier.size(M3ZoomBarHeight)
+                    color = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    modifier = (Modifier.size(M3ZoomBarHeight)).iosGlass(CircleShape, (pillSurfaceColor).let { it.copy(alpha = it.alpha * 0.55f) })
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         MeteringModeButton(
@@ -369,9 +372,10 @@ private fun M3DiscreteZoomPill(
 
     // Exact 36.dp height matching both flanking action circles
     Surface(
-        modifier = modifier.height(M3ZoomBarHeight),
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        modifier = (modifier.height(M3ZoomBarHeight)).iosGlass(CircleShape, (containerColor).let { it.copy(alpha = it.alpha * 0.55f) }),
         shape = CircleShape,
-        color = containerColor
+        color = Color.Transparent
     ) {
         Row(
             modifier = Modifier
@@ -522,9 +526,10 @@ private fun M3ContinuousZoomRuler(
     }
 
     Surface(
-        modifier = modifier,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        modifier = (modifier).iosGlass(CircleShape, (colorScheme.surfaceContainerHigh.copy(alpha = 0.94f)).let { it.copy(alpha = it.alpha * 0.55f) }),
         shape = CircleShape,
-        color = colorScheme.surfaceContainerHigh.copy(alpha = 0.94f)
+        color = Color.Transparent
     ) {
         Box(
             modifier = Modifier.fillMaxSize(),
@@ -578,8 +583,9 @@ private fun M3ContinuousZoomRuler(
             }
 
             Surface(
+                modifier = (Modifier).iosGlass(CircleShape, (colorScheme.primary).let { it.copy(alpha = it.alpha * 0.55f) }),
                 shape = CircleShape,
-                color = colorScheme.primary,
+                color = Color.Transparent,
                 contentColor = colorScheme.onPrimary
             ) {
                 Text(
@@ -644,7 +650,8 @@ internal fun M3ZoomControlBarVertical(
     }
 
     Surface(
-        modifier = modifier
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        modifier = (modifier
             .pointerInput(minZoom, maxZoom) {
                 detectVerticalDragGestures { change, dragAmount ->
                     change.consume()
@@ -653,9 +660,9 @@ internal fun M3ZoomControlBarVertical(
                     internalZoomRatio = newZoom
                     onZoomChange(newZoom)
                 }
-            },
+            }).iosGlass(RoundedCornerShape(22.dp), (colorScheme.surfaceContainerHigh).let { it.copy(alpha = it.alpha * 0.55f) }),
         shape = RoundedCornerShape(22.dp),
-        color = colorScheme.surfaceContainerHigh
+        color = Color.Transparent
     ) {
         Column(
             modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp),

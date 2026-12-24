@@ -1,5 +1,7 @@
 package com.hinnka.mycamera.ui.camera.m3
 
+import androidx.compose.material3.minimumInteractiveComponentSize
+import com.hinnka.mycamera.ui.components.iosGlass
 import android.graphics.Bitmap
 import android.hardware.camera2.CameraMetadata
 import androidx.activity.compose.BackHandler
@@ -1008,9 +1010,9 @@ private fun M3ControlsTriggerButton(
     Surface(
         onClick = onClick,
         shape = CircleShape,
-        color = containerColor,
+        color = Color.Transparent,
         contentColor = contentColor,
-        modifier = Modifier.size(size)
+        modifier = (Modifier.size(size)).minimumInteractiveComponentSize().iosGlass(CircleShape, (containerColor).let { it.copy(alpha = it.alpha * 0.55f) })
     ) {
         Box(contentAlignment = Alignment.Center) {
             Icon(
@@ -1030,8 +1032,8 @@ private fun M3ControlsTriggerButton(
 internal fun M3LivePhotoBadge(modifier: Modifier = Modifier) {
     val colorScheme = MaterialTheme.colorScheme
     Surface(
-        modifier = modifier,
-        color = colorScheme.primaryContainer.copy(alpha = 0.94f),
+        modifier = (modifier).iosGlass(CircleShape, (colorScheme.primaryContainer.copy(alpha = 0.94f)).let { it.copy(alpha = it.alpha * 0.55f) }),
+        color = Color.Transparent,
         contentColor = colorScheme.onPrimaryContainer,
         shape = CircleShape
     ) {
@@ -1057,10 +1059,10 @@ internal fun M3MultipleExposureOverlay(
     val colorScheme = MaterialTheme.colorScheme
     Box(modifier = modifier.padding(10.dp)) {
         Surface(
-            modifier = Modifier
+            modifier = (Modifier
                 .align(Alignment.TopEnd)
-                .wrapContentWidth(),
-            color = colorScheme.surfaceContainerHigh.copy(alpha = 0.94f),
+                .wrapContentWidth()).iosGlass(CircleShape, (colorScheme.surfaceContainerHigh.copy(alpha = 0.94f)).let { it.copy(alpha = it.alpha * 0.55f) }),
+            color = Color.Transparent,
             contentColor = colorScheme.onSurface,
             shape = CircleShape
         ) {

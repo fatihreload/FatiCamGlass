@@ -1,5 +1,9 @@
 package com.hinnka.mycamera.ui.camera.m3
 
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.graphics.Color
+import com.hinnka.mycamera.ui.components.iosGlass
 import android.graphics.Bitmap
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.basicMarquee
@@ -184,11 +188,12 @@ internal fun M3LookPanel(
         headerContent?.invoke()
 
         Surface(
-            modifier = Modifier
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            modifier = (Modifier
                 .fillMaxWidth()
-                .animateContentSize(M3Motion.defaultSpatial()),
+                .animateContentSize(M3Motion.defaultSpatial())).iosGlass(M3CameraShapeTokens.SheetTopShape, (colorScheme.surfaceContainerLow).let { it.copy(alpha = it.alpha * 0.85f) }),
             shape = M3CameraShapeTokens.SheetTopShape,
-            color = colorScheme.surfaceContainerLow
+            color = Color.Transparent
         ) {
             Column(
                 modifier = Modifier
@@ -260,10 +265,10 @@ internal fun M3LookPanel(
                                     FilledTonalIconButton(
                                         onClick = edit,
                                         colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                            containerColor = colorScheme.primaryContainer,
+                                            containerColor = Color.Transparent,
                                             contentColor = colorScheme.onPrimaryContainer
                                         ),
-                                        modifier = Modifier.size(34.dp)
+                                        modifier = (Modifier.size(34.dp)).minimumInteractiveComponentSize().iosGlass(CircleShape, (colorScheme.primaryContainer).let { it.copy(alpha = it.alpha * 0.55f) })
                                     ) {
                                         Icon(
                                             imageVector = AppIcons.Tune,
@@ -276,10 +281,10 @@ internal fun M3LookPanel(
                                     FilledTonalIconButton(
                                         onClick = { manage(activeLutId ?: "") },
                                         colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                            containerColor = colorScheme.surfaceContainerHigh,
+                                            containerColor = Color.Transparent,
                                             contentColor = colorScheme.onSurfaceVariant
                                         ),
-                                        modifier = Modifier.size(34.dp)
+                                        modifier = (Modifier.size(34.dp)).minimumInteractiveComponentSize().iosGlass(CircleShape, (colorScheme.surfaceContainerHigh).let { it.copy(alpha = it.alpha * 0.55f) })
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Settings,
@@ -293,10 +298,10 @@ internal fun M3LookPanel(
                                 FilledTonalIconButton(
                                     onClick = onCreatePresetClick,
                                     colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                        containerColor = if (activePresetModified) colorScheme.primaryContainer else colorScheme.surfaceContainerHigh,
+                                        containerColor = Color.Transparent,
                                         contentColor = if (activePresetModified) colorScheme.onPrimaryContainer else colorScheme.onSurface
                                     ),
-                                    modifier = Modifier.size(34.dp)
+                                    modifier = (Modifier.size(34.dp)).minimumInteractiveComponentSize().iosGlass(CircleShape, (if (activePresetModified) colorScheme.primaryContainer else colorScheme.surfaceContainerHigh).let { it.copy(alpha = it.alpha * 0.55f) })
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Add,
@@ -311,10 +316,10 @@ internal fun M3LookPanel(
                                     FilledTonalIconButton(
                                         onClick = { onEditPreset(presetId) },
                                         colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                            containerColor = colorScheme.secondaryContainer,
+                                            containerColor = Color.Transparent,
                                             contentColor = colorScheme.onSecondaryContainer
                                         ),
-                                        modifier = Modifier.size(34.dp)
+                                        modifier = (Modifier.size(34.dp)).minimumInteractiveComponentSize().iosGlass(CircleShape, (colorScheme.secondaryContainer).let { it.copy(alpha = it.alpha * 0.55f) })
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Edit,
@@ -326,10 +331,10 @@ internal fun M3LookPanel(
                                 FilledTonalIconButton(
                                     onClick = onPresetManagementClick,
                                     colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                        containerColor = colorScheme.surfaceContainerHigh,
+                                        containerColor = Color.Transparent,
                                         contentColor = colorScheme.onSurfaceVariant
                                     ),
-                                    modifier = Modifier.size(34.dp)
+                                    modifier = (Modifier.size(34.dp)).minimumInteractiveComponentSize().iosGlass(CircleShape, (colorScheme.surfaceContainerHigh).let { it.copy(alpha = it.alpha * 0.55f) })
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Settings,
@@ -343,10 +348,10 @@ internal fun M3LookPanel(
                                     FilledTonalIconButton(
                                         onClick = manage,
                                         colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                            containerColor = colorScheme.surfaceContainerHigh,
+                                            containerColor = Color.Transparent,
                                             contentColor = colorScheme.onSurfaceVariant
                                         ),
-                                        modifier = Modifier.size(34.dp)
+                                        modifier = (Modifier.size(34.dp)).minimumInteractiveComponentSize().iosGlass(CircleShape, (colorScheme.surfaceContainerHigh).let { it.copy(alpha = it.alpha * 0.55f) })
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Settings,
@@ -384,10 +389,10 @@ internal fun M3LookPanel(
                             FilledTonalIconButton(
                                 onClick = { applyLutSelection(M3NoLutId) },
                                 colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                    containerColor = if (isNoneActive) colorScheme.primaryContainer else colorScheme.surfaceContainerHigh,
+                                    containerColor = Color.Transparent,
                                     contentColor = if (isNoneActive) colorScheme.onPrimaryContainer else colorScheme.onSurfaceVariant
                                 ),
-                                modifier = Modifier.size(32.dp)
+                                modifier = (Modifier.size(32.dp)).minimumInteractiveComponentSize().iosGlass(CircleShape, (if (isNoneActive) colorScheme.primaryContainer else colorScheme.surfaceContainerHigh).let { it.copy(alpha = it.alpha * 0.55f) })
                             ) {
                                 Icon(
                                     imageVector = AppIcons.Block,

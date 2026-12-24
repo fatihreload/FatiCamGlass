@@ -1,5 +1,7 @@
 package com.hinnka.mycamera.ui.camera.m3
 
+import androidx.compose.ui.graphics.Color
+import com.hinnka.mycamera.ui.components.iosGlass
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -352,11 +354,11 @@ private fun M3QuickSettingsSheetContent(
     }
 
     Surface(
-        modifier = Modifier
+        modifier = (Modifier
             .fillMaxWidth()
-            .pointerInput(Unit) { detectTapGestures { } },
+            .pointerInput(Unit) { detectTapGestures { } }).iosGlass(M3CameraShapeTokens.TopSheetBottomShape, (colorScheme.surfaceContainerLow).let { it.copy(alpha = it.alpha * 0.85f) }),
         shape = M3CameraShapeTokens.TopSheetBottomShape,
-        color = colorScheme.surfaceContainerLow,
+        color = Color.Transparent,
         contentColor = colorScheme.onSurface
     ) {
         Column(
