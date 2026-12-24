@@ -2,8 +2,6 @@ package com.hinnka.mycamera.ui.camera
 
 import com.hinnka.mycamera.video.TimeLapse
 import com.hinnka.mycamera.ml.DepthModelManager
-import com.hinnka.mycamera.ui.components.DepthModelDownloadDialog
-import com.hinnka.mycamera.ml.HfModelSource
 import android.widget.Toast
 import com.hinnka.mycamera.model.forXpan
 import com.hinnka.mycamera.ui.components.iosGlass
@@ -850,12 +848,10 @@ fun CameraScreen(
         }
     }
 
-    var showPortraitDownload by remember { mutableStateOf(false) }
-
     fun setShootingModeWithPreviewTransition(mode: CameraShootingMode) {
         if (state.videoRecordingState.isRecording) return
         if (mode == CameraShootingMode.PORTRAIT && !DepthModelManager.isInstalled(context)) {
-            showPortraitDownload = true
+            Toast.makeText(context, "Unduh dulu model kedalaman: Pengaturan > Apertur Virtual", Toast.LENGTH_LONG).show()
             return
         }
         // Undo whatever the previous preset changed.
@@ -1241,8 +1237,7 @@ fun CameraScreen(
                 enter = fadeIn(tween(120)),
                 exit = ExitTransition.None
             ) {
-                // Pilihan zoom berbentuk chip (komponen yang sama dengan Material 3).
-                com.hinnka.mycamera.ui.camera.m3.M3ZoomControlBar(
+                ZoomControlBar(
                     viewModel = viewModel,
                     zoomRatio = viewModel.zoomRatioByMain,
                     availableCameras = state.availableCameras,
@@ -2122,7 +2117,6 @@ fun CameraScreen(
                 onGalleryClick = {
                     onGalleryClick()
                 },
-                onSwitchCamera = ::switchCameraWithPreviewTransition,
                 sideControlInset = if (isXpan) {
                     ((xpanSideWidth - CameraControlsLayoutDefaults.SideButtonSize) / 2).coerceAtLeast(0.dp)
                 } else {
@@ -2522,27 +2516,6 @@ fun CameraScreen(
             }
         }
         }
-        if (showPortraitDownload) {
-            val depthState by remember(context.applicationContext) {
-                DepthModelManager.observe(context)
-            }.collectAsState()
-            var source by remember { mutableStateOf(HfModelSource.preferred(context)) }
-            DepthModelDownloadDialog(
-                state = depthState,
-                source = source,
-                onSourceChange = { source = it },
-                onDownload = { DepthModelManager.download(context, source) },
-                onDismiss = { showPortraitDownload = false },
-            )
-        }
-
-        // Panel Cahaya RAW langsung di atas pratinjau
-        if (state.captureMode != CaptureMode.VIDEO && activePanel == ActivePanel.NONE &&
-            state.countdownValue == 0 && !phantomMode
-        ) {
-            RawLightOverlay(rawEnabled = state.isRawCaptureEnabled)
-        }
-
 
         captureAnimationSnapshot?.let { snapshot ->
             CaptureAnimationOverlay(
@@ -2669,7 +2642,6 @@ private fun Controls(
     modeSwitchEnabled: Boolean,
     onCaptureTap: () -> Unit,
     onGalleryClick: () -> Unit,
-    onSwitchCamera: () -> Unit,
     sideControlInset: Dp?,
     shutterLift: Dp = 0.dp,
     modifier: Modifier = Modifier.fillMaxSize()
@@ -2722,6 +2694,37 @@ private fun Controls(
                     .coerceAtLeast(0.dp)
                 val filterWidth = minOf(CameraControlsLayoutDefaults.SideButtonSize, availableFilterWidth)
                 val filterEndInset = minOf(sideControlInset ?: 40.dp, availableFilterWidth - filterWidth)
+
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.CenterStart)
+                        .padding(start = sideControlInset ?: 32.dp)
+                        .onGloballyPositioned { coordinates ->
+                            onGalleryThumbnailBoundsChanged(coordinates.boundsInRoot())
+                        }
+                        .autoRotate()
+                ) {
+                    GalleryThumbnail(
+                        latestPhoto = latestPhoto,
+                        viewModel = galleryViewModel,
+                        capturedThumbnail = capturedThumbnail,
+                        onCapturedThumbnailLoaded = viewModel::acknowledgeCapturedThumbnail,
+                        onClick = onGalleryClick
+                    )
+                    key(capturedThumbnail?.captureId) {
+                        GalleryProcessingOverlay(
+                            pendingCount = if (capturedThumbnail == null || capturedThumbnail?.bitmap != null ||
+                                capturedThumbnail?.finalThumbnailLoaded == true
+                            ) {
+                                captureProcessingState.pendingCount
+                            } else {
+                                0
+                            },
+                            completedCount = captureProcessingState.completedCount,
+                            modifier = Modifier.matchParentSize()
+                        )
+                    }
+                }
 
                 CaptureButton(
                     captureMode = state.captureMode,
@@ -2819,87 +2822,31 @@ private fun Controls(
             ) {
                 Spacer(Modifier.height(CameraControlsLayoutDefaults.ModeSwitcherSpacing))
                 val showUltraHighResolution = state.ultraHighResolutionSupported || state.ultraHighResolutionEnabled
-                // Galeri, pilihan mode, dan balik kamera dalam satu baris.
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                        Box(
-                            modifier = Modifier
-                                .onGloballyPositioned { coordinates ->
-                                    onGalleryThumbnailBoundsChanged(coordinates.boundsInRoot())
-                                }
-                                .autoRotate()
-                        ) {
-                            GalleryThumbnail(
-                                latestPhoto = latestPhoto,
-                                viewModel = galleryViewModel,
-                                capturedThumbnail = capturedThumbnail,
-                                onCapturedThumbnailLoaded = viewModel::acknowledgeCapturedThumbnail,
-                                onClick = onGalleryClick
-                            )
-                            key(capturedThumbnail?.captureId) {
-                                GalleryProcessingOverlay(
-                                    pendingCount = if (capturedThumbnail == null || capturedThumbnail?.bitmap != null ||
-                                        capturedThumbnail?.finalThumbnailLoaded == true
-                                    ) {
-                                        captureProcessingState.pendingCount
-                                    } else {
-                                        0
-                                    },
-                                    completedCount = captureProcessingState.completedCount,
-                                    modifier = Modifier.matchParentSize()
-                                )
-                            }
-                        }
-
-                    Box(Modifier.weight(1f).padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {
-                        key(showUltraHighResolution) {
-                            CaptureModeSwitcher(
-                                shootingMode = ExtraMode.current?.takeIf {
-                                    (state.captureMode == CaptureMode.VIDEO) != (it == CameraShootingMode.PORTRAIT)
-                                } ?: when {
-                                    state.captureMode == CaptureMode.VIDEO -> CameraShootingMode.VIDEO
-                                    state.captureMode == CaptureMode.PORTRAIT && CaptureMode.PORTRAIT.isAvailable ->
-                                        CameraShootingMode.PORTRAIT
-                                    state.ultraHighResolutionEnabled -> CameraShootingMode.ULTRA_HIGH_RESOLUTION
-                                    state.isProfessionalMode -> CameraShootingMode.PROFESSIONAL
-                                    else -> CameraShootingMode.PHOTO
-                                },
-                                professionalModeEnabled = state.isRawSupported,
-                                cinematicAvailable = VideoFpsPreset.FPS_24 in state.videoCapabilities.availableFps &&
-                                    VideoAspectRatio.RATIO_21_9 in state.videoCapabilities.availableAspectRatios,
-                                slowMotionAvailable = state.videoCapabilities.availableFps.any { it.fps >= 50 },
-                                showUltraHighResolution = showUltraHighResolution,
-                                ultraHighResolutionModeEnabled = state.ultraHighResolutionSupported &&
-                                    state.canChangeUltraHighResolutionMode,
-                                enabled = modeSwitchEnabled &&
-                                    !state.videoRecordingState.isRecording &&
-                                    !state.videoRecordingState.isProcessing &&
-                                    (!state.ultraHighResolutionEnabled || state.canChangeUltraHighResolutionMode),
-                                onModeSelected = onCaptureModeSelected
-                            )
-                        }
-                    }
-
-                    PhysicalButton(
-                        onClick = onSwitchCamera,
-                        enabled = !state.videoRecordingState.isRecording &&
-                            !state.videoRecordingState.isProcessing,
-                        modifier = Modifier
-                            .size(CameraControlsLayoutDefaults.SideButtonSize)
-                            .autoRotate(),
-                        shape = CircleShape
-                    ) {
-                        Icon(
-                            imageVector = AppIcons.Cameraswitch,
-                            contentDescription = stringResource(R.string.switch_camera),
-                            tint = Color.White,
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
+                key(showUltraHighResolution) {
+                    CaptureModeSwitcher(
+                        shootingMode = ExtraMode.current?.takeIf {
+                            (state.captureMode == CaptureMode.VIDEO) != (it == CameraShootingMode.PORTRAIT)
+                        } ?: when {
+                            state.captureMode == CaptureMode.VIDEO -> CameraShootingMode.VIDEO
+                            state.captureMode == CaptureMode.PORTRAIT && CaptureMode.PORTRAIT.isAvailable ->
+                                CameraShootingMode.PORTRAIT
+                            state.ultraHighResolutionEnabled -> CameraShootingMode.ULTRA_HIGH_RESOLUTION
+                            state.isProfessionalMode -> CameraShootingMode.PROFESSIONAL
+                            else -> CameraShootingMode.PHOTO
+                        },
+                        professionalModeEnabled = state.isRawSupported,
+                        cinematicAvailable = VideoFpsPreset.FPS_24 in state.videoCapabilities.availableFps &&
+                            VideoAspectRatio.RATIO_21_9 in state.videoCapabilities.availableAspectRatios,
+                        slowMotionAvailable = state.videoCapabilities.availableFps.any { it.fps >= 50 },
+                        showUltraHighResolution = showUltraHighResolution,
+                        ultraHighResolutionModeEnabled = state.ultraHighResolutionSupported &&
+                            state.canChangeUltraHighResolutionMode,
+                        enabled = modeSwitchEnabled &&
+                            !state.videoRecordingState.isRecording &&
+                            !state.videoRecordingState.isProcessing &&
+                            (!state.ultraHighResolutionEnabled || state.canChangeUltraHighResolutionMode),
+                        onModeSelected = onCaptureModeSelected
+                    )
                 }
             }
 
@@ -3423,7 +3370,7 @@ private fun ModeSwitcherItem(
             .fillMaxHeight()
             .clip(CircleShape)
             .background(capsuleBackground)
-            .border(width = 1.dp, brush = com.hinnka.mycamera.ui.components.MirrorRimBrush, shape = CircleShape)
+            .border(width = 3.dp, brush = com.hinnka.mycamera.ui.components.MirrorRimBrush, shape = CircleShape)
             .semantics { this.selected = selected }
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 16.dp),

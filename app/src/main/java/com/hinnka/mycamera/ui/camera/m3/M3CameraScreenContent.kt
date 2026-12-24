@@ -1,8 +1,5 @@
 package com.hinnka.mycamera.ui.camera.m3
 
-import androidx.compose.ui.draw.alpha
-import androidx.compose.material3.minimumInteractiveComponentSize
-import com.hinnka.mycamera.ui.components.iosGlass
 import android.graphics.Bitmap
 import android.hardware.camera2.CameraMetadata
 import androidx.activity.compose.BackHandler
@@ -819,10 +816,7 @@ internal fun M3CameraLayout(
                         ((xpanSideWidth - 52.dp) / 2).coerceAtLeast(0.dp)
                     } else null,
                     shutterLift = fixedShutterLift,
-                    // Galeri, rana, filter, dan mode disembunyikan selama panel pengaturan terbuka.
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .alpha(if (!isProShootingMode && showControlsSheet) 0f else 1f)
+                    modifier = Modifier.fillMaxWidth()
                 )
             }
         )
@@ -1014,9 +1008,9 @@ private fun M3ControlsTriggerButton(
     Surface(
         onClick = onClick,
         shape = CircleShape,
-        color = Color.Transparent,
+        color = containerColor,
         contentColor = contentColor,
-        modifier = (Modifier.size(size)).minimumInteractiveComponentSize().iosGlass(CircleShape, (containerColor).let { it.copy(alpha = it.alpha * 0.55f) })
+        modifier = Modifier.size(size)
     ) {
         Box(contentAlignment = Alignment.Center) {
             Icon(
@@ -1036,8 +1030,8 @@ private fun M3ControlsTriggerButton(
 internal fun M3LivePhotoBadge(modifier: Modifier = Modifier) {
     val colorScheme = MaterialTheme.colorScheme
     Surface(
-        modifier = (modifier).iosGlass(CircleShape, (colorScheme.primaryContainer.copy(alpha = 0.94f)).let { it.copy(alpha = it.alpha * 0.55f) }),
-        color = Color.Transparent,
+        modifier = modifier,
+        color = colorScheme.primaryContainer.copy(alpha = 0.94f),
         contentColor = colorScheme.onPrimaryContainer,
         shape = CircleShape
     ) {
@@ -1063,10 +1057,10 @@ internal fun M3MultipleExposureOverlay(
     val colorScheme = MaterialTheme.colorScheme
     Box(modifier = modifier.padding(10.dp)) {
         Surface(
-            modifier = (Modifier
+            modifier = Modifier
                 .align(Alignment.TopEnd)
-                .wrapContentWidth()).iosGlass(CircleShape, (colorScheme.surfaceContainerHigh.copy(alpha = 0.94f)).let { it.copy(alpha = it.alpha * 0.55f) }),
-            color = Color.Transparent,
+                .wrapContentWidth(),
+            color = colorScheme.surfaceContainerHigh.copy(alpha = 0.94f),
             contentColor = colorScheme.onSurface,
             shape = CircleShape
         ) {

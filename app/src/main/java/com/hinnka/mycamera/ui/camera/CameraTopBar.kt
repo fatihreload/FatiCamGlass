@@ -81,15 +81,11 @@ fun CameraTopBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            // Kapsul ikon ringkas di kanan atas.
-            .wrapContentWidth(Alignment.End)
-            // Turunkan sedikit agar tidak menimpa batas latar hitam.
-            .offset(y = 10.dp)
             .padding(top = 32.dp, bottom = 8.dp)
-            .padding(horizontal = 12.dp)
-            .iosGlass(CircleShape, Color.Black.copy(alpha = 0.35f))
-            .padding(horizontal = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
+            .padding(horizontal = 16.dp)
+            .iosGlass(CircleShape, Color.Black.copy(alpha = 0.25f))
+            .padding(vertical = 2.dp),
+        horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically
     ) {
         PhysicalButton(
@@ -163,6 +159,18 @@ fun CameraTopBar(
             )
         }
 
+        PhysicalButton(
+            modifier = Modifier.size(36.dp),
+            onClick = onSwitchCameraClick,
+            enabled = cameraSwitchEnabled
+        ) {
+            Icon(
+                imageVector = AppIcons.Cameraswitch,
+                contentDescription = stringResource(R.string.switch_camera),
+                modifier = Modifier.size(20.dp).autoRotate(),
+                tint = Color.White.copy(alpha = if (cameraSwitchEnabled) 1f else 0.3f)
+            )
+        }
 
         PhysicalButton(
             modifier = Modifier.size(36.dp),

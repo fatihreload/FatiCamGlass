@@ -1,7 +1,5 @@
 package com.hinnka.mycamera.ui.camera.m3
 
-import androidx.compose.material3.minimumInteractiveComponentSize
-import com.hinnka.mycamera.ui.components.iosGlass
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
@@ -280,12 +278,12 @@ internal fun M3CaptureDock(
                                 }
                             },
                             colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                containerColor = Color.Transparent,
+                                containerColor = colorScheme.surfaceContainerHigh,
                                 contentColor = colorScheme.onSurface
                             ),
-                            modifier = (Modifier
+                            modifier = Modifier
                                 .size(recordingActionSize)
-                                .autoRotate()).minimumInteractiveComponentSize().iosGlass(CircleShape, (colorScheme.surfaceContainerHigh).let { it.copy(alpha = it.alpha * 0.55f) })
+                                .autoRotate()
                         ) {
                             Icon(
                                 imageVector = if (state.videoRecordingState.isPaused) Icons.Default.PlayArrow else AppIcons.Pause,
@@ -302,12 +300,12 @@ internal fun M3CaptureDock(
                         FilledTonalIconButton(
                             onClick = { viewModel.captureVideoFrame() },
                             colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                containerColor = Color.Transparent,
+                                containerColor = colorScheme.surfaceContainerHigh,
                                 contentColor = colorScheme.onSurface
                             ),
-                            modifier = (Modifier
+                            modifier = Modifier
                                 .size(recordingActionSize)
-                                .autoRotate()).minimumInteractiveComponentSize().iosGlass(CircleShape, (colorScheme.surfaceContainerHigh).let { it.copy(alpha = it.alpha * 0.55f) })
+                                .autoRotate()
                         ) {
                             Icon(
                                 imageVector = AppIcons.CameraAlt,
@@ -405,10 +403,9 @@ private fun M3GalleryButton(
 
     Surface(
         onClick = onClick,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        modifier = (modifier.size(size)).minimumInteractiveComponentSize().iosGlass(shape, (colorScheme.surfaceContainerHigh).let { it.copy(alpha = it.alpha * 0.55f) }),
+        modifier = modifier.size(size),
         shape = shape,
-        color = Color.Transparent
+        color = colorScheme.surfaceContainerHigh
     ) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             if (latestPhoto != null) {
@@ -519,9 +516,9 @@ private fun M3LookToggleButton(
     Surface(
         onClick = onClick,
         enabled = enabled,
-        modifier = (modifier.semantics { selected = isOpen }).minimumInteractiveComponentSize().iosGlass(RoundedCornerShape(cornerRadius), (containerColor).let { it.copy(alpha = it.alpha * 0.55f) }),
+        modifier = modifier.semantics { selected = isOpen },
         shape = RoundedCornerShape(cornerRadius),
-        color = Color.Transparent,
+        color = containerColor,
         contentColor = contentColor
     ) {
         Box(contentAlignment = Alignment.Center) {

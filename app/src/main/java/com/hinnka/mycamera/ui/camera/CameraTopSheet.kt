@@ -43,7 +43,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
@@ -165,16 +164,19 @@ fun CameraTopSheet(
 ) {
     var expandedMenu by remember(captureMode) { mutableStateOf<QuickSettingMenuId?>(null) }
     var showRenderingEngineSheet by rememberSaveable { mutableStateOf(false) }
+    var showContentManagementOptions by rememberSaveable { mutableStateOf(false) }
     val renderingEngineSheetVisible = visible && useRaw && showRenderingEngineSheet
     val showTopPanel = visible && !renderingEngineSheetVisible
     val panelVisibility = visibilityState ?: remember { MutableTransitionState(showTopPanel) }
     panelVisibility.targetState = showTopPanel
 
     fun handleContentManagementAction(action: () -> Unit) {
+        showContentManagementOptions = false
         action()
     }
 
     LaunchedEffect(visible, captureMode) {
+        showContentManagementOptions = false
         if (!visible) {
             expandedMenu = null
             showRenderingEngineSheet = false
@@ -197,6 +199,13 @@ fun CameraTopSheet(
         modifier = modifier
     ) {
         val panelScrollState = rememberScrollState()
+        // The library options open below the tile grid, so bring them into view.
+        LaunchedEffect(showContentManagementOptions) {
+            if (showContentManagementOptions) {
+                delay(350) // wait for the expand animation so maxValue is final
+                panelScrollState.animateScrollTo(panelScrollState.maxValue)
+            }
+        }
         val dropdownMaxHeight = with(LocalDensity.current) {
             (panelScrollState.viewportSize.toDp() - QuickSettingDropdownTriggerHeight - QuickSettingDropdownGap)
                 .coerceIn(0.dp, 220.dp)
@@ -204,7 +213,7 @@ fun CameraTopSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .aspectRatio(0.8f)
+                .aspectRatio(1f)
                 .padding(horizontal = 8.dp)
                 .clip(RoundedCornerShape(bottomStart = 40.dp, bottomEnd = 40.dp))
                 .liquidGlassBackground(
@@ -213,7 +222,7 @@ fun CameraTopSheet(
                     style = CameraPanelGlassStyle,
                 )
                 .border(
-                    1.dp,
+                    3.dp,
                     com.hinnka.mycamera.ui.components.MirrorRimBrush,
                     RoundedCornerShape(bottomStart = 40.dp, bottomEnd = 40.dp),
                 )
@@ -266,7 +275,7 @@ fun CameraTopSheet(
 
                 if (isPhoto) {
                     Spacer(Modifier.height(12.dp))
-                    QuickSettingGrid { itemModifier ->
+                    QuickSettingGrid(columns = 2) { itemModifier ->
                         QuickSettingToggle(
                             icon = AppIcons.BarChart,
                             title = stringResource(R.string.histogram),
@@ -281,6 +290,11 @@ fun CameraTopSheet(
                             onCheckedChange = onLevelIndicatorChange,
                             modifier = itemModifier
                         )
+                    }
+
+                    Spacer(Modifier.height(8.dp))
+
+                    QuickSettingGrid { itemModifier ->
                         if (useRaw && isRawSupported) {
                             QuickSettingButton(
                                 title = stringResource(R.string.settings_raw_color_engine),
@@ -329,9 +343,7 @@ fun CameraTopSheet(
                             modifier = itemModifier
                         )
                         ContentManagementQuickSetting(
-                            onFilterManageClick = { handleContentManagementAction(onFilterManageClick) },
-                            onFrameManageClick = { handleContentManagementAction(onFrameManageClick) },
-                            onPresetManageClick = { handleContentManagementAction(onPresetManageClick) },
+                            onClick = { showContentManagementOptions = !showContentManagementOptions },
                             modifier = itemModifier
                         )
                     }
@@ -391,14 +403,24 @@ fun CameraTopSheet(
                             modifier = itemModifier
                         )
                         ContentManagementQuickSetting(
-                            onFilterManageClick = { handleContentManagementAction(onFilterManageClick) },
-                            onFrameManageClick = { handleContentManagementAction(onFrameManageClick) },
-                            onPresetManageClick = { handleContentManagementAction(onPresetManageClick) },
+                            onClick = { showContentManagementOptions = !showContentManagementOptions },
                             modifier = itemModifier
                         )
                     }
                 }
 
+                ContentManagementOptionsPanel(
+                    visible = showContentManagementOptions,
+                    onFilterManageClick = {
+                        handleContentManagementAction(onFilterManageClick)
+                    },
+                    onFrameManageClick = {
+                        handleContentManagementAction(onFrameManageClick)
+                    },
+                    onPresetManageClick = {
+                        handleContentManagementAction(onPresetManageClick)
+                    }
+                )
 
             }
 
@@ -744,30 +766,15 @@ private fun ToolboxQuickSetting(
     )
 }
 
-// Tiga pintasan pustaka ditampilkan langsung di kisi, tanpa menu perantara.
 @Composable
 private fun ContentManagementQuickSetting(
-    onFilterManageClick: () -> Unit,
-    onFrameManageClick: () -> Unit,
-    onPresetManageClick: () -> Unit,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     QuickSettingButton(
-        title = stringResource(R.string.quick_settings_luts),
-        icon = AppIcons.AutoAwesome,
-        onClick = onFilterManageClick,
-        modifier = modifier
-    )
-    QuickSettingButton(
-        title = stringResource(R.string.quick_settings_frames),
-        icon = AppIcons.BorderBottom,
-        onClick = onFrameManageClick,
-        modifier = modifier
-    )
-    QuickSettingButton(
-        title = stringResource(R.string.quick_settings_presets),
-        icon = AppIcons.Bookmark,
-        onClick = onPresetManageClick,
+        title = stringResource(R.string.quick_settings_library),
+        icon = AppIcons.Tune,
+        onClick = onClick,
         modifier = modifier
     )
 }
@@ -795,8 +802,7 @@ private fun QuickSettingLabel(
     color: Color,
     modifier: Modifier = Modifier,
     fontWeight: FontWeight = FontWeight.Normal,
-    maxFontSize: TextUnit = 10.sp,
-    textAlign: TextAlign = TextAlign.Unspecified
+    maxFontSize: TextUnit = 10.sp
 ) {
     BasicText(
         text = text,
@@ -805,12 +811,49 @@ private fun QuickSettingLabel(
             color = color,
             fontWeight = fontWeight,
             fontSize = maxFontSize,
-            lineHeight = 1.2.em,
-            textAlign = textAlign
+            lineHeight = 1.2.em
         ),
         maxLines = 2,
         autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = maxFontSize)
     )
+}
+
+@Composable
+private fun ContentManagementOptionsPanel(
+    visible: Boolean,
+    onFilterManageClick: () -> Unit,
+    onFrameManageClick: () -> Unit,
+    onPresetManageClick: () -> Unit
+) {
+    AnimatedVisibility(
+        visible = visible,
+        enter = expandVertically() + fadeIn(),
+        exit = shrinkVertically() + fadeOut()
+    ) {
+        Column {
+            Spacer(modifier = Modifier.height(12.dp))
+            QuickSettingGrid { itemModifier ->
+                QuickSettingButton(
+                    title = stringResource(R.string.quick_settings_luts),
+                    icon = AppIcons.AutoAwesome,
+                    onClick = onFilterManageClick,
+                    modifier = itemModifier
+                )
+                QuickSettingButton(
+                    title = stringResource(R.string.quick_settings_frames),
+                    icon = AppIcons.BorderBottom,
+                    onClick = onFrameManageClick,
+                    modifier = itemModifier
+                )
+                QuickSettingButton(
+                    title = stringResource(R.string.quick_settings_presets),
+                    icon = AppIcons.Bookmark,
+                    onClick = onPresetManageClick,
+                    modifier = itemModifier
+                )
+            }
+        }
+    }
 }
 
 private val QuickSettingShape = RoundedCornerShape(12.dp)
@@ -831,7 +874,7 @@ private fun Modifier.quickSettingSurface(active: Boolean = false): Modifier {
         .iosGlass(QuickSettingShape, background)
         .then(
             if (active) Modifier.border(3.dp, outline, QuickSettingShape)
-            else Modifier.border(1.dp, com.hinnka.mycamera.ui.components.MirrorRimBrush, QuickSettingShape)
+            else Modifier.border(3.dp, com.hinnka.mycamera.ui.components.MirrorRimBrush, QuickSettingShape)
         )
 }
 
@@ -886,17 +929,10 @@ private fun QuickSettingTile(
     ) {
         Box(
             modifier = Modifier
-                .size(54.dp)
-                .iosGlass(CircleShape, if (active) color.copy(alpha = 0.10f) else Color.Black.copy(alpha = 0.22f))
-                .then(if (active) Modifier.border(1.dp, color.copy(alpha = 0.7f), CircleShape) else Modifier),
+                .size(44.dp)
+                .iosGlass(CircleShape, if (active) color.copy(alpha = 0.16f) else Color.Black.copy(alpha = 0.18f)),
             contentAlignment = Alignment.Center,
         ) { icon() }
-        QuickSettingLabel(
-            text = title.uppercase(),
-            color = color,
-            fontWeight = FontWeight.Medium,
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center
-        )
+        QuickSettingLabel(text = title, color = color, fontWeight = FontWeight.Medium, modifier = Modifier)
     }
 }

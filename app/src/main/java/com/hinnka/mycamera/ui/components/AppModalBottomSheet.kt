@@ -1,5 +1,7 @@
 package com.hinnka.mycamera.ui.components
 
+import androidx.compose.foundation.border
+import androidx.compose.ui.graphics.Brush
 import android.os.Build
 import android.view.View
 import android.view.ViewParent
@@ -79,7 +81,7 @@ enum class AppSheetStyle {
 
 private val SheetCornerRadius = 38.dp
 private val SheetShape = RoundedCornerShape(topStart = SheetCornerRadius, topEnd = SheetCornerRadius)
-private const val FrostedTintAlpha = 0.88f
+private const val FrostedTintAlpha = 0.22f
 private const val FrostedTintAlphaWithoutBlur = 0.92f
 private val FrostedScrimColor = Color.Black.copy(alpha = 0.28f)
 private val FrostedBlurRadius = 36.dp
@@ -172,8 +174,11 @@ fun AppModalBottomSheet(
     }
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
-        // Jangan beri border lewat modifier: posisinya tidak ikut bergeser bersama panel.
-        modifier = modifier,
+        modifier = modifier.border(
+            3.dp,
+            MirrorRimBrush,
+            shape ?: SheetShape,
+        ),
         sheetState = sheetState,
         shape = shape ?: SheetShape,
         containerColor = resolvedContainerColor,
