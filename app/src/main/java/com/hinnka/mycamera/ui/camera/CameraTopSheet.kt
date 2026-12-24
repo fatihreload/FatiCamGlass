@@ -223,7 +223,7 @@ fun CameraTopSheet(
                     style = CameraPanelGlassStyle,
                 )
                 .border(
-                    3.dp,
+                    1.dp,
                     com.hinnka.mycamera.ui.components.MirrorRimBrush,
                     RoundedCornerShape(bottomStart = 40.dp, bottomEnd = 40.dp),
                 )
@@ -276,7 +276,7 @@ fun CameraTopSheet(
 
                 if (isPhoto) {
                     Spacer(Modifier.height(12.dp))
-                    QuickSettingGrid(columns = 2) { itemModifier ->
+                    QuickSettingGrid { itemModifier ->
                         QuickSettingToggle(
                             icon = AppIcons.BarChart,
                             title = stringResource(R.string.histogram),
@@ -291,11 +291,6 @@ fun CameraTopSheet(
                             onCheckedChange = onLevelIndicatorChange,
                             modifier = itemModifier
                         )
-                    }
-
-                    Spacer(Modifier.height(8.dp))
-
-                    QuickSettingGrid { itemModifier ->
                         if (useRaw && isRawSupported) {
                             QuickSettingButton(
                                 title = stringResource(R.string.settings_raw_color_engine),
@@ -877,7 +872,7 @@ private fun Modifier.quickSettingSurface(active: Boolean = false): Modifier {
         .iosGlass(QuickSettingShape, background)
         .then(
             if (active) Modifier.border(3.dp, outline, QuickSettingShape)
-            else Modifier.border(3.dp, com.hinnka.mycamera.ui.components.MirrorRimBrush, QuickSettingShape)
+            else Modifier.border(1.dp, com.hinnka.mycamera.ui.components.MirrorRimBrush, QuickSettingShape)
         )
 }
 
@@ -932,12 +927,13 @@ private fun QuickSettingTile(
     ) {
         Box(
             modifier = Modifier
-                .size(44.dp)
-                .iosGlass(CircleShape, if (active) color.copy(alpha = 0.16f) else Color.Black.copy(alpha = 0.18f)),
+                .size(54.dp)
+                .iosGlass(CircleShape, if (active) color.copy(alpha = 0.10f) else Color.Black.copy(alpha = 0.22f))
+                .then(if (active) Modifier.border(1.dp, color.copy(alpha = 0.7f), CircleShape) else Modifier),
             contentAlignment = Alignment.Center,
         ) { icon() }
         QuickSettingLabel(
-            text = title,
+            text = title.uppercase(),
             color = color,
             fontWeight = FontWeight.Medium,
             modifier = Modifier.fillMaxWidth(),
