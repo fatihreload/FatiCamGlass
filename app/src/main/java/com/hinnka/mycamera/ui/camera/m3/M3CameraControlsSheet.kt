@@ -214,7 +214,7 @@ internal fun M3CameraControlsSheet(
                     } else {
                         val shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
                         Modifier
-                            .background(colorScheme.surfaceContainerLow.copy(alpha = 0.40f), shape)
+                            .background(colorScheme.surfaceContainerLow.copy(alpha = 0.75f), shape)
                             .border(3.dp, MirrorRimBrush, shape)
                     }
                 )

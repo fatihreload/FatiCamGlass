@@ -1,5 +1,6 @@
 package com.hinnka.mycamera.ui.camera.m3
 
+import androidx.compose.ui.draw.alpha
 import androidx.compose.material3.minimumInteractiveComponentSize
 import com.hinnka.mycamera.ui.components.iosGlass
 import android.graphics.Bitmap
@@ -818,7 +819,10 @@ internal fun M3CameraLayout(
                         ((xpanSideWidth - 52.dp) / 2).coerceAtLeast(0.dp)
                     } else null,
                     shutterLift = fixedShutterLift,
-                    modifier = Modifier.fillMaxWidth()
+                    // Galeri, rana, filter, dan mode disembunyikan selama panel pengaturan terbuka.
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .alpha(if (!isProShootingMode && showControlsSheet) 0f else 1f)
                 )
             }
         )

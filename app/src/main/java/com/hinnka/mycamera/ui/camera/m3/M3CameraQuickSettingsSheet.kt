@@ -356,7 +356,7 @@ private fun M3QuickSettingsSheetContent(
     Surface(
         modifier = (Modifier
             .fillMaxWidth()
-            .pointerInput(Unit) { detectTapGestures { } }).iosGlass(M3CameraShapeTokens.TopSheetBottomShape, (colorScheme.surfaceContainerLow).let { it.copy(alpha = it.alpha * 0.85f) }),
+            .pointerInput(Unit) { detectTapGestures { } }).iosGlass(M3CameraShapeTokens.TopSheetBottomShape, colorScheme.surfaceContainerLow.copy(alpha = 0.97f)),
         shape = M3CameraShapeTokens.TopSheetBottomShape,
         color = Color.Transparent,
         contentColor = colorScheme.onSurface
@@ -623,7 +623,7 @@ private fun M3QuickSettingsSheetContent(
                     .fillMaxWidth()
                     .height(52.dp)
                     .clip(CircleShape)
-                    .background(colorScheme.expressiveVividAccent)
+                    .iosGlass(CircleShape, colorScheme.expressiveVividAccent.copy(alpha = 0.7f))
                     .clickable(role = Role.Button, onClick = actions.onMoreSettingsClick)
                     .padding(horizontal = 20.dp)
             ) {
@@ -733,7 +733,7 @@ private fun M3ExpressiveDropdownRow(
                         .fillMaxWidth()
                         .padding(top = QuickGridGap)
                         .clip(M3CameraShapeTokens.QuickSettingCardShape)
-                        .background(colorScheme.surfaceContainerHighest)
+                        .iosGlass(M3CameraShapeTokens.QuickSettingCardShape, (colorScheme.surfaceContainerHighest).let { it.copy(alpha = it.alpha * 0.7f) })
                         .padding(8.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
@@ -758,7 +758,7 @@ private fun M3ExpressiveDropdownRow(
                                         .weight(1f)
                                         .height(36.dp)
                                         .clip(CircleShape)
-                                        .background(pillBg)
+                                        .iosGlass(CircleShape, (pillBg).let { it.copy(alpha = it.alpha * 0.7f) })
                                         .clickable(role = Role.RadioButton) {
                                             onToggleExpand(spec.id)
                                             if (!choice.selected) choice.onSelect()
@@ -813,7 +813,7 @@ private fun M3ExpressiveDropdownCard(
         modifier = modifier
             .height(QuickDropdownHeight)
             .clip(M3CameraShapeTokens.QuickSettingCardShape)
-            .background(bgColor)
+            .iosGlass(M3CameraShapeTokens.QuickSettingCardShape, (bgColor).let { it.copy(alpha = it.alpha * 0.7f) })
             .clickable(
                 enabled = spec.choices.isNotEmpty(),
                 role = Role.Button,
@@ -885,7 +885,7 @@ private fun M3ExpressiveToggleCard(
         modifier = modifier
             .height(QuickTileHeight)
             .clip(M3CameraShapeTokens.QuickSettingCardShape)
-            .background(bgColor)
+            .iosGlass(M3CameraShapeTokens.QuickSettingCardShape, (bgColor).let { it.copy(alpha = it.alpha * 0.7f) })
             .toggleable(
                 value = checked,
                 enabled = enabled,
@@ -955,7 +955,7 @@ private fun M3ExpressiveActionCard(
         modifier = modifier
             .height(QuickTileHeight)
             .clip(M3CameraShapeTokens.QuickSettingCardShape)
-            .background(bgColor)
+            .iosGlass(M3CameraShapeTokens.QuickSettingCardShape, (bgColor).let { it.copy(alpha = it.alpha * 0.7f) })
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -993,7 +993,7 @@ private fun M3FullWidthActionTile(
             .fillMaxWidth()
             .height(QuickTileHeight)
             .clip(M3CameraShapeTokens.QuickSettingCardShape)
-            .background(colorScheme.secondaryContainer)
+            .iosGlass(M3CameraShapeTokens.QuickSettingCardShape, (colorScheme.secondaryContainer).let { it.copy(alpha = it.alpha * 0.7f) })
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -1028,7 +1028,7 @@ private fun M3CompactSubActionPill(
         modifier = modifier
             .height(42.dp)
             .clip(RoundedCornerShape(14.dp))
-            .background(colorScheme.surfaceContainerHighest)
+            .iosGlass(RoundedCornerShape(14.dp), (colorScheme.surfaceContainerHighest).let { it.copy(alpha = it.alpha * 0.7f) })
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 10.dp),
         contentAlignment = Alignment.Center
