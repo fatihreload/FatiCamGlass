@@ -81,11 +81,13 @@ fun CameraTopBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
+            // Kapsul ikon ringkas di kanan atas.
+            .wrapContentWidth(Alignment.End)
             .padding(top = 32.dp, bottom = 8.dp)
-            .padding(horizontal = 16.dp)
-            .iosGlass(CircleShape, Color.Black.copy(alpha = 0.25f))
-            .padding(vertical = 2.dp),
-        horizontalArrangement = Arrangement.SpaceEvenly,
+            .padding(horizontal = 12.dp)
+            .iosGlass(CircleShape, Color.Black.copy(alpha = 0.35f))
+            .padding(horizontal = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         PhysicalButton(

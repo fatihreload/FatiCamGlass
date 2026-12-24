@@ -1241,7 +1241,8 @@ fun CameraScreen(
                 enter = fadeIn(tween(120)),
                 exit = ExitTransition.None
             ) {
-                ZoomControlBar(
+                // Pilihan zoom berbentuk chip (komponen yang sama dengan Material 3).
+                com.hinnka.mycamera.ui.camera.m3.M3ZoomControlBar(
                     viewModel = viewModel,
                     zoomRatio = viewModel.zoomRatioByMain,
                     availableCameras = state.availableCameras,
