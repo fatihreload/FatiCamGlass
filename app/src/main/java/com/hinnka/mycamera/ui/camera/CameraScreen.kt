@@ -1667,6 +1667,16 @@ fun CameraScreen(
                                 state.videoConfig.enhancedStabilizationLookahead,
                             modifier = Modifier.fitViewfinder(previewAspectRatio, !isXpan).fillMaxSize()
                         )
+
+                        // Efek potret digambar tepat di atas pratinjau, di bawah semua tombol.
+                        if (state.captureMode == CaptureMode.PHOTO && state.isVirtualApertureEnabled &&
+                            activePanel == ActivePanel.NONE && state.countdownValue == 0 && !phantomMode
+                        ) {
+                            PortraitBokehPreview(
+                                viewModel = viewModel,
+                                modifier = Modifier.fitViewfinder(previewAspectRatio, !isXpan).fillMaxSize(),
+                            )
+                        }
                     }
 
                     Box(
@@ -2531,16 +2541,6 @@ fun CameraScreen(
                 onSourceChange = { source = it },
                 onDownload = { DepthModelManager.download(context, source) },
                 onDismiss = { showPortraitDownload = false },
-            )
-        }
-
-        // Simulasi efek potret sebelum foto diambil
-        if (state.captureMode == CaptureMode.PHOTO && state.isVirtualApertureEnabled &&
-            activePanel == ActivePanel.NONE && state.countdownValue == 0 && !phantomMode
-        ) {
-            PortraitBokehPreview(
-                viewModel = viewModel,
-                modifier = Modifier.align(Alignment.CenterStart).padding(start = 8.dp),
             )
         }
 
