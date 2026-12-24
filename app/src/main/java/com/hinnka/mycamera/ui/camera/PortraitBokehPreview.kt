@@ -1,6 +1,7 @@
 package com.hinnka.mycamera.ui.camera
 
 import android.graphics.Bitmap
+import android.os.SystemClock
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -31,18 +32,23 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.resume
-import kotlin.math.abs
+
+// Disimpan di luar komposisi agar blur tidak hilang bila tampilan dibuat ulang sesaat.
+private var lastBlur: Bitmap? = null
+private var lastBlurAt = 0L
 
 /**
- * Menampilkan hasil mode potret di layar pratinjau utama. Saat kamera bergerak, pratinjau
- * langsung yang terlihat; saat diam, efek blur (pemroses yang sama dengan foto akhir) muncul.
+ * Menampilkan hasil mode potret di layar pratinjau utama. Gambar blur selalu tampil dan
+ * diganti di tempat setiap kali hasil baru selesai, tanpa kembali ke gambar tajam.
  */
 @Composable
 fun PortraitBokehPreview(viewModel: CameraViewModel, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val state by viewModel.state.collectAsState()
     val latest by rememberUpdatedState(state)
-    var result by remember { mutableStateOf<Bitmap?>(null) }
+    var result by remember {
+        mutableStateOf(lastBlur.takeIf { SystemClock.elapsedRealtime() - lastBlurAt < 3_000 })
+    }
     var message by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(viewModel) {
@@ -51,11 +57,8 @@ fun PortraitBokehPreview(viewModel: CameraViewModel, modifier: Modifier = Modifi
             return@LaunchedEffect
         }
         val processor = ContentRepository.getInstance(context).depthBokehProcessor
-        var previous: IntArray? = null
-        var rendered: IntArray? = null
-        var renderedSettings: Any? = null
         while (true) {
-            delay(200)
+            delay(100)
             val view = viewModel.glSurfaceView ?: continue
             // Jangan berebut prosesor saat foto sedang diambil.
             if (latest.isCapturing) continue
@@ -66,15 +69,7 @@ fun PortraitBokehPreview(viewModel: CameraViewModel, modifier: Modifier = Modifi
                     }
                 }
             } ?: continue
-
-            val signature = motionSignature(frame)
-            val still = previous?.let { !hasMoved(it, signature) } ?: false
-            previous = signature
-            val settings = latest.virtualAperture to latest.focusPoint
-            val outdated = settings != renderedSettings ||
-                rendered?.let { hasMoved(it, signature) } != false
-            if (outdated) result = null
-            if (!still || !outdated) continue
+            val focus = latest.focusPoint
 
             try {
                 result = withContext(Dispatchers.Default) {
@@ -82,18 +77,19 @@ fun PortraitBokehPreview(viewModel: CameraViewModel, modifier: Modifier = Modifi
                         context = context,
                         photoId = null,
                         originalImage = frame,
-                        focusX = settings.second?.first,
-                        focusY = settings.second?.second,
-                        aperture = settings.first,
+                        focusX = focus?.first,
+                        focusY = focus?.second,
+                        aperture = latest.virtualAperture,
                     )
                 }
-                rendered = signature
-                renderedSettings = settings
+                lastBlur = result
+                lastBlurAt = SystemClock.elapsedRealtime()
                 message = null
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
                 PLog.w("PortraitBokehPreview", "Gagal membuat pratinjau potret", error)
+                delay(1_000)
                 message = "Pratinjau potret tidak tersedia"
             }
         }
@@ -113,18 +109,3 @@ fun PortraitBokehPreview(viewModel: CameraViewModel, modifier: Modifier = Modifi
         }
     }
 }
-
-/** Ringkasan kecil kecerahan bingkai untuk mendeteksi gerakan. */
-private fun motionSignature(frame: Bitmap): IntArray {
-    val size = 24
-    val small = Bitmap.createScaledBitmap(frame, size, size, true)
-    val pixels = IntArray(size * size)
-    small.getPixels(pixels, 0, size, 0, 0, size, size)
-    return IntArray(pixels.size) { index ->
-        val pixel = pixels[index]
-        (((pixel shr 16) and 0xFF) + ((pixel shr 8) and 0xFF) + (pixel and 0xFF)) / 3
-    }
-}
-
-private fun hasMoved(before: IntArray, after: IntArray): Boolean =
-    before.indices.sumOf { abs(before[it] - after[it]) } > before.size * 7
