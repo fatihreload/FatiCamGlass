@@ -2408,13 +2408,6 @@ fun CameraScreen(
                 modifier = Modifier.align(Alignment.BottomCenter)
             )
         }
-        // Panel Cahaya RAW langsung di atas pratinjau
-        if (state.captureMode != CaptureMode.VIDEO && activePanel == ActivePanel.NONE &&
-            state.countdownValue == 0 && !phantomMode
-        ) {
-            RawLightOverlay(rawEnabled = state.isRawCaptureEnabled)
-        }
-
         // TopSheet for settings
         CameraTopSheet(
             visible = activePanel == ActivePanel.SETTINGS,
@@ -2523,6 +2516,23 @@ fun CameraScreen(
             }
         }
         }
+        // Simulasi efek potret sebelum foto diambil
+        if (state.captureMode == CaptureMode.PHOTO && state.isVirtualApertureEnabled &&
+            activePanel == ActivePanel.NONE && state.countdownValue == 0 && !phantomMode
+        ) {
+            PortraitBokehPreview(
+                viewModel = viewModel,
+                modifier = Modifier.align(Alignment.CenterStart).padding(start = 8.dp),
+            )
+        }
+
+        // Panel Cahaya RAW langsung di atas pratinjau
+        if (state.captureMode != CaptureMode.VIDEO && activePanel == ActivePanel.NONE &&
+            state.countdownValue == 0 && !phantomMode
+        ) {
+            RawLightOverlay(rawEnabled = state.isRawCaptureEnabled)
+        }
+
 
         captureAnimationSnapshot?.let { snapshot ->
             CaptureAnimationOverlay(
