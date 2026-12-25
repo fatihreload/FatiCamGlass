@@ -1719,7 +1719,9 @@ fun CameraScreen(
                         }
 
                         // 实时直方图 (Overlaid on preview if enabled)
-                        if (isPhotoStyleMode && state.histogram != null && showHistogram) {
+                        if (isPhotoStyleMode && state.histogram != null && showHistogram &&
+                            activePanel != ActivePanel.SETTINGS
+                        ) {
                             HistogramView(
                                 histogram = state.histogram,
                                 modifier = Modifier

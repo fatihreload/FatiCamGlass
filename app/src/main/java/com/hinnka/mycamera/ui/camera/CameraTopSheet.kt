@@ -212,6 +212,11 @@ fun CameraTopSheet(
                     openTopEdge = true,
                     style = CameraPanelGlassStyle,
                 )
+                // Lapisan gelap agar isi layar di belakang tidak mengganggu tulisan.
+                .background(
+                    Color.Black.copy(alpha = 0.55f),
+                    RoundedCornerShape(bottomStart = 40.dp, bottomEnd = 40.dp),
+                )
                 .border(
                     1.dp,
                     com.hinnka.mycamera.ui.components.MirrorRimBrush,

@@ -513,6 +513,8 @@ internal fun M3CameraLayout(
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .padding(top = topSafeInset)
+                // Disembunyikan saat menu cepat terbuka agar tidak menimpa isinya.
+                .alpha(if (activePanel == ActivePanel.SETTINGS) 0f else 1f)
         )
 
         // Layer 4: Coordinated Bottom M3 Control Deck
