@@ -214,11 +214,11 @@ fun CameraTopSheet(
                 )
                 // Lapisan gelap agar isi layar di belakang tidak mengganggu tulisan.
                 .background(
-                    Color.Black.copy(alpha = 0.55f),
+                    Color.Black.copy(alpha = 0.18f),
                     RoundedCornerShape(bottomStart = 40.dp, bottomEnd = 40.dp),
                 )
                 .border(
-                    1.dp,
+                    2.dp,
                     com.hinnka.mycamera.ui.components.MirrorRimBrush,
                     RoundedCornerShape(bottomStart = 40.dp, bottomEnd = 40.dp),
                 )
@@ -836,7 +836,7 @@ private fun Modifier.quickSettingSurface(active: Boolean = false): Modifier {
         .iosGlass(QuickSettingShape, background)
         .then(
             if (active) Modifier.border(3.dp, outline, QuickSettingShape)
-            else Modifier.border(1.dp, com.hinnka.mycamera.ui.components.MirrorRimBrush, QuickSettingShape)
+            else Modifier.border(2.dp, com.hinnka.mycamera.ui.components.MirrorRimBrush, QuickSettingShape)
         )
 }
 
@@ -893,7 +893,7 @@ private fun QuickSettingTile(
             modifier = Modifier
                 .size(54.dp)
                 .iosGlass(CircleShape, if (active) color.copy(alpha = 0.10f) else Color.Black.copy(alpha = 0.22f))
-                .then(if (active) Modifier.border(1.dp, color.copy(alpha = 0.7f), CircleShape) else Modifier),
+                .then(if (active) Modifier.border(2.dp, color, CircleShape) else Modifier),
             contentAlignment = Alignment.Center,
         ) { icon() }
         QuickSettingLabel(

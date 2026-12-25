@@ -6,20 +6,24 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.unit.dp
 
 /** Lightweight iOS 26 style glass for small controls: body tint, top sheen and specular rim. */
 fun Modifier.iosGlass(shape: Shape, base: Color): Modifier = this
     .background(base, shape)
     .background(
-        Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.06f), Color.White.copy(alpha = 0.01f))),
+        Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.22f), Color.White.copy(alpha = 0.03f))),
         shape,
     )
-    .border(1.dp, MirrorRimBrush, shape)
+    .border(2.dp, MirrorRimBrush, shape)
 
-/** Garis tepi tipis dan samar untuk tampilan minimalis. */
-val MirrorRimBrush: Brush = SolidColor(Color.White.copy(alpha = 0.22f))
+/** Garis tepi kaca: terang di kiri atas, memantul di kanan bawah. */
+val MirrorRimBrush: Brush = Brush.linearGradient(
+    0.00f to Color.White.copy(alpha = 0.85f),
+    0.35f to Color.White.copy(alpha = 0.25f),
+    0.65f to Color.White.copy(alpha = 0.18f),
+    1.00f to Color.White.copy(alpha = 0.65f),
+)
 
 /** Specular rim of a liquid glass element: lit from the top-left, with a faint bounce at the bottom-right. */
 val LiquidRimBrush: Brush = Brush.linearGradient(

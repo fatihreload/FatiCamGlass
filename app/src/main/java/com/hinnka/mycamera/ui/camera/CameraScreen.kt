@@ -2136,6 +2136,13 @@ fun CameraScreen(
         }
 
         if (isM3Ui) {
+            // Latar yang direkam untuk efek blur panel kaca (seperti pada tampilan Klasik).
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .liquidGlassBackdropSource(panelBackdrop)
+                    .background(Color.Black)
+            )
             val targetLensType = if (state.currentLensType == LensType.FRONT) LensType.BACK_MAIN else LensType.FRONT
             val canSwitchCamera = !state.videoRecordingState.isRecording &&
                 !state.videoRecordingState.isProcessing &&
@@ -3429,7 +3436,7 @@ private fun ModeSwitcherItem(
             .fillMaxHeight()
             .clip(CircleShape)
             .background(capsuleBackground)
-            .border(width = 1.dp, brush = com.hinnka.mycamera.ui.components.MirrorRimBrush, shape = CircleShape)
+            .border(width = 2.dp, brush = com.hinnka.mycamera.ui.components.MirrorRimBrush, shape = CircleShape)
             .semantics { this.selected = selected }
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 16.dp),
