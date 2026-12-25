@@ -413,6 +413,9 @@ open class MainActivity : AppCompatActivity() {
                         }
 
                         if (!isSecureCamera) AppUpdateInstallPrompt()
+
+                        // Animasi pembuka digambar paling atas; kamera tetap disiapkan di belakangnya.
+                        if (!isSecureCamera) com.hinnka.mycamera.ui.components.LaunchAnimation()
                     }
                 }
             }

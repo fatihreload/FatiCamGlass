@@ -15,8 +15,8 @@ android {
         applicationId = "com.fatih.faticam"
         minSdk = 30
         targetSdk = 36
-        versionCode = 188
-        versionName = "1.35.0"
+        versionCode = 189
+        versionName = "1.36.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         

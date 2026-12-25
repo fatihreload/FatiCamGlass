@@ -157,7 +157,7 @@ fun LutEditBottomSheet(
                 null
             },
             containerColor = when {
-                overlayOnPreview -> Color.Black.copy(alpha = 0.45f)
+                overlayOnPreview -> Color.Black.copy(alpha = 0.72f)
                 backdrop != null -> Color.Transparent
                 else -> DefaultColorRecipePanelContainerColor
             },

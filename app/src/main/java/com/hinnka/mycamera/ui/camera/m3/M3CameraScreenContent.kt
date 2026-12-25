@@ -824,7 +824,11 @@ internal fun M3CameraLayout(
                     // Galeri, rana, filter, dan mode disembunyikan selama panel pengaturan terbuka.
                     modifier = Modifier
                         .fillMaxWidth()
-                        .alpha(if (!isProShootingMode && showControlsSheet) 0f else 1f)
+                        .alpha(
+                            if ((!isProShootingMode && showControlsSheet) ||
+                                activePanel == ActivePanel.EDIT
+                            ) 0f else 1f
+                        )
                 )
             }
         )

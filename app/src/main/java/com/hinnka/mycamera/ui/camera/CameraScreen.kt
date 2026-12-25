@@ -1,5 +1,6 @@
 package com.hinnka.mycamera.ui.camera
 
+import androidx.compose.ui.draw.alpha
 import com.hinnka.mycamera.video.TimeLapse
 import com.hinnka.mycamera.ml.DepthModelManager
 import com.hinnka.mycamera.ui.components.DepthModelDownloadDialog
@@ -2131,7 +2132,8 @@ fun CameraScreen(
                     null
                 },
                 shutterLift = classicShutterLift,
-                modifier = modifier
+                // Tombol kamera disembunyikan selama panel edit terbuka.
+                modifier = modifier.alpha(if (activePanel == ActivePanel.EDIT) 0f else 1f)
             )
         }
 
